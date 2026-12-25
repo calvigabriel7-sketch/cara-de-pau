@@ -1,0 +1,250 @@
+import { test as base, expect, type Page } from '@playwright/test';
+import type { Match, MatchOptions, ModeId, Player } from '../../src/engine/types';
+import { Site } from './server';
+
+export const NAMES = ['Gabriel', 'Lucas', 'Pedro', 'Eduardo', 'João', 'Maria Fernanda', 'Bia', 'Zeca', 'Lívia', 'Tati', 'Nando', 'Duda', 'Rafa', 'Léo', 'Cris', 'Malu', 'Beto', 'Nina', 'Ivo', 'Gil', 'Rosa', 'Tom', 'Vera', 'Caio'];
+
+/** Cada teste ganha o próprio servidor e falha se a página registrar qualquer erro. */
+export const test = base.extend<{ site: Site; url: string; errors: string[] }>({
+  site: async ({}, use) => {
+    const site = new Site();
+    await use(site);
+    await site.stop().catch(() => {});
+  },
+  url: async ({ site }, use) => use(await site.start()),
+  errors: [async ({ page }, use) => {
+    const errors: string[] = [];
+    // O Safari avisa que ignora este atributo do Chrome; não é defeito.
+    page.on('console', (m) => !m.text().includes('"interactive-widget" not recognized') && ['error', 'warning'].includes(m.type()) && errors.push(m.text()));
+    page.on('pageerror', (e) => errors.push(`exceção: ${e.message}`));
+    await use(errors);
+    expect(errors, 'erros no console').toEqual([]);
+  }, { auto: true }],
+});
+export { expect };
+
+export const makePlayers = (n: number): Player[] => NAMES.slice(0, n).map((name, i) => ({ id: `p${i}`, name, avatar: i }));
+
+interface Seed { players?: number; shared?: Partial<MatchOptions>; perMode?: Partial<Record<ModeId, Partial<MatchOptions>>>; theme?: 'noite' | 'sol'; lastMode?: ModeId; motion?: boolean; categories?: string[] }
+
+/** Prepara o aparelho com um grupo e configurações, como se já tivesse sido usado. */
+export async function seed(page: Page, s: Seed) {
+  const players = makePlayers(s.players ?? 5);
+  await page.addInitScript(([turma, ajustes]) => {
+    if (localStorage.getItem('cdp:turma')) return;
+    localStorage.setItem('cdp:turma', turma!);
+    localStorage.setItem('cdp:ajustes', ajustes!);
+  }, [
+    JSON.stringify({ state: { players, groups: [], known: players }, version: 1 }),
+    JSON.stringify({ state: { theme: s.theme ?? 'noite', sound: false, motion: s.motion ?? false, shared: s.shared ?? {}, perMode: s.perMode ?? {}, ...(s.lastMode ? { lastMode: s.lastMode } : {}), ...(s.categories ? { categories: s.categories } : {}) }, version: 1 }),
+  ]);
+}
+
+export const stored = <T,>(page: Page, name: string): Promise<T> => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null')?.state, `cdp:${name}`) as Promise<T>;
+export const match = async (page: Page) => (await stored<{ match: Match | null }>(page, 'partida'))?.match ?? null;
+export const foot = (page: Page) => page.locator('.screen:not(:has(.screen)) > .foot .btn');
+/** Botão principal do rodapé. */
+export const main = (page: Page) => foot(page).first();
+
+/** Nada para fora da tela, nada cortado, botões com tamanho de dedo. */
+export async function checkLayout(page: Page, where: string) {
+  const problems = await page.evaluate(() => {
+    const out: string[] = [];
+    const W = innerWidth, H = innerHeight;
+    if (document.documentElement.scrollWidth > W) out.push(`página mais larga que a tela (${document.documentElement.scrollWidth} > ${W})`);
+    const name = (e: Element) => `${e.className || e.tagName} "${(e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 30)}"`;
+    const top = [...document.querySelectorAll('.sheet')].at(-1) ?? document;
+    for (const e of top.querySelectorAll('button, input, textarea, h1, h2, p, .big-q')) {
+      const r = e.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      if (e.closest('.rail ul, .emoji-log, .confetti')) continue;
+      if (r.left < -1 || r.right > W + 1) out.push(`fora da largura: ${name(e)} ${Math.round(r.left)}–${Math.round(r.right)}`);
+      if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX === 'visible' && getComputedStyle(e).display !== 'inline') out.push(`texto vazando: ${name(e)}`);
+      if (e.matches('button') && !e.closest('.emoji-grid') && r.height < 40) out.push(`botão baixo (${Math.round(r.height)}px): ${name(e)}`);
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const pane = e.closest('.emoji-grid, .body, .in')?.getBoundingClientRect();
+      if (e.matches('button:not(:disabled)') && cx > 0 && cx < W && cy > 0 && cy < H && (!pane || (cy > pane.top && cy < pane.bottom)) && !document.querySelector('.toast')) {
+        const hit = document.elementFromPoint(cx, cy);
+        if (hit && !e.contains(hit) && !hit.closest('.shade')) out.push(`botão coberto por ${name(hit)}: ${name(e)}`);
+      }
+      if (e.closest('.foot') && H > 460 && (r.bottom > H + 1 || r.top < 0)) out.push(`rodapé fora da tela: ${name(e)}`);
+    }
+    const sheet = document.querySelector('.sheet')?.getBoundingClientRect();
+    if (sheet && (sheet.top < 0 || sheet.bottom > H + 1)) out.push(`folha fora da tela (${Math.round(sheet.top)}–${Math.round(sheet.bottom)} de ${H})`);
+    const fit = document.querySelector('.body.fit');
+    if (fit && fit.scrollHeight > fit.clientHeight + 2) out.push(`tela fixa com conteúdo cortado (${fit.scrollHeight} > ${fit.clientHeight})`);
+    // Rodapé por cima do conteúdo ou vice-versa.
+    const body = document.querySelector('.body')?.getBoundingClientRect(), f = document.querySelector('.foot')?.getBoundingClientRect();
+    if (body && f && H > 460 && body.bottom > f.top + 1) out.push('rodapé sobreposto ao conteúdo');
+    return out;
+  });
+  expect(problems, `layout em ${where}`).toEqual([]);
+}
+
+/** Segura o folheto, lê o que aparece e solta. */
+export async function peek(page: Page): Promise<string> {
+  const card = page.locator('.hold');
+  await page.waitForTimeout(520);
+  const r = (await card.boundingBox())!;
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+  await page.mouse.down();
+  await expect(card).toHaveClass(/open/);
+  const text = await page.locator('.page-in').innerText();
+  await page.waitForTimeout(320);
+  await page.mouse.up();
+  await expect(card).not.toHaveClass(/open/);
+  await expect(page.locator('.page-in')).toBeEmpty();
+  return text;
+}
+
+export interface Plan {
+  /** Quem a roda acusa em cada votação. Sem isso, acusa um impostor vivo. */
+  accuse?: (m: Match) => string[];
+  guess?: boolean;
+  onStage?: (m: Match) => Promise<void>;
+}
+
+const hostile = ['impostor', 'infiltrado', 'blefador', 'sabichao'];
+const defaultTarget = (m: Match) => [(m.vote!.candidates.find((id) => hostile.includes(m.seats.find((s) => s.player.id === id)!.role)) ?? m.vote!.candidates[0])!];
+const nameOf = (m: Match, id: string) => (id === '#nenhum' ? 'Não tem impostor' : id === '#todos' ? 'Todos são impostores' : m.seats.find((s) => s.player.id === id)!.player.name);
+
+async function choose(page: Page, m: Match, ids: string[]) {
+  for (const id of ids) await page.locator('.crowd button, .declare button').filter({ hasText: new RegExp(`^${nameOf(m, id)}$`) }).click();
+}
+
+/** Joga a partida aberta até o resultado, só pela interface, conferindo cada etapa. */
+export async function playThrough(page: Page, plan: Plan = {}): Promise<Match> {
+  const visited = new Set<string>();
+  for (let guard = 0; guard < 400; guard++) {
+    const m = (await match(page))!;
+    if (!visited.has(m.stage)) {
+      visited.add(m.stage);
+      if (m.stage === 'apuracao') await expect(main(page)).toBeEnabled();
+      await page.waitForTimeout(200);
+      await checkLayout(page, `${m.modeId}/${m.stage}`);
+      await plan.onStage?.(m);
+    }
+    if (m.stage === 'resultado') return m;
+    await step(page, m, plan);
+    await expect.poll(async () => JSON.stringify(await match(page)), { message: `a partida não andou em ${m.stage}` }).not.toBe(JSON.stringify(m));
+  }
+  throw new Error('A partida não terminou');
+}
+
+async function answer(page: Page, m: Match, i: number) {
+  const kind = m.content.answerKind;
+  if (kind === 'nota') await page.locator('.notes button').nth(i % 11).click();
+  else if (kind === 'jogador') await page.locator('.choice button').nth(i % m.seats.length).click();
+  else await page.locator('input.field').fill(kind === 'numero' ? String(10 + i) : `Resposta ${i + 1}`);
+}
+
+async function step(page: Page, m: Match, plan: Plan) {
+  switch (m.stage) {
+    case 'revelacao': {
+      const seat = m.seats[m.revealIndex]!;
+      await expect(page.locator('.cover .name')).toHaveText(seat.player.name);
+      await expect(main(page)).toBeDisabled();
+      const text = await peek(page);
+      expect(text).toContain(seat.secret.main);
+      expect(text).toContain(seat.secret.kicker);
+      if (m.content.kind === 'perguntas' && m.options.answerMode === 'individual') {
+        await checkLayout(page, `${m.modeId}/resposta`);
+        await answer(page, m, m.revealIndex);
+      }
+      return main(page).click();
+    }
+    case 'registro':
+      for (let i = 0; i < m.seats.length; i++) {
+        await answer(page, m, i);
+        await main(page).or(page.getByRole('button', { name: /Próxima|Ver o mural/ })).last().click();
+      }
+      return;
+    case 'turnos': {
+      const valendo = page.getByRole('button', { name: 'Valendo' });
+      if (await valendo.isVisible()) return valendo.click();
+      if (m.modifiers.includes('emoji')) {
+        // Cada volta começa com a escolha vazia, mesmo para quem já jogou a anterior.
+        await expect(page.locator('.emoji-out')).toBeEmpty();
+        await page.locator('.emoji-grid button').nth(m.turn * 7).click();
+        await page.locator('.emoji-grid button').nth(m.turn * 7 + 3).click();
+      }
+      return main(page).click();
+    }
+    case 'desenho': {
+      if (await page.locator('.gate').isVisible()) {
+        await expect(page.locator('.gate h2')).toHaveText(m.seats.find((s) => s.player.id === m.order[m.turn])!.player.name);
+        await main(page).click();
+        await expect(page.locator('.easel canvas')).toBeVisible();
+      }
+      const r = (await page.locator('.easel canvas').boundingBox())!;
+      const at = (x: number, y: number): [number, number] => [r.x + r.width * x, r.y + r.height * y];
+      const k = m.strokes.length;
+      await page.mouse.move(...at(0.1 + (k % 5) * 0.12, 0.15));
+      await page.mouse.down();
+      await page.mouse.move(...at(0.25 + (k % 5) * 0.12, 0.5), { steps: 6 });
+      await page.mouse.move(...at(0.1 + (k % 7) * 0.1, 0.8), { steps: 6 });
+      await page.mouse.up();
+      await expect.poll(async () => (await match(page))!.strokes.length).toBe(k + 1);
+      return main(page).click();
+    }
+    case 'votacao': {
+      const targets = (plan.accuse ?? defaultTarget)(m);
+      const digital = m.options.voting === 'digital' || m.base === 'faccoes';
+      if (!digital) {
+        if (!targets.length) return page.getByRole('button', { name: 'Não houve acordo' }).click();
+        await choose(page, m, targets);
+        return main(page).click();
+      }
+      const voter = m.vote!.voters.find((id) => !(id in m.vote!.ballots))!;
+      await expect(page.locator('.gate h2')).toHaveText(nameOf(m, voter));
+      await main(page).click();
+      const others = m.vote!.candidates.filter((id) => id !== voter);
+      const pick = m.base === 'faccoes'
+        ? others.filter((id) => m.seats.find((s) => s.player.id === id)!.role === m.seats.find((s) => s.player.id === voter)!.role)
+        : targets.filter((t) => t !== voter).slice(0, 1);
+      await expect(page.locator('.crowd button').filter({ hasText: new RegExp(`^${nameOf(m, voter)}$`) })).toHaveCount(0);
+      await choose(page, m, pick.length ? pick : [others[0] ?? m.vote!.declarations[0]!]);
+      return main(page).click();
+    }
+    case 'chance':
+      await expect(page.locator('body')).not.toContainText(m.content.truth);
+      await page.locator('input.field').fill('Meu palpite');
+      await main(page).click();
+      await expect(page.locator('.truth').last()).toContainText(m.content.truth);
+      return page.getByRole('button', { name: plan.guess ? 'Acertou' : 'Errou', exact: true }).click();
+    default:
+      return main(page).click();
+  }
+}
+
+export async function openMatch(page: Page, url: string, mode: string) {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Jogar', exact: true }).click();
+  const next = page.getByRole('button', { name: 'Escolher o jogo' });
+  await next.or(page.getByText('Escolha o jogo')).first().waitFor();
+  if (await next.isVisible()) await next.click();
+  await page.locator('.booklet').filter({ has: page.getByRole('heading', { name: mode, exact: true }) }).first().click();
+  await expect(page.locator('.mode-head h1')).toHaveText(mode);
+  await main(page).click();
+}
+
+/** Coloca no aparelho uma partida pronta, criada pelo motor, para testar situações específicas. */
+export async function inject(page: Page, m: Match) {
+  await page.addInitScript((data) => {
+    if (!localStorage.getItem('cdp:partida')) localStorage.setItem('cdp:partida', data);
+  }, JSON.stringify({ state: { match: m }, version: 1 }));
+}
+export const resume = (page: Page) => page.getByRole('button', { name: 'Continuar', exact: true }).click();
+/** Vê e passa o celular até a última pessoa. */
+export async function revealAll(page: Page) {
+  for (let m = await match(page); m?.stage === 'revelacao'; m = await match(page)) {
+    await peek(page);
+    await main(page).click();
+    await expect.poll(async () => { const x = await match(page); return `${x?.stage}${x?.revealIndex}`; }).not.toBe(`${m.stage}${m.revealIndex}`);
+  }
+}
+/** Simula a tela bloqueada ou a troca de aplicativo. */
+export const setHidden = (page: Page, hidden: boolean) => page.evaluate((h) => {
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (h ? 'hidden' : 'visible') });
+  document.dispatchEvent(new Event('visibilitychange'));
+}, hidden);

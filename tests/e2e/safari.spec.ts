@@ -1,0 +1,55 @@
+import type { ModeId, MatchOptions } from '../../src/engine/types';
+import { MODES } from '../../src/engine/modes';
+import { make } from '../unit/helpers';
+import { checkLayout, expect, inject, main, openMatch, playThrough, resume, seed, stored, test } from './kit';
+
+const PHONES: [number, number][] = [[375, 667], [393, 852]];
+const CASES: [ModeId, number, Partial<MatchOptions>, Partial<MatchOptions>?][] = [
+  ['invisivel', 5, {}, { voting: 'digital' }],
+  ['pergunta', 4, {}],
+  ['desenho', 4, { laps: 1 }],
+  ['local', 5, {}],
+  ['faccoes', 6, {}],
+  ['misterioso', 5, { scenarios: ['um'] }],
+];
+
+CASES.forEach(([mode, players, options, shared], i) => {
+  const [width, height] = PHONES[i % 2]!;
+  test(`${MODES[mode].name} no WebKit em ${width}x${height}`, async ({ page, url }) => {
+    await page.setViewportSize({ width, height });
+    await seed(page, { players, perMode: { [mode]: options }, shared, theme: i % 2 ? 'sol' : 'noite', motion: true });
+    await openMatch(page, url, MODES[mode].name);
+    await playThrough(page, { onStage: async (m) => void (await page.screenshot({ path: `test-results/etapas/safari-${mode}-${m.stage}.png` })) });
+  });
+});
+
+test('menus no WebKit', async ({ page, url }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await seed(page, { players: 5, lastMode: 'classico' });
+  await page.goto(url);
+  await page.waitForTimeout(300);
+  await checkLayout(page, 'início');
+  await page.screenshot({ path: 'test-results/etapas/safari-inicio.png' });
+  await page.getByRole('button', { name: 'Jogar', exact: true }).click();
+  await page.waitForTimeout(300);
+  await checkLayout(page, 'modos');
+  await page.screenshot({ path: 'test-results/etapas/safari-modos.png' });
+  await page.getByRole('button', { name: 'Voltar' }).click();
+  await page.getByRole('button', { name: 'Ajustes' }).click();
+  await page.getByRole('radio', { name: 'Sol forte' }).click();
+  await page.waitForTimeout(300);
+  await checkLayout(page, 'ajustes');
+  expect((await stored<{ theme: string }>(page, 'ajustes')).theme).toBe('sol');
+});
+
+test('partida aberta volta sem mostrar segredo no WebKit', async ({ page, url }) => {
+  await seed(page, { players: 4 });
+  const m = make('classico', 4, {}, 3).match;
+  await inject(page, m);
+  await page.goto(url);
+  await resume(page);
+  await main(page).click();
+  await page.reload();
+  await resume(page);
+  for (const s of m.seats) expect(await page.content()).not.toContain(s.secret.note);
+});
