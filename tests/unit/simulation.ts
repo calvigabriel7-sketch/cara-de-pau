@@ -75,7 +75,7 @@ function verify(m: Match, n: number) {
   must(m.seats.length === n, 'número de lugares');
   for (const s of m.seats) {
     must(def.roles.includes(s.role), `papel ${s.role}`);
-    must(!!s.secret.main && !/undefined|null\b|\{/.test(s.secret.kicker + s.secret.main + s.secret.note), `segredo ${JSON.stringify(s.secret)}`);
+    must(!!(s.secret.role || s.secret.main) && !/undefined|null\b|\{/.test((s.secret.role ?? '') + s.secret.kicker + s.secret.main + s.secret.note), `segredo ${JSON.stringify(s.secret)}`);
   }
   must(o.winners.every((id) => ids.includes(id)), 'vencedor fora da partida');
   must(Object.values(o.points).every((p) => Number.isInteger(p) && p >= 0), 'pontos');

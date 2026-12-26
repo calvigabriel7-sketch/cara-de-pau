@@ -38,8 +38,9 @@ export const pista: ModeDefinition = {
       seats: ctx.players.map((p) =>
         impostors.includes(p.id)
           ? seat(p, 'impostor', '', {
-              kicker: clue ? 'Você é o impostor. Sua pista:' : 'Você é',
-              main: clue || 'O impostor',
+              role: 'Você é o impostor',
+              kicker: clue ? 'Sua pista' : '',
+              main: clue ?? '',
               note: partnersNote(ctx, p.id, impostors, clue ? 'A palavra tem a ver com isso. Não diga a pista em voz alta.' : 'Desta vez, sem pista nenhuma.'),
             })
           : seat(p, 'comum', w.word, { kicker: 'A palavra é', main: w.word, note: 'O impostor tem uma pista. Não facilite.' }),

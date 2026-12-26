@@ -42,8 +42,8 @@ export const desenho: ModeDefinition = {
         if (!impostors.includes(p.id)) return seat(p, 'comum', d.text, { kicker: 'Desenhem', main: d.text, note: 'Acrescente só um pedaço. Não resolva o desenho sozinho.' });
         const note = partnersNote(ctx, p.id, impostors, 'Olhe o desenho e acrescente algo que combine.');
         return seat(p, 'impostor', '', ctx.options.drawClue
-          ? { kicker: 'Você é o impostor. Sua pista:', main: d.clue, note }
-          : { kicker: 'Você é', main: 'O impostor', note });
+          ? { role: 'Você é o impostor', kicker: 'Sua pista', main: d.clue, note }
+          : { role: 'Você é o impostor', kicker: '', main: '', note });
       }),
     };
   },

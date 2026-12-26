@@ -131,7 +131,8 @@ function People({ m }: { m: Match }) {
     const parts = [m.scenario === 'todos' ? '' : roleName(s.role, m)];
     // A palavra comum já está no alto; aqui só entra o que foge dela.
     if (s.item && s.item !== m.content.truth && m.content.kind !== 'perguntas' && m.content.kind !== 'historias') parts.push(s.item);
-    if (special(s) && !s.item && !['O impostor', 'O blefador'].includes(s.secret.main)) parts.push(`pista: ${s.secret.main}`);
+    // 'O impostor' e 'O blefador' vinham em `main` nas partidas salvas pela versão 1.0.0.
+    if (special(s) && !s.item && s.secret.main && !['O impostor', 'O blefador'].includes(s.secret.main)) parts.push(`pista: ${s.secret.main}`);
     if (m.options.format === 'eliminacao' && !s.alive) parts.push(`saiu na rodada ${m.log.find((l) => l.out === s.player.id)!.number}`);
     const ballot = last?.ballots[s.player.id]?.[0];
     if (m.options.voting === 'digital' && ballot && m.options.format === 'unica' && !ballot.startsWith('#')) parts.push(`votou em ${m.seats.filter((x) => last!.ballots[s.player.id]!.includes(x.player.id)).map((x) => x.player.name).join(', ')}`);

@@ -36,7 +36,7 @@ export const local: ModeDefinition = {
       special: impostors,
       seats: ctx.players.map((p) => {
         if (impostors.includes(p.id))
-          return seat(p, 'impostor', '', { kicker: 'Você é', main: 'O impostor', note: partnersNote(ctx, p.id, impostors, 'Descubra que lugar é esse sem parecer perdido.') });
+          return seat(p, 'impostor', '', { role: 'Você é o impostor', kicker: '', main: '', note: partnersNote(ctx, p.id, impostors, 'Descubra que lugar é esse sem parecer perdido.') });
         const role = ctx.options.placeRoles ? roles[next++ % roles.length]! : '';
         return seat(p, 'comum', role ? `${place.place} (${role})` : place.place, {
           kicker: 'Vocês estão em',

@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 import { make } from '../unit/helpers';
-import { expect, inject, main, match, peek, resume, seed, setHidden, test } from './kit';
+import { expect, headline, inject, main, match, peek, resume, seed, setHidden, test } from './kit';
 
 const press = async (page: import('@playwright/test').Page) => {
   await page.waitForTimeout(520);
@@ -20,12 +20,13 @@ test.beforeEach(async ({ page, url }) => {
 
 test('o segredo só existe na página enquanto o dedo segura', async ({ page }) => {
   const m = (await match(page))!;
-  const secrets = [...new Set(m.seats.map((s) => s.secret.main))];
+  const secrets = [...new Set(m.seats.map(headline))];
+  expect(secrets).toHaveLength(2);
   for (const seat of m.seats) {
     await expect(page.locator('.cover .name')).toHaveText(seat.player.name);
     const closed = await page.content();
     for (const s of secrets) expect(closed).not.toContain(s);
-    expect(await peek(page)).toContain(seat.secret.main);
+    expect(await peek(page)).toContain(headline(seat));
     const after = await page.content();
     for (const s of secrets) expect(after).not.toContain(s);
     await main(page).click();
@@ -74,7 +75,7 @@ test('com o dedo de verdade: toque longo mantém aberto, soltar fecha', async ({
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: at.x + 6, y: at.y + 14 }] });
   await page.waitForTimeout(1400);
   await expect(page.locator('.hold')).toHaveClass(/open/);
-  await expect(page.locator('.page-in .main')).toBeVisible();
+  await expect(page.locator('.page-in :is(.role, .main):not(:empty)').first()).toBeVisible();
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await expect(page.locator('.hold')).not.toHaveClass(/open/);
   await expect(page.locator('.page-in')).toBeEmpty();
@@ -93,7 +94,8 @@ test('toque rápido demais na passagem não abre o folheto do próximo', async (
 
 test('fechar e reabrir o app nunca mostra o segredo', async ({ page }) => {
   await press(page);
-  const secret = (await match(page))!.seats[0]!.secret.main;
+  const secret = headline((await match(page))!.seats[0]!);
+  expect(secret).not.toBe('');
   await page.reload();
   expect(await page.content()).not.toContain(secret);
   await expect(page.getByText('Partida aberta')).toBeVisible();

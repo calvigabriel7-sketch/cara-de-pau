@@ -1,6 +1,6 @@
 {
   "name": "cara-de-pau",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Jogo de blefe e dedução para jogar presencialmente com um só celular. Funciona sem internet.",

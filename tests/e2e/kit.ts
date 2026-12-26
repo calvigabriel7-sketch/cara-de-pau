@@ -1,5 +1,5 @@
 import { test as base, expect, type Page } from '@playwright/test';
-import type { Match, MatchOptions, ModeId, Player } from '../../src/engine/types';
+import type { Match, MatchOptions, ModeId, Player, Seat } from '../../src/engine/types';
 import { Site } from './server';
 
 export const NAMES = ['Gabriel', 'Lucas', 'Pedro', 'Eduardo', 'João', 'Maria Fernanda', 'Bia', 'Zeca', 'Lívia', 'Tati', 'Nando', 'Duda', 'Rafa', 'Léo', 'Cris', 'Malu', 'Beto', 'Nina', 'Ivo', 'Gil', 'Rosa', 'Tom', 'Vera', 'Caio'];
@@ -81,8 +81,11 @@ export async function checkLayout(page: Page, where: string) {
   expect(problems, `layout em ${where}`).toEqual([]);
 }
 
+/** O que denuncia o jogador: o papel, para quem sabe que mente, ou o conteúdo recebido. */
+export const headline = (s: Seat) => s.secret.role ?? s.secret.main;
+
 /** Segura o folheto, lê o que aparece e solta. */
-export async function peek(page: Page): Promise<string> {
+export async function peek(page: Page, whileOpen?: () => Promise<void>): Promise<string> {
   const card = page.locator('.hold');
   await page.waitForTimeout(520);
   const r = (await card.boundingBox())!;
@@ -90,7 +93,24 @@ export async function peek(page: Page): Promise<string> {
   await page.mouse.down();
   await expect(card).toHaveClass(/open/);
   const text = await page.locator('.page-in').innerText();
+  // Segredo inteiro à vista: nada cortado, nenhuma palavra partida no meio.
+  const cut = await page.evaluate(() => {
+    const box = document.querySelector<HTMLElement>('.page-in')!;
+    const last = box.lastElementChild as HTMLElement, limit = box.clientHeight - parseFloat(getComputedStyle(box).paddingBottom);
+    const out = last.offsetTop + last.offsetHeight > limit + 1 || box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1 ? [`folheto cortado (${box.scrollWidth}x${box.scrollHeight} em ${box.clientWidth}x${box.clientHeight})`] : [];
+    for (const p of box.querySelectorAll('p')) {
+      const node = p.firstChild as Text | null, range = document.createRange();
+      for (const w of node?.data.matchAll(/[^\s-]+-?/g) ?? []) {
+        range.setStart(node!, w.index);
+        range.setEnd(node!, w.index + w[0].length);
+        if (range.getClientRects().length > 1) out.push(`palavra partida: ${w[0]}`);
+      }
+    }
+    return out;
+  });
+  expect(cut, text).toEqual([]);
   await page.waitForTimeout(320);
+  await whileOpen?.();
   await page.mouse.up();
   await expect(card).not.toHaveClass(/open/);
   await expect(page.locator('.page-in')).toBeEmpty();
@@ -147,6 +167,7 @@ async function step(page: Page, m: Match, plan: Plan) {
       const text = await peek(page);
       expect(text).toContain(seat.secret.main);
       expect(text).toContain(seat.secret.kicker);
+      expect(text).toContain(seat.secret.role ?? '');
       if (m.content.kind === 'perguntas' && m.options.answerMode === 'individual') {
         await checkLayout(page, `${m.modeId}/resposta`);
         await answer(page, m, m.revealIndex);

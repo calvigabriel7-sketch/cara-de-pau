@@ -36,8 +36,8 @@ export const mimica: ModeDefinition = {
       if (variant === 'diferente') return { kicker: 'Sua ação é', main: a.alt, note: 'Pode ser a ação da maioria. Pode ser que não.' };
       const note = partnersNote(ctx, id, impostors, 'Observe os gestos dos outros e improvise o seu.');
       return variant === 'pista'
-        ? { kicker: 'Você é o impostor. Sua pista:', main: a.clue, note }
-        : { kicker: 'Você é', main: 'O impostor', note };
+        ? { role: 'Você é o impostor', kicker: 'Sua pista', main: a.clue, note }
+        : { role: 'Você é o impostor', kicker: '', main: '', note };
     };
     return {
       content: { id: a.id, kind: 'mimicas', label: 'A ação era', truth: a.text, alt: variant === 'diferente' ? a.alt : '', category: 'Mímica', categoryId: 'mimicas' },

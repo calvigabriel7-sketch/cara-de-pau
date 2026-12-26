@@ -70,6 +70,8 @@ export type Scenario = 'nenhum' | 'um' | 'dois' | 'varios' | 'todos';
 
 /** O que aparece dentro do folheto quando o jogador segura para ver. */
 export interface Secret {
+  /** "Você é o impostor", em letra gigante. Só para quem sabe o próprio papel. */
+  role?: string;
   kicker: string;
   main: string;
   note: string;

@@ -303,13 +303,19 @@ textarea.field { min-height: 120px; resize: none; line-height: 1.4; }
 .folheto { position: relative; flex: 1; min-height: 230px; perspective: 1100px; }
 .folheto.compact { min-height: 168px; }
 .page-in, .cover { position: absolute; inset: 0; clip-path: var(--cut-2); }
-.page-in { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 26px 22px; background: var(--branco); color: var(--ink); text-align: center; }
-.page-in .kicker { font-weight: 700; font-size: 1.1rem; line-height: 1.25; }
-.page-in .main { align-self: center; font: 900 var(--fs, 3.4rem)/0.95 var(--display); overflow-wrap: anywhere; text-wrap: balance; }
-.page-in .note { font-size: 1rem; line-height: 1.32; font-weight: 600; }
+.page-in { container-type: size; display: flex; flex-direction: column; gap: 10px; padding: 26px 22px; background: var(--branco); color: var(--ink); text-align: center; }
+.page-in p:empty { display: none; }
+.page-in .kicker { font-weight: 700; font-size: calc(1.1rem * var(--fit, 1)); line-height: 1.25; }
+.page-in .main { margin-block: auto; font: 900 calc(var(--fs, 3.4rem) * var(--fit, 1) * var(--word, 1))/0.95 var(--display); text-wrap: balance; }
+.page-in .note { font-size: calc(1rem * var(--fit, 1)); line-height: 1.32; font-weight: 600; }
+/* Papel de quem sabe que mente: ocupa a largura do folheto, em duas linhas. */
+.page-in .role { margin-block: auto; font: 900 calc(min(27cqw, 32cqh) * var(--fit, 1))/0.88 var(--display); }
+.page-in .role:has(~ .main:not(:empty)) { margin-block: 0; font-size: calc(min(25cqw, 20cqh) * var(--fit, 1)); }
+.page-in .role:not(:empty) ~ .kicker { margin-top: auto; }
+.page-in .role:not(:empty) ~ .main { margin-top: 0; font-size: calc(var(--fs) * 0.68 * var(--fit, 1) * var(--word, 1)); }
 .compact .page-in { padding: 14px 16px; gap: 4px; }
-.compact .page-in .kicker, .compact .page-in .note { font-size: 0.9rem; }
-.compact .page-in .main { font-size: calc(var(--fs, 3.4rem) * 0.66); }
+.compact .page-in .kicker, .compact .page-in .note { font-size: calc(0.9rem * var(--fit, 1)); }
+.compact .page-in .main { font-size: calc(var(--fs, 3.4rem) * 0.66 * var(--fit, 1) * var(--word, 1)); }
 .cover { display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 6px; padding: 24px 18px; background: var(--paper); color: var(--ink); transform-origin: 0 50%; backface-visibility: hidden; transition: transform 0.24s cubic-bezier(0.3, 0.8, 0.4, 1); }
 .cover::before { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: 0.16; mask: var(--chips); -webkit-mask: var(--chips); }
 .cover .face { width: auto; height: 100%; max-height: min(34dvh, 270px); min-height: 0; max-width: 78%; z-index: 1; }

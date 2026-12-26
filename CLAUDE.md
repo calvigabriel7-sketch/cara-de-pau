@@ -47,6 +47,8 @@ Etapas (`Stage`): `regras`, `revelacao`, `registro`, `mural`, `turnos`, `desenho
 
 **Segredo.** O segredo só existe no HTML enquanto o dedo segura o folheto. Soltar, minimizar, bloquear ou trocar de aba esconde na hora. Som, vibração, tempo, cor e tamanho por fora são idênticos para todos os papéis. Não existe voltar para o jogador anterior, e recarregar nunca reabre um segredo. `tests/e2e/privacy.spec.ts` compara pixels, sons e vibrações entre papéis; não afrouxe esse teste.
 
+**Quem sabe que mente** recebe `secret.role` ("Você é o impostor"), o maior texto do folheto. A pista, quando existe, vai em `main`, menor. Texto comprido encolhe até caber; `tests/e2e/reveal.spec.ts` confere o tamanho e os cortes em três telas.
+
 **Modos em que ninguém sabe o próprio papel** (Invisível, Pergunta, Misterioso, Facções, História): o texto da revelação não pode sugerir que a pessoa é impostora.
 
 **Vitória padrão.** O grupo vence ao tirar todos os impostores; os impostores vencem ao igualar o grupo em número. No formato `unica` há uma votação só: pegar um impostor basta. Empate segue a opção `tie`. Misterioso e Facções têm `judge` próprio.

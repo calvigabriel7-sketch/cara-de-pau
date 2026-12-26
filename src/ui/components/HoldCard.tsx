@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { buzz, sfx } from '../../audio/sounds';
 import type { Paper } from '../../engine/modes';
 import type { Player, Secret } from '../../engine/types';
@@ -27,6 +27,7 @@ export function HoldCard({ player, secret, paper, compact, onSeen }: { player: P
   const openedAt = useRef(0);
   const mountedAt = useRef(Date.now());
   const isOpen = useRef(false);
+  const page = useRef<HTMLDivElement>(null);
 
   const show = useCallback(() => {
     if (isOpen.current || Date.now() - mountedAt.current < ARM_MS || document.visibilityState !== 'visible') return;
@@ -57,6 +58,21 @@ export function HoldCard({ player, secret, paper, compact, onSeen }: { player: P
     };
   }, [hide]);
 
+  // Antes de aparecer: encolhe a letra até a maior palavra caber na largura e o texto todo na altura.
+  useLayoutEffect(() => {
+    const el = page.current;
+    if (!open || !el) return;
+    const main = el.querySelector<HTMLElement>('.main')!;
+    if (main.scrollWidth > main.clientWidth) el.style.setProperty('--word', ((main.clientWidth / main.scrollWidth) * 0.98).toFixed(3));
+    const last = el.lastElementChild as HTMLElement;
+    const limit = el.clientHeight - parseFloat(getComputedStyle(el).paddingBottom);
+    for (let fit = 0.95; last.offsetTop + last.offsetHeight > limit + 1 && fit > 0.55; fit -= 0.05) el.style.setProperty('--fit', fit.toFixed(2));
+    return () => {
+      el.style.removeProperty('--word');
+      el.style.removeProperty('--fit');
+    };
+  }, [open]);
+
   return (
     <div
       className={`hold ${open ? 'open' : ''}`}
@@ -77,9 +93,11 @@ export function HoldCard({ player, secret, paper, compact, onSeen }: { player: P
       onBlur={hide}
     >
       <div className={`folheto p-${paper} ${compact ? 'compact' : ''}`}>
-        <div className="page-in" aria-live="polite">
+        <div ref={page} className="page-in" aria-live="polite">
           {open && (
             <>
+              {/* Os mesmos elementos para todos os papéis; os vazios não ocupam espaço. */}
+              <p className="role">{secret.role}</p>
               <p className="kicker">{secret.kicker}</p>
               <p className="main" style={{ '--fs': fontFor(secret.main) } as React.CSSProperties}>{secret.main}</p>
               <p className="note">{secret.note}</p>

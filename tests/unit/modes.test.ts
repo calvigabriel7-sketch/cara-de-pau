@@ -67,13 +67,13 @@ describe('distribuição por modo', () => {
       const expected = clueLevel === 'categoria' ? word.category : word.clues[clueLevel];
       expect(secretsOf(m, 'impostor')[0]!.main).toBe(expected);
     }
-    expect(secretsOf(make('pista', 5, { clueLevel: 'nenhuma' }).match, 'impostor')[0]!.main).toBe('O impostor');
+    expect(secretsOf(make('pista', 5, { clueLevel: 'nenhuma' }).match, 'impostor')[0]!.role).toBe('Você é o impostor');
   });
 
   it('invisível: a tela não diferencia ninguém além da palavra', () => {
     for (let seed = 0; seed < 200; seed++) {
       const { match: m } = make('invisivel', 6, {}, seed);
-      expect(new Set(m.seats.map((s) => s.secret.kicker + s.secret.note)).size).toBe(1);
+      expect(new Set(m.seats.map((s) => `${s.secret.role}${s.secret.kicker}${s.secret.note}`)).size).toBe(1);
       const odd = m.seats.filter((s) => s.role === 'impostor');
       expect(odd).toHaveLength(1);
       expect(odd[0]!.item).toBe(m.content.alt);
@@ -93,7 +93,7 @@ describe('distribuição por modo', () => {
     expect(m.seats.filter((s) => s.role === 'infiltrado')).toHaveLength(2);
     expect(m.seats.filter((s) => s.role === 'blefador')).toHaveLength(2);
     expect(secretsOf(m, 'infiltrado')[0]!.note).toBe(secretsOf(m, 'comum')[0]!.note);
-    expect(secretsOf(m, 'blefador')[0]!.main).toBe('O blefador');
+    expect(secretsOf(m, 'blefador')[0]!.role).toBe('Você é o blefador');
   });
 
   it('misturadas: quantidades impossíveis são ajustadas', () => {
@@ -106,7 +106,7 @@ describe('distribuição por modo', () => {
     for (let seed = 0; seed < 300; seed++) {
       const { match: m } = make('pergunta', 5, {}, seed);
       expect(m.content.truth + m.content.alt).not.toContain('{');
-      expect(new Set(m.seats.map((s) => s.secret.kicker + s.secret.note)).size).toBe(1);
+      expect(new Set(m.seats.map((s) => `${s.secret.role}${s.secret.kicker}${s.secret.note}`)).size).toBe(1);
       expect(m.content.answerKind).toBeTruthy();
     }
   });
@@ -127,16 +127,16 @@ describe('distribuição por modo', () => {
   });
 
   it('mímica: três variantes para o impostor', () => {
-    expect(secretsOf(make('mimica', 5, { mimicVariant: 'sem' }).match, 'impostor')[0]!.main).toBe('O impostor');
+    expect(secretsOf(make('mimica', 5, { mimicVariant: 'sem' }).match, 'impostor')[0]!.role).toBe('Você é o impostor');
     const clue = make('mimica', 5, { mimicVariant: 'pista' }).match;
     expect(secretsOf(clue, 'impostor')[0]!.main).toBe(SOURCE.actions.find((a) => a.id === clue.content.id)!.clue);
     const other = make('mimica', 5, { mimicVariant: 'diferente' }).match;
     expect(secretsOf(other, 'impostor')[0]!.main).toBe(other.content.alt);
-    expect(new Set(other.seats.map((s) => s.secret.kicker + s.secret.note)).size).toBe(1);
+    expect(new Set(other.seats.map((s) => `${s.secret.role}${s.secret.kicker}${s.secret.note}`)).size).toBe(1);
   });
 
   it('desenho: pista parcial só quando pedida', () => {
-    expect(secretsOf(make('desenho', 5).match, 'impostor')[0]!.main).toBe('O impostor');
+    expect(secretsOf(make('desenho', 5).match, 'impostor')[0]!.role).toBe('Você é o impostor');
     expect(secretsOf(make('desenho', 5, { drawClue: true }).match, 'impostor')[0]!.kicker).toMatch(/pista/);
   });
 
@@ -150,7 +150,7 @@ describe('distribuição por modo', () => {
     const count = (s: string, n: number, seed: number) => {
       const { match: m } = make('misterioso', n, { scenarios: [s as never] }, seed);
       expect(m.scenario).toBe(s);
-      expect(new Set(m.seats.map((x) => x.secret.kicker + x.secret.note)).size).toBe(1);
+      expect(new Set(m.seats.map((x) => `${x.secret.role}${x.secret.kicker}${x.secret.note}`)).size).toBe(1);
       return { odd: m.seats.filter((x) => x.role === 'impostor').length, words: new Set(m.seats.map((x) => x.item)).size };
     };
     for (let seed = 0; seed < 60; seed++) {
@@ -178,7 +178,7 @@ describe('distribuição por modo', () => {
           expect(Math.min(a, b)).toBeGreaterThanOrEqual(2);
         }
     const { match: m } = make('faccoes', 9, { factionSplit: 'assimetrico' });
-    expect(new Set(m.seats.map((s) => s.secret.kicker + s.secret.note)).size).toBe(1);
+    expect(new Set(m.seats.map((s) => `${s.secret.role}${s.secret.kicker}${s.secret.note}`)).size).toBe(1);
     expect(m.seats.some((s) => isHostile(s.role))).toBe(false);
   });
 });

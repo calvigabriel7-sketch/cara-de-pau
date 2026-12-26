@@ -42,7 +42,7 @@ export const misturadas: ModeDefinition = {
       seats: ctx.players.map((p) => {
         if (inf.includes(p.id)) return seat(p, 'infiltrado', alt, { ...BLIND, main: alt });
         if (special.includes(p.id))
-          return seat(p, 'blefador', '', { kicker: 'Você é', main: 'O blefador', note: 'Ficou sem palavra. Improvise como se soubesse de tudo.' });
+          return seat(p, 'blefador', '', { role: 'Você é o blefador', kicker: '', main: '', note: 'Ficou sem palavra. Improvise como se soubesse de tudo.' });
         return seat(p, 'comum', main, { ...BLIND, main });
       }),
     };

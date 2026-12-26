@@ -36,8 +36,9 @@ export const classico: ModeDefinition = {
       seats: ctx.players.map((p) =>
         impostors.includes(p.id)
           ? seat(p, 'impostor', '', {
-              kicker: 'Você é',
-              main: 'O impostor',
+              role: 'Você é o impostor',
+              kicker: '',
+              main: '',
               note: partnersNote(ctx, p.id, impostors, 'Escute as dicas, improvise a sua e descubra a palavra.'),
             })
           : seat(p, 'comum', w.word, { kicker: 'A palavra é', main: w.word, note: 'Dê uma dica que só quem sabe a palavra entenda.' }),
