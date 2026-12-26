@@ -54,7 +54,7 @@ test('todas as palavras do jogo cabem inteiras no menor celular', async ({ page,
   await page.goto(url);
   for (const word of hard) {
     m.seats[m.revealIndex]!.secret.main = word;
-    await page.evaluate((s) => localStorage.setItem('cdp:partida', s), JSON.stringify({ state: { match: m }, version: 1 }));
+    await page.evaluate((s) => localStorage.setItem('cdp:partida', s), JSON.stringify({ state: { match: m }, version: 2 }));
     await page.reload();
     await resume(page);
     expect(await peek(page)).toContain(word);

@@ -2,7 +2,7 @@ import type { ContentSource } from '../content-types';
 import { drawFresh } from '../draw';
 import type { MatchOptions } from '../types';
 import type { ModeDefinition } from './definition';
-import { byDifficulty, drawImpostors, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS } from './shared';
+import { byDifficulty, drawImpostors, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS, ELIMINATION_WIN, ELIMINATION_SCORE } from './shared';
 
 const pool = (s: ContentSource, o: MatchOptions) => byDifficulty(s.drawings, o);
 
@@ -20,11 +20,11 @@ export const desenho: ModeDefinition = {
     'O celular roda, e cada um acrescenta um pedaço ao mesmo desenho. Não dá para apagar o dos outros.',
     'Olhem o resultado, discutam quem rabiscou sem saber e votem.',
   ],
-  win: 'O grupo vence se o mais votado for impostor. Mesmo pego, ele ainda pode virar o jogo acertando o tema.',
-  score: 'Grupo: 2 pontos, mais 1 para quem votou certo. Impostor: 4 pontos.',
-  options: ['impostors', 'secretCount', 'impostorsKnow', 'drawClue', 'laps', 'strokeLimit', 'turnTimer', 'difficulty', 'timer', 'shuffleOrder', 'finalGuess', ...VOTE_OPTIONS, ...TABLE_OPTIONS],
+  win: `${ELIMINATION_WIN} Pegos todos, os impostores ainda vencem se acertarem o tema no palpite final.`,
+  score: ELIMINATION_SCORE,
+  options: ['impostors', 'secretCount', 'impostorsKnow', ...VOTE_OPTIONS, 'drawClue', 'laps', 'strokeLimit', 'turnTimer', 'difficulty', 'timer', 'shuffleOrder', 'finalGuess', ...TABLE_OPTIONS],
   defaults: { laps: 2, strokeLimit: 3, turnTimer: 20, finalGuess: true },
-  forced: { format: 'unica', guided: true },
+  forced: { guided: true },
   roles: ['comum', 'impostor'],
   content: 'desenhos',
   modifiers: ['tresSegundos', 'interrogatorio', 'ordemMaluca'],

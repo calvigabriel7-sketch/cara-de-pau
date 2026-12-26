@@ -63,6 +63,8 @@ export interface ModeDefinition extends ModeCard {
   /** Mensagem de erro quando não há conteúdo compatível com as escolhas. */
   check: (source: ContentSource, options: MatchOptions, players: number) => string | null;
   deal: (ctx: DealContext) => Deal;
+  /** Conteúdo novo para a próxima rodada, com os mesmos impostores. Sem isso, o segredo continua. */
+  renew?: (ctx: DealContext, impostors: readonly Id[]) => Pick<Deal, 'seats' | 'content'>;
   /** Regras próprias de vitória e pontos; sem isso, valem as de eliminação. */
   judge?: (m: Match) => Outcome;
 }

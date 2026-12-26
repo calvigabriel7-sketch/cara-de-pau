@@ -51,18 +51,18 @@ test('voto secreto não sobra na tela ao sair do app no meio', async ({ page, ur
 });
 
 test('eliminações sucessivas com dois impostores, até a última rodada', async ({ page, url }) => {
-  await seed(page, { players: 9, perMode: { classico: { impostors: 2, timer: 0 } }, shared: { timer: 0 } });
+  await seed(page, { players: 9, perMode: { classico: { format: 'eliminacao', impostors: 2, timer: 0 } }, shared: { timer: 0 } });
   await openMatch(page, url, 'Impostor Clássico');
   let votes = 0;
   const end = await playThrough(page, { accuse: (m) => (votes++ === 0 ? [good(m)[0]!] : [bad(m)[0]!]) });
   expect(end.round).toBe(3);
   expect(end.outcome!.winner).toBe('grupo');
-  expect(end.log.map((l) => l.outRole)).toEqual(['comum', 'impostor', 'impostor']);
+  expect(end.log.map((l) => l.outs.map((id) => end.seats.find((s) => s.player.id === id)!.role))).toEqual([['comum'], ['impostor'], ['impostor']]);
   await expect(page.locator('.facts')).toContainText('A primeira pessoa a sair foi');
 });
 
 test('impostor vence ao empatar em número, e "sem acordo" duas vezes não trava', async ({ page, url }) => {
-  await seed(page, { players: 4, shared: { timer: 0 } });
+  await seed(page, { players: 4, perMode: { classico: { format: 'eliminacao' } }, shared: { timer: 0 } });
   await openMatch(page, url, 'Impostor Clássico');
   let n = 0;
   const end = await playThrough(page, { accuse: (m) => (n++ < 2 ? [] : [good(m)[0]!]) });
@@ -71,7 +71,7 @@ test('impostor vence ao empatar em número, e "sem acordo" duas vezes não trava
 });
 
 test('papel de quem sai fica oculto quando a regra pede', async ({ page, url }) => {
-  await seed(page, { players: 6, perMode: { classico: { revealRoles: false } }, shared: { timer: 0 } });
+  await seed(page, { players: 6, perMode: { classico: { format: 'eliminacao', revealRoles: false } }, shared: { timer: 0 } });
   await openMatch(page, url, 'Impostor Clássico');
   let checked = false;
   await playThrough(page, {

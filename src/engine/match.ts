@@ -6,14 +6,15 @@ import type { ContentSource } from './content-types';
 import { extendClock, newClock, pauseClock, startClock } from './clock';
 import { questionChain, type DrawMemory } from './draw';
 import { BASE_MODES, CHAOS_BASES, MODES } from './modes';
+import { impostorCount } from './modes/shared';
 import { applyModifiers, drawModifiers, INTENSITY } from './modifiers';
 import { alive, isHostile, judge, seatOf, standing } from './outcome';
 import { pick, shuffle, uid, type Rng } from './rng';
 import {
   EVERYBODY, NOBODY,
-  type BaseModeId, type Id, type Match, type MatchOptions, type ModeId, type ModifierId, type Player, type Stroke, type Tally,
+  type BaseModeId, type Id, type Match, type MatchOptions, type ModeId, type ModifierId, type Player, type Stroke, type Tally, type Vote,
 } from './types';
-import { castBallot, countVotes, newVote, nextVoter } from './voting';
+import { ballotCounts, castBallot, countOne, decideScenario, decideTop, newVote, nextVoter } from './voting';
 
 export interface MatchInput {
   mode: ModeId;
@@ -148,7 +149,8 @@ export function seen(m: Match, answer?: string): Match {
     if (!answer?.trim()) throw new Error('Falta a resposta');
     next = { ...m, answers: { ...m.answers, [id]: answer.trim() } };
   }
-  if (m.revealIndex + 1 < m.seats.length) return { ...next, revealIndex: m.revealIndex + 1 };
+  const after = m.seats.findIndex((s, i) => i > m.revealIndex && s.alive);
+  if (after >= 0) return { ...next, revealIndex: after };
   return enterPlay({ ...next, revealIndex: m.seats.length });
 }
 
@@ -227,44 +229,73 @@ export const addTime = (m: Match, seconds: number, now: number): Match => (m.clo
 
 // ── Votação ─────────────────────────────────────────────────────────────────
 
+const hostileLeft = (m: Match) => alive(m).filter((s) => isHostile(s.role)).length;
+
+/** Quantos saem e quantos nomes cada um marca nesta votação. */
+function voteSize(m: Match, people: number): Pick<Vote, 'slots' | 'limit'> {
+  const { ballot } = BASE_MODES[m.base];
+  if (ballot === 'faccao' || (ballot === 'cenario' && m.options.multiAccuse)) return { slots: 1, limit: people };
+  if (ballot === 'cenario' || m.options.format === 'eliminacao') return { slots: 1, limit: 1 };
+  const slots = hostileLeft(m);
+  // Quantidade secreta: o limite é o máximo possível, para não contar quantos são.
+  const limit = m.options.secretCount ? Math.max(slots, impostorCount(m.seats.length, m.options)) : slots;
+  return { slots, limit: Math.min(limit, people - 1) };
+}
+
 export function openVote(m: Match): Match {
   expect(m, 'discussao', 'mural', 'turnos', 'interrogatorio');
   const ids = alive(m).map((s) => s.player.id);
   const declarations = BASE_MODES[m.base].ballot === 'cenario' ? [NOBODY, EVERYBODY] : [];
-  return { ...m, stage: 'votacao', clock: null, vote: newVote(ids, ids, declarations) };
+  return { ...m, stage: 'votacao', clock: null, vote: newVote({ voters: ids, candidates: ids, declarations, ...voteSize(m, ids.length) }) };
 }
 
-export const allowsMulti = (m: Match) =>
-  BASE_MODES[m.base].ballot === 'faccao' || (BASE_MODES[m.base].ballot === 'cenario' && m.options.multiAccuse);
+const decide = (m: Match, counts: Record<string, number>): Tally =>
+  BASE_MODES[m.base].ballot === 'cenario' ? decideScenario(m.vote!, counts) : decideTop(m.vote!, counts);
 
+/** Voto secreto, um por pessoa. O último fecha a votação. */
 export function cast(m: Match, voter: Id, targets: string[]): Match {
   expect(m, 'votacao');
-  const faccao = BASE_MODES[m.base].ballot === 'faccao';
-  const vote = castBallot(m.vote!, voter, targets, { selfVote: m.options.selfVote, multi: allowsMulti(m) });
+  const vote = castBallot(m.vote!, voter, targets, m.options.selfVote);
   const next = { ...m, vote };
   if (nextVoter(vote)) return next;
-  if (faccao) return finish({ ...next, log: [...m.log, { number: m.round, tally: null, ballots: vote.ballots, out: null, outRole: null }] });
-  return settle(next, countVotes(vote, allowsMulti(m)));
+  if (BASE_MODES[m.base].ballot === 'faccao') return finish({ ...next, log: [...m.log, { number: m.round, tally: null, ballots: vote.ballots, outs: [] }] });
+  return settle(next, decide(next, ballotCounts(vote)));
 }
 
-/** Decisão tomada em voz alta. Lista vazia = a roda não chegou a um acordo. */
+/** Um voto a mais ou a menos na soma feita em voz alta. */
+export function countVote(m: Match, target: string, delta: 1 | -1): Match {
+  expect(m, 'votacao');
+  const vote = countOne(m.vote!, target, delta, m.options.selfVote);
+  return vote === m.vote ? m : { ...m, vote };
+}
+
+export const closeCount = (m: Match): Match => (expect(m, 'votacao'), settle(m, decide(m, m.vote!.counts)));
+
+/** Decisão tomada em voz alta, do mais para o menos votado. Lista vazia = a roda não chegou a um acordo. */
 export function decideAloud(m: Match, targets: string[]): Match {
   expect(m, 'votacao');
-  const valid = [...m.vote!.candidates, ...m.vote!.declarations];
+  const v = m.vote!;
+  const valid = [...v.candidates, ...v.declarations];
   if (targets.some((t) => !valid.includes(t))) throw new Error('Alvo inválido');
-  if (targets.length > 1 && (!allowsMulti(m) || targets.some((t) => t.startsWith('#')))) throw new Error('Só um alvo');
-  return settle(m, { counts: {}, top: targets, decided: targets, tie: targets.length === 0 });
+  if (targets.length > v.limit || (targets.length > 1 && targets.some((t) => t.startsWith('#')))) throw new Error('Alvos demais');
+  const scenario = BASE_MODES[m.base].ballot === 'cenario';
+  return settle(m, { counts: {}, decided: scenario ? targets : [...v.kept, ...targets.slice(0, v.slots)], tied: [], tie: targets.length === 0 });
 }
 
-function settle(m: Match, tally: Tally): Match {
-  const eliminates = BASE_MODES[m.base].ballot === 'eliminacao';
-  const out = eliminates && !tally.tie ? tally.decided[0]! : null;
+const tiesInRound = (m: Match) => m.log.filter((l) => l.number === m.round && l.tally?.tie).length;
+
+/** Empate que ainda vai a desempate. O segundo na mesma rodada já não vai. */
+const unsettled = (m: Match) => m.log.at(-1)!.tally?.tie === true && m.options.tie !== 'ninguem' && tiesInRound(m) < 2;
+
+function settle(m: Match, tally: Tally, direct = false): Match {
+  const entry = { number: m.round, tally, ballots: m.vote?.ballots ?? {}, outs: [] as Id[], ...(direct ? { direct } : {}) };
+  const next: Match = { ...m, stage: 'apuracao', clock: null, log: [...m.log, entry] };
+  if (BASE_MODES[m.base].ballot !== 'eliminacao' || unsettled(next)) return next;
+  const outs = tally.decided;
   return {
-    ...m,
-    stage: 'apuracao',
-    clock: null,
-    seats: out ? m.seats.map((s) => (s.player.id === out ? { ...s, alive: false } : s)) : m.seats,
-    log: [...m.log, { number: m.round, tally, ballots: m.vote?.ballots ?? {}, out, outRole: out ? seatOf(m, out).role : null }],
+    ...next,
+    seats: m.seats.map((s) => (outs.includes(s.player.id) ? { ...s, alive: false } : s)),
+    log: [...m.log, { ...entry, outs }],
   };
 }
 
@@ -275,54 +306,77 @@ export function accuse(m: Match, by: Id, target: Id, agreed: boolean): Match {
   if (by === target) throw new Error('Não dá para se acusar');
   const next = { ...m, accusers: [...m.accusers, by] };
   if (!agreed) return next;
-  const vote = newVote([by], [target]);
-  return settle({ ...next, vote: { ...vote, ballots: { [by]: [target] } } }, { counts: {}, top: [target], decided: [target], tie: false });
+  const vote = { ...newVote({ voters: [by], candidates: [target] }), ballots: { [by]: [target] } };
+  return settle({ ...next, vote }, { counts: {}, decided: [target], tied: [], tie: false }, true);
 }
 
-const tiesInRound = (m: Match) => m.log.filter((l) => l.number === m.round && l.tally?.tie).length;
-
 /** O que acontece ao sair da tela de apuração. */
-export type NextStep = 'revotar' | 'discutir' | 'palpite' | 'fim' | 'rodada';
+export type NextStep = 'revotar' | 'discutir' | 'seguir' | 'palpite' | 'fim' | 'rodada';
 
 export function nextStep(m: Match): NextStep {
-  const last = m.log.at(-1)!;
-  if (last.tally?.tie) {
-    // Um segundo empate na mesma rodada encerra a votação sem eliminar ninguém.
-    if (m.options.tie !== 'ninguem' && tiesInRound(m) < 2) return m.options.tie;
-    return m.options.format === 'unica' ? 'fim' : 'rodada';
-  }
+  if (unsettled(m)) return m.options.tie as 'revotar' | 'discutir';
   if (BASE_MODES[m.base].ballot === 'cenario') return 'fim';
-  const caught = last.outRole !== null && isHostile(last.outRole);
-  if (m.options.format === 'unica') return caught && m.options.finalGuess ? 'palpite' : 'fim';
+  const last = m.log.at(-1)!;
+  if (m.options.format === 'unica') {
+    if (hostileLeft(m) === 0) return m.options.finalGuess ? 'palpite' : 'fim';
+    // Acusação certeira com mais impostores à solta: a partida segue até a votação.
+    return last.direct && isHostile(seatOf(m, last.outs[0]!).role) ? 'seguir' : 'fim';
+  }
   const side = standing(m);
   if (side === null) return 'rodada';
   return side === 'grupo' && m.options.finalGuess ? 'palpite' : 'fim';
 }
 
-export function proceed(m: Match, rng: Rng, now: number): Match {
+/** Conteúdo disponível para os modos que trocam de pergunta a cada rodada. */
+export type Supply = Pick<MatchInput, 'source' | 'recent'>;
+
+export function proceed(m: Match, rng: Rng, now: number, supply?: Supply): Match {
   expect(m, 'apuracao');
   const last = m.log.at(-1)!;
   switch (nextStep(m)) {
     case 'revotar': {
+      const v = m.vote!;
       const ids = alive(m).map((s) => s.player.id);
-      const top = last.tally!.top;
-      const people = top.filter((t) => !t.startsWith('#'));
-      const reduce = top.length >= 2;
-      const candidates = reduce ? people : ids;
-      const declarations = reduce ? top.filter((t) => t.startsWith('#')) : m.vote!.declarations;
-      return { ...m, stage: 'votacao', vote: newVote(ids, candidates, declarations, m.vote!.revote + 1) };
+      const { tied, decided } = last.tally!;
+      const again = { voters: ids, revote: v.revote + 1 };
+      if (tied.length < 2) return { ...m, stage: 'votacao', vote: newVote({ ...again, candidates: v.candidates, declarations: v.declarations, slots: v.slots, limit: v.limit, kept: v.kept }) };
+      const candidates = tied.filter((t) => !t.startsWith('#'));
+      const slots = v.slots - (decided.length - v.kept.length);
+      const limit = BASE_MODES[m.base].ballot === 'cenario' ? (v.limit > 1 ? Math.max(1, candidates.length) : 1) : m.options.secretCount ? Math.min(v.limit, tied.length - 1) : slots;
+      return { ...m, stage: 'votacao', vote: newVote({ ...again, candidates, declarations: tied.filter((t) => t.startsWith('#')), slots, limit, kept: decided }) };
     }
     case 'discutir':
       return openDiscussion(m, now, m.options.timer || 60);
+    case 'seguir':
+      return openDiscussion(m, now);
     case 'palpite':
-      return { ...m, stage: 'chance', guess: { by: last.out!, text: '', right: null } };
+      return { ...m, stage: 'chance', guess: { by: last.outs.find((id) => isHostile(seatOf(m, id).role))!, text: '', right: null } };
     case 'fim':
       return finish(m);
-    case 'rodada': {
-      const fresh = { ...m, round: m.round + 1, lap: 1, vote: null, emojis: {}, accusers: [], suspect: null };
-      return enterPlay({ ...fresh, ...newOrder(fresh, rng) });
-    }
+    case 'rodada':
+      return nextRound(m, rng, supply);
   }
+}
+
+function nextRound(m: Match, rng: Rng, supply?: Supply): Match {
+  const fresh = { ...m, round: m.round + 1, lap: 1, vote: null, emojis: {}, accusers: [], suspect: null, turnFrom: m.strokes.length };
+  const next = { ...fresh, ...newOrder(fresh, rng) };
+  const { renew } = BASE_MODES[m.base];
+  if (!renew) return enterPlay(next);
+  if (!supply) throw new Error('Falta de onde tirar a pergunta nova');
+
+  const past = [...(m.past ?? []), { number: m.round, contentId: m.content.id, truth: m.content.truth, alt: m.content.alt, answers: m.answers }];
+  const live = alive(m);
+  const { seats, content } = renew(
+    { players: live.map((s) => s.player), options: m.options, source: supply.source, recent: [...supply.recent, ...past.map((p) => p.contentId)], memory: { drought: {} }, rng },
+    live.filter((s) => isHostile(s.role)).map((s) => s.player.id),
+  );
+  return {
+    ...next, past, content, answers: {}, clock: null,
+    seats: m.seats.map((s) => seats.find((x) => x.player.id === s.player.id) ?? s),
+    stage: 'revelacao',
+    revealIndex: m.seats.findIndex((s) => s.alive),
+  };
 }
 
 // ── Palpite final e encerramento ────────────────────────────────────────────
@@ -332,9 +386,6 @@ export const writeGuess = (m: Match, text: string): Match => (expect(m, 'chance'
 export const judgeGuess = (m: Match, right: boolean): Match => (expect(m, 'chance'), finish({ ...m, guess: { ...m.guess!, right } }));
 
 function finish(m: Match): Match {
-  const last = m.log.at(-1);
-  const caught = !!last?.outRole && isHostile(last.outRole);
-  const group = m.options.format === 'unica' ? caught : standing(m) === 'grupo';
-  const side = group && m.guess?.right !== true ? 'grupo' : 'impostores';
+  const side = standing(m) === 'grupo' && m.guess?.right !== true ? 'grupo' : 'impostores';
   return { ...m, stage: 'resultado', clock: null, outcome: judge(m, side) };
 }

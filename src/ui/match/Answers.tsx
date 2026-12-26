@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { sfx } from '../../audio/sounds';
 import { openDiscussion, openVote, registerAnswers } from '../../engine/match';
+import { alive, inRound } from '../../engine/outcome';
 import type { AnswerKind, Id, Match, Player } from '../../engine/types';
 import { Face } from '../art/Face';
 import { Btn } from '../components/basics';
@@ -38,7 +39,7 @@ export function AnswerField({ kind, people, value, label, onChange }: { kind: An
 export function Register({ m }: { m: Match }) {
   const [answers, setAnswers] = useState<Record<Id, string>>({});
   const [i, setI] = useState(0);
-  const people = m.seats.map((s) => s.player);
+  const people = alive(m).map((s) => s.player);
   const p = people[i]!;
   const value = answers[p.id] ?? '';
   const last = i === people.length - 1;
@@ -61,10 +62,11 @@ export function Register({ m }: { m: Match }) {
   );
 }
 
-export const AnswerList = ({ m }: { m: Match }) => (
+/** Respostas da rodada atual ou, com `answers`, de uma que já passou. */
+export const AnswerList = ({ m, answers }: { m: Match; answers?: Record<Id, string> }) => (
   <ul className="answers">
-    {m.seats.map(({ player: p }) => (
-      <li key={p.id}><Face id={p.avatar} /><div><p className="nm">{p.name}</p><p className="an">{m.answers[p.id] ?? 'Não respondeu'}</p></div></li>
+    {(answers ? m.seats.filter((s) => s.player.id in answers) : inRound(m)).map(({ player: p }) => (
+      <li key={p.id}><Face id={p.avatar} /><div><p className="nm">{p.name}</p><p className="an">{(answers ?? m.answers)[p.id] ?? 'Não respondeu'}</p></div></li>
     ))}
   </ul>
 );
@@ -77,7 +79,7 @@ export function Mural({ m }: { m: Match }) {
     >
       <div className="stack">
         <p className="big-q">{m.content.truth}</p>
-        <p className="muted">Alguém aqui respondeu outra pergunta. Cada um explica a sua.</p>
+        <p className="muted">{m.round > 1 ? 'Tem gente que recebeu outra. Cada um explica a sua resposta.' : 'Alguém aqui respondeu outra pergunta. Cada um explica a sua.'}</p>
         <AnswerList m={m} />
       </div>
     </Stage>

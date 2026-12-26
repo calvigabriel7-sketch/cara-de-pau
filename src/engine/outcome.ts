@@ -31,12 +31,17 @@ export function standing(m: Match): Standing {
 
 const list = (names: string[]) => (names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} e ${names.at(-1)}`);
 
+/** Quem jogou a rodada atual, incluindo quem saiu nela. */
+export const inRound = (m: Match) => m.seats.filter((s) => s.alive || m.log.some((l) => l.number === m.round && l.outs.includes(s.player.id)));
+
 /** Resultado padrão dos modos com eliminação. */
 function judgeElimination(m: Match, side: 'grupo' | 'impostores'): Outcome {
   const hostile = m.seats.filter((s) => isHostile(s.role));
   const common = m.seats.filter((s) => !isHostile(s.role));
-  const names = list(hostile.map((s) => s.player.name));
-  const plural = hostile.length > 1;
+  const names = (seats: Seat[]) => list(seats.map((s) => s.player.name));
+  const caught = hostile.filter((s) => !s.alive);
+  const free = hostile.filter((s) => s.alive);
+  const many = free.length > 1;
   const single = m.options.format === 'unica';
   const guessed = m.guess?.right === true;
   const points: Record<Id, number> = {};
@@ -47,19 +52,19 @@ function judgeElimination(m: Match, side: 'grupo' | 'impostores'): Outcome {
       points[s.player.id] = 2 + (hit ? 1 : 0);
     }
   } else {
-    for (const s of hostile) points[s.player.id] = guessed ? 3 : 3 + (s.alive ? 1 : 0);
+    for (const s of hostile) points[s.player.id] = 3 + (s.alive ? 1 : 0);
   }
 
   const reason =
-    side === 'grupo'
-      ? single && plural ? `Bastava pegar um. Os impostores eram ${names}.` : `A roda pegou ${names}.`
-      : guessed ? `A roda pegou ${seatOf(m, m.guess!.by).player.name}, mas o palpite final acertou o segredo.`
-      : single ? (plural ? `${names} enganaram a roda inteira.` : `${names} enganou a roda inteira.`)
-      : `${names} ${plural ? 'aguentaram' : 'aguentou'} até não dar mais para virar.`;
+    side === 'grupo' ? `A roda pegou ${hostile.length > 1 ? 'todos: ' : ''}${names(hostile)}.`
+      : guessed ? `A roda pegou ${names(hostile)}, mas o palpite final acertou o segredo.`
+      : single && caught.length ? `A roda pegou ${names(caught)}, mas ${names(free)} ${many ? 'escaparam' : 'escapou'}.`
+      : single ? `${names(free)} ${many ? 'enganaram' : 'enganou'} a roda inteira.`
+      : `${names(free)} ${many ? 'aguentaram' : 'aguentou'} até não dar mais para virar.`;
 
   return {
     winner: side,
-    title: side === 'grupo' ? 'A farsa caiu' : guessed ? 'Palpite salvador' : plural ? 'Caras de pau' : 'Que cara de pau',
+    title: side === 'grupo' ? 'A farsa caiu' : guessed ? 'Palpite salvador' : many ? 'Caras de pau' : 'Que cara de pau',
     reason,
     winners: (side === 'grupo' ? common : hostile).map((s) => s.player.id),
     points,
@@ -72,9 +77,10 @@ function highlights(m: Match): string[] {
   const out: string[] = [];
   const name = (id: Id) => seatOf(m, id).player.name;
   const votes = m.log.flatMap((l) => Object.entries(l.ballots).flatMap(([by, ts]) => ts.filter((t) => !t.startsWith('#')).map((to) => ({ by, to }))));
-  if (BASE_MODES[m.base].ballot !== 'faccao' && votes.length) {
-    const received = new Map<Id, number>();
-    for (const v of votes) received.set(v.to, (received.get(v.to) ?? 0) + 1);
+  // Votos somados na tela não dizem de quem vieram, mas contam para quem recebeu.
+  const received = new Map<Id, number>();
+  for (const l of m.log) for (const [to, n] of Object.entries(l.tally?.counts ?? {})) if (n > 0 && !to.startsWith('#')) received.set(to, (received.get(to) ?? 0) + n);
+  if (BASE_MODES[m.base].ballot !== 'faccao' && received.size) {
     const hits = votes.filter((v) => isHostile(seatOf(m, v.to).role) && !isHostile(seatOf(m, v.by).role));
     const hostile = m.seats.filter((s) => isHostile(s.role));
     const lone = [...new Set(hits.map((v) => v.by))];
@@ -86,8 +92,8 @@ function highlights(m: Match): string[] {
     const traitor = votes.find((v) => isHostile(seatOf(m, v.by).role) && isHostile(seatOf(m, v.to).role) && v.by !== v.to);
     if (traitor && hostile.length < m.seats.length) out.push(`${name(traitor.by)} votou em ${name(traitor.to)}, do mesmo lado.`);
   }
-  const first = m.log.find((l) => l.out);
-  if (m.options.format === 'eliminacao' && first && !isHostile(first.outRole!)) out.push(`A primeira pessoa a sair foi ${name(first.out!)}, que era inocente.`);
+  const first = m.log.find((l) => l.outs.length)?.outs[0];
+  if (m.options.format === 'eliminacao' && first && !isHostile(seatOf(m, first).role)) out.push(`A primeira pessoa a sair foi ${name(first)}, que era inocente.`);
   if (m.guess?.right === false && m.guess.text) out.push(`Palpite final de ${name(m.guess.by)}: "${m.guess.text}".`);
   return out.slice(0, 3);
 }

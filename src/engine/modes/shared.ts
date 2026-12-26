@@ -4,9 +4,13 @@ import { pick, randInt } from '../rng';
 import type { Id, MatchContent, MatchOptions, OptionKey, Player, RoleId, Seat, Secret, Stage } from '../types';
 import type { DealContext } from './definition';
 
-export const VOTE_OPTIONS: OptionKey[] = ['voting', 'selfVote', 'tie'];
+export const VOTE_OPTIONS: OptionKey[] = ['format', 'voting', 'selfVote', 'tie', 'revealRoles'];
 export const FLOW_OPTIONS: OptionKey[] = ['timer', 'laps', 'guided', 'turnTimer', 'shuffleOrder'];
 export const TABLE_OPTIONS: OptionKey[] = ['balanced', 'scoring'];
+
+export const ELIMINATION_WIN =
+  'De uma vez: saem os mais votados, um para cada impostor, e o grupo só vence se pegar todos. Um por rodada: o grupo vence ao tirar todos, e os impostores ao empatar em número com o resto da roda.';
+export const ELIMINATION_SCORE = 'Grupo: 2 pontos, mais 1 para quem votou certo no voto secreto. Impostor: 3 pontos, mais 1 se não foi pego.';
 
 export const wordPlay = (o: MatchOptions): Stage => (o.guided ? 'turnos' : 'discussao');
 

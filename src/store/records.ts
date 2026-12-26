@@ -23,6 +23,8 @@ interface RecordsData {
 
 interface RecordsState extends RecordsData {
   dealt: (m: Match, special: Id[]) => void;
+  /** Pergunta nova no meio da partida. */
+  renewed: (contentId: string) => void;
   finished: (m: Match, now: number) => void;
   resetSession: () => void;
   resetStats: () => void;
@@ -45,6 +47,7 @@ export const useRecords = create<RecordsState>()(
           recent: pushHistory(s.recent, m.content.id),
           lastMode: m.modeId,
         })),
+      renewed: (contentId) => set((s) => ({ recent: pushHistory(s.recent, contentId) })),
       finished: (m, now) =>
         set((s) => {
           const points = { ...s.session?.points };

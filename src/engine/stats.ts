@@ -1,3 +1,4 @@
+import { BASE_MODES } from './modes';
 import { isHostile } from './outcome';
 import type { Id, Match, ModeId } from './types';
 
@@ -39,7 +40,8 @@ const blank = (id: Id): PlayerStats => ({
 export function recordMatch(book: StatsBook, m: Match): StatsBook {
   if (!m.outcome) throw new Error('Partida sem resultado');
   const next = { ...book };
-  const accused = new Set(m.log.flatMap((l) => (l.out ? [l.out] : (l.tally?.decided ?? []))));
+  const scenario = BASE_MODES[m.base].ballot === 'cenario';
+  const accused = new Set(m.log.flatMap((l) => (scenario ? (l.tally?.decided ?? []) : l.outs)));
   // Com todos impostores não há mérito nem culpa individual no papel.
   const roleCounts = m.scenario !== 'todos';
   for (const { player, role } of m.seats) {

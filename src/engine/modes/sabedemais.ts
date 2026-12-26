@@ -1,7 +1,7 @@
 import { drawFresh } from '../draw';
 import { classico } from './classico';
 import type { ModeDefinition } from './definition';
-import { drawImpostors, partnersNote, seat } from './shared';
+import { drawImpostors, partnersNote, seat, VOTE_OPTIONS, TABLE_OPTIONS, ELIMINATION_WIN } from './shared';
 
 export const sabedemais: ModeDefinition = {
   ...classico,
@@ -16,9 +16,9 @@ export const sabedemais: ModeDefinition = {
     'Um por vez, todos dizem o que a pista lembra. Quem sabe a resposta precisa fingir dúvida.',
     'Votem em quem foi específico demais.',
   ],
-  win: 'O grupo vence se tirar quem sabe a resposta. Se ninguém perceber, vence quem sabia.',
-  options: ['impostors', 'secretCount', 'impostorsKnow', 'format', 'timer', 'laps', 'guided', 'turnTimer', 'shuffleOrder', 'revealRoles', 'voting', 'selfVote', 'tie', 'balanced', 'scoring'],
-  defaults: { format: 'unica' },
+  win: ELIMINATION_WIN,
+  options: ['impostors', 'secretCount', 'impostorsKnow', ...VOTE_OPTIONS, 'timer', 'laps', 'guided', 'turnTimer', 'shuffleOrder', ...TABLE_OPTIONS],
+  defaults: {},
   forced: { finalGuess: false },
   roles: ['comum', 'sabichao'],
   content: 'temas',

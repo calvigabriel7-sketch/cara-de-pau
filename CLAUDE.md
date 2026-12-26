@@ -25,7 +25,7 @@ src/engine/           regras puras: não importa React, store nem navegador
   modes/              um arquivo por modo + registro em index.ts
   match.ts            máquina de estados da partida (funções Match -> Match)
   draw.ts             sorteio de papéis e de conteúdo
-  voting.ts           cédulas, contagem e empate
+  voting.ts           cédulas, soma dos votos, mais votados e empate na última vaga
   outcome.ts          vitória e pontos padrão
   options.ts          configurações: rótulo, opções e quando aparecem
   modifiers.ts        regras do Caos e conflitos entre elas
@@ -51,7 +51,13 @@ Etapas (`Stage`): `regras`, `revelacao`, `registro`, `mural`, `turnos`, `desenho
 
 **Modos em que ninguém sabe o próprio papel** (Invisível, Pergunta, Misterioso, Facções, História): o texto da revelação não pode sugerir que a pessoa é impostora.
 
-**Vitória padrão.** O grupo vence ao tirar todos os impostores; os impostores vencem ao igualar o grupo em número. No formato `unica` há uma votação só: pegar um impostor basta. Empate segue a opção `tie`. Misterioso e Facções têm `judge` próprio.
+**Vitória padrão.** Dois formatos (`format`). `unica`, o padrão: uma votação só, saem tantos quantos forem os impostores vivos (`vote.slots`), sempre os mais votados, e o grupo só vence se pegar todos. `eliminacao`: sai um por rodada; o grupo vence ao tirar todos, e os impostores ao igualar o grupo em número. Quem não recebeu voto nunca sai para completar a conta. Misterioso e Facções têm `judge` próprio.
+
+**Empate.** Só a última vaga vai a desempate: quem ficou acima dela já está garantido (`vote.kept`), mas ninguém sai nem tem o papel mostrado antes de o desempate acabar. O segundo empate na mesma rodada não tira mais ninguém. Segue a opção `tie`.
+
+**Votação.** `contagem`, o padrão: votos ditos em voz alta e somados na tela (`countVote`, `closeCount`). `digital`: o celular passa em segredo (`cast`). `verbal`: a roda só marca os nomes (`decideAloud`). Com `secretCount`, a tela mostra o máximo possível de impostores, nunca quantos são.
+
+**Pergunta nova por rodada.** O modo que define `renew` troca o conteúdo e refaz a revelação a cada rodada, com os mesmos impostores e só com quem continua na roda. Hoje é o Pergunta Diferente. As rodadas passadas ficam em `match.past`.
 
 **Palpite final.** A palavra nunca aparece antes do palpite.
 
@@ -64,6 +70,8 @@ Etapas (`Stage`): `regras`, `revelacao`, `registro`, `mural`, `turnos`, `desenho
 ## Dados no aparelho
 
 Chaves `cdp:partida`, `cdp:historico`, `cdp:turma`, `cdp:ajustes`, `cdp:categorias`. O prefixo `cdp` **nunca** muda, nem se o jogo trocar de nome.
+
+As migrações da partida e dos ajustes ficam em `src/store/upgrade.ts`; `tests/unit/upgrade.test.ts` abre partidas reais da 1.0.1 (`fixtures/`) e joga até o fim.
 
 Para mudar o formato de um store: aumente a versão passada a `persisted(...)` e acrescente a migração com o número novo (`{ 2: (old) => ({ ...old, novo: valor }) }`). Migração publicada não se edita. Teste com dados da versão anterior.
 

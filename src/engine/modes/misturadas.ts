@@ -3,7 +3,7 @@ import type { MatchOptions } from '../types';
 import { classico } from './classico';
 import type { ModeDefinition } from './definition';
 import { BLIND } from './invisivel';
-import { drawPair, NO_PAIRS, pairPool, seat } from './shared';
+import { drawPair, NO_PAIRS, pairPool, seat, ELIMINATION_WIN } from './shared';
 
 /** Ajusta a dupla de quantidades para caber no grupo, preservando ao menos um papel especial. */
 export function mixedCounts(players: number, o: Pick<MatchOptions, 'infiltrators' | 'bluffers'>): { infiltrators: number; bluffers: number } {
@@ -26,7 +26,7 @@ export const misturadas: ModeDefinition = {
     'O blefador não recebe palavra nenhuma, e sabe disso.',
     'Deem dicas, comparem histórias e tirem os dois da roda.',
   ],
-  win: 'Infiltrados e blefadores jogam do mesmo lado, sem saber uns dos outros. O grupo vence quando tira todos; eles vencem quando empatam em número com o resto da roda.',
+  win: `Infiltrados e blefadores jogam do mesmo lado, sem saber uns dos outros. ${ELIMINATION_WIN}`,
   options: ['infiltrators', 'bluffers', ...classico.options.filter((k) => !['impostors', 'secretCount', 'impostorsKnow'].includes(k))],
   defaults: { infiltrators: 1, bluffers: 1 },
   roles: ['comum', 'infiltrado', 'blefador'],

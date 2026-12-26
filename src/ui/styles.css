@@ -346,6 +346,7 @@ textarea.field { min-height: 120px; resize: none; line-height: 1.4; }
 .crowd.few .face { width: 82px; height: 82px; }
 .crowd b { font: 900 1.2rem/0.95 var(--display); max-width: 100%; overflow-wrap: anywhere; }
 .crowd button[aria-pressed='true'], .crowd button[aria-checked='true'] { background: var(--accent); color: var(--bg); }
+.crowd .pos { font: 900 1.15rem/1 var(--display); }
 .crowd button:active { filter: brightness(0.88); }
 .crowd button:focus-visible { outline-offset: -5px; }
 
@@ -418,6 +419,19 @@ textarea.field { min-height: 120px; resize: none; line-height: 1.4; }
 .declare { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
 .declare button { min-height: 66px; padding: 8px 12px; font: 900 1.2rem/1.02 var(--display); background: var(--bg-2); clip-path: var(--cut-1); }
 .declare button[aria-pressed='true'], .declare button[aria-checked='true'] { background: var(--accent); color: var(--bg); }
+.count { display: grid; gap: 8px; }
+.count li { display: grid; grid-template-columns: 52px 1fr; gap: 6px; }
+.count .less { display: grid; place-items: center; background: var(--bg-2); clip-path: var(--cut-2); }
+.count .less svg { width: 22px; height: 22px; }
+.count .less:disabled { opacity: 0.3; }
+.count .add { position: relative; display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; min-height: 60px; padding: 5px 16px 5px 8px; text-align: left; background: var(--bg-2); clip-path: var(--cut-1); }
+.count .add > * { position: relative; }
+.count .add > i { position: absolute; inset: 0; background: var(--accent); opacity: 0.32; transform-origin: 0 50%; transition: transform 0.16s; }
+.count .face { width: 46px; height: 46px; }
+.count b { font-size: 1.12rem; line-height: 1.15; min-width: 0; overflow-wrap: anywhere; }
+.count .num { font: 900 2rem/1 var(--display); }
+.count button:active:not(:disabled) { filter: brightness(0.88); }
+.count button:focus-visible { outline-offset: -5px; }
 .tally { display: grid; gap: 7px; }
 .tally li { display: grid; grid-template-columns: 40px 1fr 32px; gap: 8px; align-items: center; }
 .tally .face { width: 40px; height: 40px; }
@@ -430,6 +444,17 @@ textarea.field { min-height: 120px; resize: none; line-height: 1.4; }
 .verdict { display: grid; justify-items: center; gap: 8px; text-align: center; }
 .verdict .face { width: min(50vw, 26dvh); height: auto; aspect-ratio: 1; }
 .verdict h2 { font-size: clamp(2.6rem, 13vw, 4rem); overflow-wrap: anywhere; }
+.verdict h2.long { font-size: clamp(1.7rem, 8vw, 2.4rem); }
+.verdicts.many { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
+.verdicts.many .verdict { align-content: start; gap: 4px; min-width: 0; }
+.verdicts.many .face { width: min(26vw, 14dvh); }
+.verdicts.many h2 { font-size: clamp(1.4rem, 7vw, 2rem); max-width: 100%; }
+.verdicts.many .stamp-slot { min-height: 44px; }
+.verdicts.many .stamp { font-size: clamp(1.1rem, 5.4vw, 1.5rem); padding: 7px 12px; }
+.verdicts.three { grid-template-columns: repeat(3, 1fr); gap: 14px 6px; }
+.verdicts.three .face { width: min(21vw, 12dvh); }
+.verdicts.three h2 { font-size: clamp(1.2rem, 5.6vw, 1.7rem); }
+.verdicts.three .stamp { font-size: clamp(0.98rem, 4.6vw, 1.3rem); padding: 6px 9px; }
 .stamp { display: inline-block; font: 900 clamp(1.7rem, 8vw, 2.4rem)/1 var(--display); padding: 10px 20px; color: var(--ink); background: var(--paper); clip-path: var(--cut-2); }
 
 /* ── Resultado ────────────────────────────────────────────────────────────── */

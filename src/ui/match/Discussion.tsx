@@ -50,7 +50,7 @@ export function Discussion({ m }: { m: Match }) {
             {m.order.filter((id) => m.emojis[id]).map((id) => { const p = seatOf(m, id).player; return <li key={id}><Face id={p.avatar} /><div><p className="nm">{p.name}</p><p className="an emo">{emojiLaps(m, id).filter(Boolean).map((l, i) => <span key={i}>{l.replaceAll(' ', '')}</span>)}</p></div></li>; })}
           </ul>
         )}
-        {m.round > 1 && <p className="muted">Fora da roda: {m.seats.filter((s) => !s.alive).map((s) => s.player.name).join(', ')}. Continuam {alive(m).length}.</p>}
+        {alive(m).length < m.seats.length && <p className="muted">Fora da roda: {m.seats.filter((s) => !s.alive).map((s) => s.player.name).join(', ')}. Continuam {alive(m).length}.</p>}
       </div>
       {accusing && <Accuse m={m} onClose={() => setAccusing(false)} />}
     </Stage>

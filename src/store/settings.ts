@@ -4,6 +4,7 @@ import { ADULT_CATEGORY, DEFAULT_CATEGORIES } from '../content';
 import { DEFAULT_OPTIONS, resolveOptions, SHARED_KEYS, type PerMode } from '../engine/options';
 import type { MatchOptions, ModeId, OptionKey } from '../engine/types';
 import { persisted } from './storage';
+import { SETTINGS_MIGRATIONS } from './upgrade';
 
 export type Theme = 'noite' | 'sol';
 
@@ -72,7 +73,7 @@ export const useSettings = create<SettingsState>()(
       toggleFavorite: (mode) => set((s) => ({ favorites: s.favorites.includes(mode) ? s.favorites.filter((m) => m !== mode) : [...s.favorites, mode] })),
       played: (mode) => set((s) => ({ lastMode: mode, recentModes: [mode, ...s.recentModes.filter((m) => m !== mode)].slice(0, 4) })),
     }),
-    persisted<SettingsState, SettingsData>('ajustes', 1, {}, pick),
+    persisted<SettingsState, SettingsData>('ajustes', 2, SETTINGS_MIGRATIONS, pick),
   ),
 );
 

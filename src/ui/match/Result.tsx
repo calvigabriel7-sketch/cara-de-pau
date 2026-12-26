@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { motion } from 'motion/react';
 import { buzz, sfx } from '../../audio/sounds';
 import { APP } from '../../config/app';
-import { MODES, type Paper } from '../../engine/modes';
+import { BASE_MODES, MODES, type Paper } from '../../engine/modes';
 import { factionResults } from '../../engine/modes/faccoes';
 import { isHostile, roleName } from '../../engine/outcome';
 import type { Match, Seat, Winner } from '../../engine/types';
@@ -89,7 +89,7 @@ export function Result({ m }: { m: Match }) {
           </motion.section>
 
           <section className="truth">
-            <p className="muted">{m.content.label}</p>
+            <p className="muted">{m.past?.length ? 'A última pergunta era' : m.content.label}</p>
             <p className={`t ${m.content.truth.length > 28 ? 'long' : ''}`}>{m.base === 'faccoes' ? `${m.content.truth} e ${m.content.alt}` : m.content.truth}</p>
             {altUsed && <><p className="muted" style={{ marginTop: 10 }}>{{ perguntas: 'A outra pergunta era', temas: 'A pista da maioria era', historias: 'A outra premissa era', mimicas: 'A outra ação era' }[m.content.kind as string] ?? 'A palavra diferente era'}</p><p className={`t ${m.content.alt.length > 28 ? 'long' : ''}`} style={{ fontSize: m.content.alt.length > 28 ? undefined : '1.8rem' }}>{m.content.alt}</p></>}
           </section>
@@ -98,7 +98,15 @@ export function Result({ m }: { m: Match }) {
 
           <People m={m} />
 
-          {m.base === 'pergunta' && <section className="section"><h2>Respostas</h2><AnswerList m={m} /></section>}
+          {m.base === 'pergunta' && <section className="section"><h2>{m.past?.length ? `Rodada ${m.round}` : 'Respostas'}</h2><AnswerList m={m} /></section>}
+          {[...(m.past ?? [])].reverse().map((r) => (
+            <section key={r.number} className="section">
+              <h2>Rodada {r.number}</h2>
+              <p><b>{r.truth}</b></p>
+              <p className="muted" style={{ margin: '4px 0 12px' }}>A outra era: {r.alt}</p>
+              <AnswerList m={m} answers={r.answers} />
+            </section>
+          ))}
           {m.base === 'desenho' && m.strokes.length > 0 && (
             <section className="section">
               <h2>A obra</h2>
@@ -133,7 +141,11 @@ function People({ m }: { m: Match }) {
     if (s.item && s.item !== m.content.truth && m.content.kind !== 'perguntas' && m.content.kind !== 'historias') parts.push(s.item);
     // 'O impostor' e 'O blefador' vinham em `main` nas partidas salvas pela versão 1.0.0.
     if (special(s) && !s.item && s.secret.main && !['O impostor', 'O blefador'].includes(s.secret.main)) parts.push(`pista: ${s.secret.main}`);
-    if (m.options.format === 'eliminacao' && !s.alive) parts.push(`saiu na rodada ${m.log.find((l) => l.out === s.player.id)!.number}`);
+    if (BASE_MODES[m.base].ballot === 'eliminacao') {
+      if (m.options.format === 'eliminacao' && !s.alive) parts.push(`saiu na rodada ${m.log.find((l) => l.outs.includes(s.player.id))!.number}`);
+      if (m.options.format === 'unica' && special(s)) parts.push(s.alive ? 'escapou' : 'a roda pegou');
+      if (m.options.format === 'unica' && !special(s) && !s.alive) parts.push('saiu por engano');
+    }
     const ballot = last?.ballots[s.player.id]?.[0];
     if (m.options.voting === 'digital' && ballot && m.options.format === 'unica' && !ballot.startsWith('#')) parts.push(`votou em ${m.seats.filter((x) => last!.ballots[s.player.id]!.includes(x.player.id)).map((x) => x.player.name).join(', ')}`);
     return parts.filter(Boolean).join(', ');

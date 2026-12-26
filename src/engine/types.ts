@@ -40,9 +40,11 @@ export interface MatchOptions {
   turnTimer: number;
   /** Traços por vez no desenho; 0 = livre. */
   strokeLimit: number;
-  voting: 'verbal' | 'digital';
+  /** Votos somados na tela, celular passando em segredo ou só o nome de quem a roda acusou. */
+  voting: 'contagem' | 'digital' | 'verbal';
   selfVote: boolean;
   tie: 'revotar' | 'discutir' | 'ninguem';
+  /** `unica`: uma votação, saem tantos quantos forem os impostores. `eliminacao`: sai um por rodada. */
   format: 'eliminacao' | 'unica';
   finalGuess: boolean;
   revealRoles: boolean;
@@ -131,14 +133,23 @@ export interface Vote {
   /** Opções extras do Misterioso (`#nenhum`, `#todos`). */
   declarations: string[];
   ballots: Record<Id, string[]>;
+  /** Votos ditos em voz alta e somados na tela. */
+  counts: Record<string, number>;
   revote: number;
+  /** Quantas pessoas saem nesta votação. */
+  slots: number;
+  /** Quantos nomes cada um pode marcar. */
+  limit: number;
+  /** Já garantidos para sair, à espera do desempate dos outros. */
+  kept: Id[];
 }
 
 export interface Tally {
   counts: Record<string, number>;
-  top: string[];
   /** Alvos definidos pelo grupo; vazio = sem decisão. */
   decided: string[];
+  /** Quem empatou na disputa das últimas vagas. */
+  tied: string[];
   tie: boolean;
 }
 
@@ -146,8 +157,19 @@ export interface RoundLog {
   number: number;
   tally: Tally | null;
   ballots: Record<Id, string[]>;
-  out: Id | null;
-  outRole: RoleId | null;
+  /** Quem saiu da roda nesta votação. */
+  outs: Id[];
+  /** Acusação direta, fora da votação normal. */
+  direct?: boolean;
+}
+
+/** Pergunta e respostas de uma rodada que já passou. */
+export interface PastRound {
+  number: number;
+  contentId: string;
+  truth: string;
+  alt: string;
+  answers: Record<Id, string>;
 }
 
 export type Winner = 'grupo' | 'impostores' | 'individual' | 'ninguem';
@@ -182,6 +204,8 @@ export interface Match {
   /** Quem responde a quem em cada vez, no Local Secreto. */
   targets: Id[];
   answers: Record<Id, string>;
+  /** Rodadas anteriores, nos modos que trocam a pergunta a cada uma. */
+  past?: PastRound[];
   /** Uma linha por volta; dentro dela, emojis separados por espaço. */
   emojis: Record<Id, string>;
   strokes: Stroke[];

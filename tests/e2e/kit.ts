@@ -36,7 +36,7 @@ export async function seed(page: Page, s: Seed) {
     localStorage.setItem('cdp:ajustes', ajustes!);
   }, [
     JSON.stringify({ state: { players, groups: [], known: players }, version: 1 }),
-    JSON.stringify({ state: { theme: s.theme ?? 'noite', sound: false, motion: s.motion ?? false, shared: s.shared ?? {}, perMode: s.perMode ?? {}, ...(s.lastMode ? { lastMode: s.lastMode } : {}), ...(s.categories ? { categories: s.categories } : {}) }, version: 1 }),
+    JSON.stringify({ state: { theme: s.theme ?? 'noite', sound: false, motion: s.motion ?? false, shared: s.shared ?? {}, perMode: s.perMode ?? {}, ...(s.lastMode ? { lastMode: s.lastMode } : {}), ...(s.categories ? { categories: s.categories } : {}) }, version: 2 }),
   ]);
 }
 
@@ -118,15 +118,30 @@ export async function peek(page: Page, whileOpen?: () => Promise<void>): Promise
 }
 
 export interface Plan {
-  /** Quem a roda acusa em cada votação. Sem isso, acusa um impostor vivo. */
+  /** Quem a roda acusa em cada votação. Sem isso, acusa tantos impostores vivos quantos couberem. */
   accuse?: (m: Match) => string[];
   guess?: boolean;
   onStage?: (m: Match) => Promise<void>;
 }
 
 const hostile = ['impostor', 'infiltrado', 'blefador', 'sabichao'];
-const defaultTarget = (m: Match) => [(m.vote!.candidates.find((id) => hostile.includes(m.seats.find((s) => s.player.id === id)!.role)) ?? m.vote!.candidates[0])!];
+const defaultTarget = (m: Match) => {
+  const bad = m.vote!.candidates.filter((id) => hostile.includes(m.seats.find((s) => s.player.id === id)!.role));
+  return bad.length ? bad.slice(0, m.vote!.slots) : m.vote!.candidates.slice(0, 1);
+};
 const nameOf = (m: Match, id: string) => (id === '#nenhum' ? 'Não tem impostor' : id === '#todos' ? 'Todos são impostores' : m.seats.find((s) => s.player.id === id)!.player.name);
+
+/** Soma na tela os votos que a roda diria: quase todos em cada alvo. */
+async function countUp(page: Page, m: Match, targets: string[]) {
+  for (const t of targets) {
+    const row = page.locator('.count li').filter({ has: page.locator('b', { hasText: new RegExp(`^${nameOf(m, t)}$`) }) });
+    const n = Math.max(1, Math.min(3, m.vote!.voters.length - 1));
+    for (let i = 1; i <= n; i++) {
+      await row.locator('.add').click();
+      await expect(row.locator('.num')).toHaveText(String(i));
+    }
+  }
+}
 
 async function choose(page: Page, m: Match, ids: string[]) {
   for (const id of ids) await page.locator('.crowd button, .declare button').filter({ hasText: new RegExp(`^${nameOf(m, id)}$`) }).click();
@@ -175,7 +190,7 @@ async function step(page: Page, m: Match, plan: Plan) {
       return main(page).click();
     }
     case 'registro':
-      for (let i = 0; i < m.seats.length; i++) {
+      for (let i = 0; i < m.seats.filter((s) => s.alive).length; i++) {
         await answer(page, m, i);
         await main(page).or(page.getByRole('button', { name: /Próxima|Ver o mural/ })).last().click();
       }
@@ -211,6 +226,11 @@ async function step(page: Page, m: Match, plan: Plan) {
     case 'votacao': {
       const targets = (plan.accuse ?? defaultTarget)(m);
       const digital = m.options.voting === 'digital' || m.base === 'faccoes';
+      if (m.options.voting === 'contagem' && !digital) {
+        if (!targets.length) return page.getByRole('button', { name: 'Não houve acordo' }).click();
+        await countUp(page, m, targets);
+        return main(page).click();
+      }
       if (!digital) {
         if (!targets.length) return page.getByRole('button', { name: 'Não houve acordo' }).click();
         await choose(page, m, targets);
@@ -222,7 +242,7 @@ async function step(page: Page, m: Match, plan: Plan) {
       const others = m.vote!.candidates.filter((id) => id !== voter);
       const pick = m.base === 'faccoes'
         ? others.filter((id) => m.seats.find((s) => s.player.id === id)!.role === m.seats.find((s) => s.player.id === voter)!.role)
-        : targets.filter((t) => t !== voter).slice(0, 1);
+        : targets.filter((t) => t !== voter).slice(0, m.vote!.limit);
       await expect(page.locator('.crowd button').filter({ hasText: new RegExp(`^${nameOf(m, voter)}$`) })).toHaveCount(0);
       await choose(page, m, pick.length ? pick : [others[0] ?? m.vote!.declarations[0]!]);
       return main(page).click();
@@ -253,7 +273,7 @@ export async function openMatch(page: Page, url: string, mode: string) {
 export async function inject(page: Page, m: Match) {
   await page.addInitScript((data) => {
     if (!localStorage.getItem('cdp:partida')) localStorage.setItem('cdp:partida', data);
-  }, JSON.stringify({ state: { match: m }, version: 1 }));
+  }, JSON.stringify({ state: { match: m }, version: 2 }));
 }
 export const resume = (page: Page) => page.getByRole('button', { name: 'Continuar', exact: true }).click();
 /** Vê e passa o celular até a última pessoa. */

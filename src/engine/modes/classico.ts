@@ -1,6 +1,6 @@
 import { drawFresh } from '../draw';
 import type { ModeDefinition } from './definition';
-import { drawImpostors, FLOW_OPTIONS, NO_WORDS, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS, wordContent, wordPlay, wordPool } from './shared';
+import { drawImpostors, ELIMINATION_SCORE, ELIMINATION_WIN, FLOW_OPTIONS, NO_WORDS, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS, wordContent, wordPlay, wordPool } from './shared';
 
 export const classico: ModeDefinition = {
   id: 'classico',
@@ -16,9 +16,9 @@ export const classico: ModeDefinition = {
     'Um por vez, todos dizem uma dica. Clara demais entrega a palavra; vaga demais levanta suspeita.',
     'Discutam e votem em quem está blefando.',
   ],
-  win: 'O grupo vence quando tira todos os impostores. Os impostores vencem quando empatam em número com o resto da roda, ou se acertarem a palavra no palpite final.',
-  score: 'Grupo: 2 pontos, mais 1 para quem votou certo. Impostor: 3 pontos, mais 1 se não foi pego.',
-  options: ['impostors', 'secretCount', 'impostorsKnow', 'format', 'difficulty', ...FLOW_OPTIONS, 'finalGuess', 'revealRoles', ...VOTE_OPTIONS, ...TABLE_OPTIONS],
+  win: `${ELIMINATION_WIN} Se a roda pegar todos, eles ainda podem virar o jogo no palpite final, se estiver ligado.`,
+  score: ELIMINATION_SCORE,
+  options: ['impostors', 'secretCount', 'impostorsKnow', ...VOTE_OPTIONS, 'difficulty', ...FLOW_OPTIONS, 'finalGuess', ...TABLE_OPTIONS],
   defaults: {},
   roles: ['comum', 'impostor'],
   content: 'palavras',

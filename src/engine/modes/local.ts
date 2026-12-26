@@ -2,7 +2,7 @@ import { drawFresh } from '../draw';
 import { shuffle } from '../rng';
 import { classico } from './classico';
 import type { ModeDefinition } from './definition';
-import { byDifficulty, drawImpostors, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS } from './shared';
+import { byDifficulty, drawImpostors, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS, ELIMINATION_WIN } from './shared';
 
 export const local: ModeDefinition = {
   ...classico,
@@ -17,9 +17,9 @@ export const local: ModeDefinition = {
     'O app diz quem pergunta para quem. Pergunte sem entregar o lugar; responda sem parecer perdido.',
     'Tem certeza de quem é? Acuse na hora. Senão, votem no fim.',
   ],
-  win: 'O grupo vence quando tira todos os impostores. O impostor vence se sobrar até empatar em número, ou se acertar o lugar no palpite final.',
-  options: ['impostors', 'secretCount', 'impostorsKnow', 'placeRoles', 'format', 'difficulty', 'timer', 'laps', 'turnTimer', 'shuffleOrder', 'finalGuess', 'revealRoles', ...VOTE_OPTIONS, ...TABLE_OPTIONS],
-  defaults: { format: 'unica', finalGuess: true },
+  win: `${ELIMINATION_WIN} Acusar um inocente na hora errada também pode custar a partida. Pegos todos, os impostores ainda vencem se acertarem o lugar no palpite final.`,
+  options: ['impostors', 'secretCount', 'impostorsKnow', ...VOTE_OPTIONS, 'placeRoles', 'difficulty', 'timer', 'laps', 'turnTimer', 'shuffleOrder', 'finalGuess', ...TABLE_OPTIONS],
+  defaults: { finalGuess: true },
   forced: { guided: true },
   content: 'locais',
   modifiers: ['palavraUnica', 'tresSegundos', 'interrogatorio', 'ordemMaluca', 'acusacaoFinal'],

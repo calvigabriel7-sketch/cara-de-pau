@@ -1,13 +1,14 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { buildSource } from '../content';
-import { begin, createMatch, matchProblem } from '../engine/match';
+import { begin, createMatch, matchProblem, type Supply } from '../engine/match';
 import { deviceRng } from '../engine/rng';
 import type { Match, ModeId } from '../engine/types';
 import { useRecords } from './records';
 import { useRoster } from './roster';
 import { optionsFor, useSettings } from './settings';
 import { persisted } from './storage';
+import { MATCH_MIGRATIONS } from './upgrade';
 import { useWords } from './words';
 
 interface MatchData {
@@ -26,6 +27,9 @@ export function currentSource() {
   const { categories, adult } = useSettings.getState();
   return buildSource(categories, useWords.getState().categories, adult);
 }
+
+/** De onde sai a pergunta nova de cada rodada, sem repetir as recentes. */
+export const supply = (): Supply => ({ source: currentSource(), recent: useRecords.getState().recent });
 
 /** Motivo pelo qual o modo não pode começar agora, ou `null`. */
 export const startProblem = (mode: ModeId, players: number) => matchProblem(mode, { optionsFor, source: currentSource() }, players);
@@ -57,6 +61,7 @@ export const useMatch = create<MatchState>()(
         const after = move(before);
         if (after === before) return;
         set({ match: after });
+        if (after.content.id !== before.content.id) useRecords.getState().renewed(after.content.id);
         if (after.stage === 'resultado' && before.stage !== 'resultado') useRecords.getState().finished(after, Date.now());
       },
       again() {
@@ -68,7 +73,7 @@ export const useMatch = create<MatchState>()(
       },
       quit: () => set({ match: null }),
     }),
-    persisted<MatchState, MatchData>('partida', 1, {}, (s) => ({ match: s.match })),
+    persisted<MatchState, MatchData>('partida', 2, MATCH_MIGRATIONS, (s) => ({ match: s.match })),
   ),
 );
 

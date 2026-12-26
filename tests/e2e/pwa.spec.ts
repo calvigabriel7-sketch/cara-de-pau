@@ -53,6 +53,18 @@ test('nenhuma requisição sai para outro endereço', async ({ page, url }) => {
   expect(outside).toEqual([]);
 });
 
+test('versão nova ainda na primeira visita: atualiza sem travar', async ({ page, url, site }) => {
+  site.root = 'dist-anterior';
+  await seed(page, { players: 4 });
+  await page.goto(url);
+  await expect(page.getByText(READY)).toBeVisible();
+  expect(await page.evaluate(() => navigator.serviceWorker.controller)).toBeNull();
+  site.root = 'dist';
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await Promise.all([page.waitForEvent('load', { timeout: 15_000 }), page.getByRole('button', { name: 'Atualizar' }).click({ timeout: 15_000 })]);
+  await expect(page.getByRole('heading', { name: 'Jogo atualizado' })).toBeVisible();
+});
+
 test('versão nova: espera a partida, avisa no fim e preserva tudo', async ({ page, url, site }) => {
   test.setTimeout(80_000);
   site.root = 'dist-anterior';

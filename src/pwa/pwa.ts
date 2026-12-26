@@ -67,6 +67,12 @@ export async function checkForUpdate(force = false) {
 /** Troca para a versão que já está baixada e recarrega. Os dados do aparelho não são tocados. */
 export async function applyUpdate() {
   usePwa.setState({ updating: true });
+  // Na primeira visita a página ainda não passa pelo Service Worker: a versão nova assume
+  // sozinha, sem ficar esperando, e o aviso de troca nunca chega. Aí basta recarregar.
+  const next = registration?.waiting;
+  if (!next) return location.reload();
+  if (!navigator.serviceWorker.controller)
+    next.addEventListener('statechange', () => next.state === 'activated' && location.reload());
   await applyWaiting?.(true);
 }
 

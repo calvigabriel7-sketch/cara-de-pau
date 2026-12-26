@@ -14,8 +14,8 @@ const { useRoster, splitNames } = await import('../../src/store/roster');
 const { useSettings, optionsFor } = await import('../../src/store/settings');
 const { useWords } = await import('../../src/store/words');
 const { useRecords } = await import('../../src/store/records');
-const { useMatch, startProblem } = await import('../../src/store/match');
-const { decideAloud, begin, seen, openVote, proceed } = await import('../../src/engine/match');
+const { useMatch, startProblem, supply } = await import('../../src/store/match');
+const { closeCount, countVote, decideAloud, begin, seen, openVote, proceed } = await import('../../src/engine/match');
 const { parseChangelog } = await import('../../src/pwa/changelog');
 
 const saved = (name: string) => JSON.parse(storage.getItem(`cdp:${name}`)!) as { state: Record<string, unknown>; version: number };
@@ -130,6 +130,25 @@ describe('partida', () => {
     g().again();
     expect(g().match).toMatchObject({ stage: 'revelacao', modeId: 'classico', number: 2 });
     expect(g().match!.content.id).not.toBe(r.recent.at(-2));
+  });
+
+  it('guarda os votos somados e lembra das perguntas de todas as rodadas', () => {
+    useRoster.getState().add('Ana, Beto, Caio, Duda, Enzo, Fabi');
+    useSettings.getState().setOption('pergunta', 'format', 'eliminacao');
+    const g = () => useMatch.getState();
+    g().start('pergunta');
+    const first = g().match!.content.id;
+    g().play(begin);
+    while (g().match!.stage === 'revelacao') g().play((m) => seen(m, '7'));
+    g().play(openVote);
+    const good = g().match!.seats.find((s) => s.role === 'comum')!.player.id;
+    g().play((m) => countVote(m, good, 1));
+    expect((saved('partida').state.match as { vote: { counts: object } }).vote.counts).toEqual({ [good]: 1 });
+    g().play(closeCount);
+    g().play((m) => proceed(m, Math.random, Date.now(), supply()));
+    expect(g().match).toMatchObject({ stage: 'revelacao', round: 2 });
+    expect(g().match!.content.id).not.toBe(first);
+    expect(useRecords.getState().recent.slice(-2)).toEqual([first, g().match!.content.id]);
   });
 });
 

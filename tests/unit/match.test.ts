@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { newClock, pauseClock, remaining, startClock } from '../../src/engine/clock';
 import {
-  accuse, addStroke, begin, cast, currentPlayer, decideAloud, emojiLaps, endInterrogation, endTurns, judgeGuess, needsAnswer, nextStep, nextTurn,
+  accuse, addStroke, begin, cast, closeCount, countVote, currentPlayer, decideAloud, emojiLaps, endInterrogation, endTurns, judgeGuess, needsAnswer, nextStep, nextTurn,
   openVote, proceed, registerAnswers, seen, setEmojis, undoStroke, writeGuess,
 } from '../../src/engine/match';
 import { alive, isHostile } from '../../src/engine/outcome';
 import type { Rng } from '../../src/engine/rng';
 import { ranking, recordMatch, trophies } from '../../src/engine/stats';
 import { EVERYBODY, NOBODY, type Match, type MatchOptions } from '../../src/engine/types';
-import { make } from './helpers';
+import { voteCap, votesCast } from '../../src/engine/voting';
+import { make, SOURCE } from './helpers';
 
 const NOW = 1_000_000;
 
@@ -44,9 +45,11 @@ describe('revelação', () => {
   });
 });
 
-describe('vitória por eliminação', () => {
+const ROUNDS = { format: 'eliminacao' } as const;
+
+describe('um por rodada', () => {
   it('grupo vence ao tirar o único impostor', () => {
-    const { match, rng } = make('classico', 5);
+    const { match, rng } = make('classico', 5, ROUNDS);
     let m = decideAloud(toVote(match, rng), [roleIds(match, true)[0]!]);
     expect(nextStep(m)).toBe('fim');
     m = proceed(m, rng, NOW);
@@ -56,7 +59,7 @@ describe('vitória por eliminação', () => {
   });
 
   it('com dois impostores, tirar um não encerra', () => {
-    const { match, rng } = make('classico', 8, { impostors: 2 });
+    const { match, rng } = make('classico', 8, { ...ROUNDS, impostors: 2 });
     const [a, b] = roleIds(match, true);
     let m = decideAloud(toVote(match, rng), [a!]);
     expect(nextStep(m)).toBe('rodada');
@@ -68,7 +71,7 @@ describe('vitória por eliminação', () => {
   });
 
   it('impostores vencem ao empatar em número', () => {
-    const { match, rng } = make('classico', 5);
+    const { match, rng } = make('classico', 5, ROUNDS);
     const innocent = roleIds(match, false);
     let m = proceed(decideAloud(toVote(match, rng), [innocent[0]!]), rng, NOW);
     m = proceed(decideAloud(openVote(m), [innocent[1]!]), rng, NOW);
@@ -79,15 +82,163 @@ describe('vitória por eliminação', () => {
   });
 
   it('com três pessoas, um erro basta para o impostor', () => {
-    const { match, rng } = make('classico', 3);
+    const { match, rng } = make('classico', 3, ROUNDS);
     const m = proceed(decideAloud(toVote(match, rng), [roleIds(match, false)[0]!]), rng, NOW);
     expect(m.outcome!.winner).toBe('impostores');
   });
 
-  it('rodada única decide na primeira votação', () => {
-    const { match, rng } = make('classico', 9, { format: 'unica', impostors: 3 });
-    expect(proceed(decideAloud(toVote(match, rng), [roleIds(match, true)[1]!]), rng, NOW).outcome!.winner).toBe('grupo');
-    expect(proceed(decideAloud(toVote(match, rng), [roleIds(match, false)[1]!]), rng, NOW).outcome!.winner).toBe('impostores');
+  it('cada voto e cada marca vale para uma pessoa só', () => {
+    const { match, rng } = make('classico', 9, { ...ROUNDS, impostors: 3 });
+    const m = toVote(match, rng);
+    expect(m.vote).toMatchObject({ slots: 1, limit: 1 });
+    expect(() => decideAloud(m, ['p0', 'p1'])).toThrow('demais');
+  });
+});
+
+describe('todos de uma vez', () => {
+  const three = (extra: Partial<MatchOptions> = {}) => {
+    const { match, rng } = make('classico', 9, { format: 'unica', impostors: 3, ...extra });
+    return { m: toVote(match, rng), rng, bad: roleIds(match, true), good: roleIds(match, false) };
+  };
+  /** Marca na tela os votos ditos em voz alta. */
+  const count = (m: Match, votes: Record<string, number>) =>
+    closeCount(Object.entries(votes).reduce((x, [id, n]) => Array.from({ length: n }).reduce<Match>((y) => countVote(y, id, 1), x), m));
+
+  it('com três impostores, saem os três mais votados e o grupo vence se forem eles', () => {
+    const { m, rng, bad, good } = three();
+    expect(m.vote).toMatchObject({ slots: 3, limit: 3 });
+    const x = count(m, { [bad[0]!]: 8, [bad[1]!]: 6, [good[0]!]: 2, [bad[2]!]: 4 });
+    expect(x.log[0]!.outs).toEqual(bad.slice().sort((a, b) => [8, 6, 4][bad.indexOf(b)]! - [8, 6, 4][bad.indexOf(a)]!));
+    expect(alive(x)).toHaveLength(6);
+    const o = proceed(x, rng, NOW).outcome!;
+    expect(o.winner).toBe('grupo');
+    expect(o.winners.sort()).toEqual(good.slice().sort());
+  });
+
+  it('pegou dois de três: os impostores vencem, e quem escapou ganha mais', () => {
+    const { m, rng, bad, good } = three();
+    const o = proceed(count(m, { [bad[0]!]: 8, [good[0]!]: 6, [bad[1]!]: 5, [bad[2]!]: 1 }), rng, NOW).outcome!;
+    expect(o.winner).toBe('impostores');
+    expect(o.points).toEqual({ [bad[0]!]: 3, [bad[1]!]: 3, [bad[2]!]: 4 });
+    expect(o.reason).toContain('escapou');
+  });
+
+  it('no voto secreto cada um marca até três nomes, e o app soma', () => {
+    const { m, rng, bad, good } = three({ voting: 'digital' });
+    expect(() => cast(m, good[0]!, [...bad, good[1]!])).toThrow('No máximo 3');
+    let x = m;
+    for (const s of m.seats) x = cast(x, s.player.id, bad.includes(s.player.id) ? [good[0]!] : bad);
+    expect(x.log[0]!.tally!.counts).toMatchObject({ [bad[0]!]: 6, [bad[1]!]: 6, [bad[2]!]: 6, [good[0]!]: 3 });
+    expect(proceed(x, rng, NOW).outcome!.points).toEqual(Object.fromEntries(good.map((id) => [id, 3])));
+  });
+
+  it('marcando só os nomes, aceita os três de uma vez', () => {
+    const { m, rng, bad } = three({ voting: 'verbal' });
+    expect(proceed(decideAloud(m, bad), rng, NOW).outcome!.winner).toBe('grupo');
+    expect(proceed(decideAloud(m, bad.slice(0, 2)), rng, NOW).outcome!.winner).toBe('impostores');
+  });
+
+  it('empate na última vaga: os mais votados ficam certos e só os empatados voltam', () => {
+    const { m, rng, bad, good } = three();
+    const tie = count(m, { [bad[0]!]: 7, [bad[1]!]: 6, [bad[2]!]: 3, [good[0]!]: 3 });
+    expect(tie.log[0]!.outs).toEqual([]);
+    expect(alive(tie)).toHaveLength(9);
+    const again = proceed(tie, rng, NOW);
+    expect(again.vote!.candidates.slice().sort()).toEqual([bad[2]!, good[0]!].sort());
+    expect(again.vote).toMatchObject({ slots: 1, limit: 1, kept: [bad[0], bad[1]] });
+    const end = count(again, { [bad[2]!]: 5, [good[0]!]: 4 });
+    expect(end.log[1]!.outs.slice().sort()).toEqual(bad.slice().sort());
+    expect(proceed(end, rng, NOW).outcome!.winner).toBe('grupo');
+  });
+
+  it('segundo empate na última vaga: saem só os garantidos', () => {
+    const { m, rng, bad, good } = three();
+    const again = proceed(count(m, { [bad[0]!]: 7, [bad[1]!]: 6, [bad[2]!]: 3, [good[0]!]: 3 }), rng, NOW);
+    const end = count(again, { [bad[2]!]: 4, [good[0]!]: 4 });
+    expect(end.log[1]!.outs.slice().sort()).toEqual([bad[0]!, bad[1]!].sort());
+    expect(proceed(end, rng, NOW).outcome!.winner).toBe('impostores');
+  });
+
+  it('quem não recebeu voto não sai para completar a conta', () => {
+    const { m, bad } = three();
+    expect(count(m, { [bad[0]!]: 5 }).log[0]!.outs).toEqual([bad[0]]);
+  });
+
+  it('quantidade secreta: o limite de nomes não conta quantos são', () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const { match, rng } = make('classico', 12, { format: 'unica', impostors: 4, secretCount: true }, seed);
+      const m = toVote(match, rng);
+      expect(m.vote!.limit).toBe(4);
+      expect(m.vote!.slots).toBe(roleIds(match, true).length);
+    }
+  });
+
+  it('palpite final só quando a roda pega todos', () => {
+    const { m, rng, bad } = three({ finalGuess: true, voting: 'verbal' });
+    expect(nextStep(decideAloud(m, bad.slice(0, 2)))).toBe('fim');
+    const all = decideAloud(m, bad);
+    expect(nextStep(all)).toBe('palpite');
+    expect(judgeGuess(proceed(all, rng, NOW), true).outcome!.winner).toBe('impostores');
+  });
+});
+
+describe('votos somados na tela', () => {
+  it('soma, tira e respeita o que a roda tem para dar', () => {
+    const { match, rng } = make('classico', 5);
+    let m = toVote(match, rng);
+    expect(countVote(m, 'p0', -1)).toBe(m);
+    for (let i = 0; i < 9; i++) m = countVote(m, 'p0', 1);
+    expect(m.vote!.counts.p0).toBe(4); // ninguém vota em si mesmo
+    expect(voteCap(m.vote!, 'p0', true)).toBe(5);
+    m = countVote(countVote(m, 'p1', 1), 'p2', 1);
+    expect(votesCast(m.vote!)).toBe(5); // cinco pessoas, cinco votos
+    m = countVote(countVote(m, 'p0', -1), 'p2', 1);
+    expect(m.vote!.counts).toEqual({ p0: 3, p1: 1, p2: 1 });
+    expect(() => countVote(m, 'zz', 1)).toThrow();
+    expect(closeCount(m).log[0]!.outs).toEqual(['p0']);
+  });
+
+  it('sem nenhum voto, a roda não decidiu', () => {
+    const { match, rng } = make('classico', 5);
+    expect(closeCount(toVote(match, rng)).log[0]!.tally).toMatchObject({ tie: true, decided: [] });
+  });
+});
+
+describe('pergunta nova a cada rodada', () => {
+  const setup = (extra: Partial<MatchOptions> = {}) => {
+    const { match, rng } = make('pergunta', 9, { format: 'eliminacao', impostors: 3, voting: 'verbal', ...extra }, 4);
+    return { match, rng, bad: roleIds(match, true), good: roleIds(match, false) };
+  };
+
+  it('muda a pergunta, mantém os impostores e pula quem saiu', () => {
+    const { match, rng, bad, good } = setup();
+    let m = toVote(match, rng);
+    const asked = [m.content.truth];
+    for (const id of [good[0]!, bad[0]!, bad[1]!]) {
+      m = proceed(decideAloud(m, [id]), rng, NOW, { source: SOURCE, recent: [] });
+      expect(m.stage).toBe('revelacao');
+      expect(m.answers).toEqual({});
+      const saw: string[] = [];
+      while (m.stage === 'revelacao') {
+        const s = m.seats[m.revealIndex]!;
+        expect(s.alive).toBe(true);
+        expect(s.secret.main).toBe(bad.includes(s.player.id) ? m.content.alt : m.content.truth);
+        expect(s.role).toBe(bad.includes(s.player.id) ? 'impostor' : 'comum');
+        saw.push(s.player.id);
+        m = seen(m, '7');
+      }
+      expect(saw).toEqual(alive(m).map((s) => s.player.id));
+      asked.push(m.content.truth);
+      m = openVote(m);
+    }
+    expect(new Set(asked).size).toBe(4);
+    expect(m.past!.map((p) => p.truth)).toEqual(asked.slice(0, 3));
+    expect(proceed(decideAloud(m, [bad[2]!]), rng, NOW).outcome!.winner).toBe('grupo');
+  });
+
+  it('de uma vez: uma pergunta só, e saem os três mais votados', () => {
+    const { match, rng, bad } = setup({ format: 'unica' });
+    expect(proceed(decideAloud(toVote(match, rng), bad), rng, NOW).outcome!.winner).toBe('grupo');
   });
 });
 
@@ -145,7 +296,7 @@ describe('empate', () => {
     // p0 e p1 com três votos cada.
     for (const [v, t] of [['p0', 'p1'], ['p1', 'p0'], ['p2', 'p0'], ['p3', 'p0'], ['p4', 'p1'], ['p5', 'p1']]) m = cast(m, v!, [t!]);
     expect(m.log[0]!.tally!.tie).toBe(true);
-    expect(m.log[0]!.out).toBeNull();
+    expect(m.log[0]!.outs).toEqual([]);
     return { m, rng };
   };
 
@@ -217,6 +368,21 @@ describe('misterioso', () => {
     expect(play('dois', 'verbal', (x) => [...roleIds(x, true), roleIds(x, false)[0]!], multi).m.outcome!.winner).toBe('impostores');
   });
 
+  it('sem maioria, caem os mais votados, mesmo empatados', () => {
+    const { match, rng } = make('misterioso', 7, { scenarios: ['dois'], multiAccuse: true });
+    const [a, b] = roleIds(match, true);
+    const [g] = roleIds(match, false);
+    const count = (votes: Record<string, number>) => {
+      let m = toVote(match, rng);
+      for (const [id, n] of Object.entries(votes)) for (let i = 0; i < n; i++) m = countVote(m, id, 1);
+      return closeCount(m);
+    };
+    expect(proceed(count({ [a!]: 3, [b!]: 3, [g!]: 2 }), rng, NOW).outcome!.winner).toBe('grupo');
+    // Um voto para cada lado, ou nome empatado com declaração: vota de novo.
+    expect(nextStep(count({ [a!]: 1, [b!]: 1, [g!]: 1 }))).toBe('revotar');
+    expect(proceed(count({ [a!]: 3, [NOBODY]: 3 }), rng, NOW).vote).toMatchObject({ candidates: [a], declarations: [NOBODY] });
+  });
+
   it('não dá para misturar pessoa e declaração', () => {
     const { match, rng } = make('misterioso', 6, { multiAccuse: true });
     expect(() => decideAloud(toVote(match, rng), ['p0', NOBODY])).toThrow();
@@ -240,6 +406,24 @@ describe('facções', () => {
 });
 
 describe('local secreto: acusação', () => {
+  const reveal = (x: Match) => {
+    let m = begin(x);
+    while (m.stage === 'revelacao') m = seen(m);
+    return m;
+  };
+  it('acertou um de dois: a partida segue e o outro ainda precisa cair', () => {
+    const { match, rng } = make('local', 8, { impostors: 2, finalGuess: false, voting: 'verbal' });
+    let m = reveal(match);
+    const [a, b] = roleIds(m, true);
+    const [g] = roleIds(m, false);
+    const hit = accuse(m, g!, a!, true);
+    expect(nextStep(hit)).toBe('seguir');
+    m = openVote(proceed(hit, rng, NOW));
+    expect(m.vote).toMatchObject({ slots: 1, limit: 1 });
+    expect(proceed(decideAloud(m, [b!]), rng, NOW).outcome!.winner).toBe('grupo');
+    expect(nextStep(accuse(reveal(match), g!, roleIds(match, false)[1]!, true))).toBe('fim');
+  });
+
   it('aceita elimina na hora; recusada gasta a acusação', () => {
     const { match, rng } = make('local', 5, { finalGuess: false });
     let m = begin(match);

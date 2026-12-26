@@ -15,6 +15,13 @@ const TALL: [number, number] = [393, 852];
 
 const CASES: Case[] = [
   { mode: 'classico', players: 3, size: SMALL },
+  { mode: 'classico', players: 9, size: SMALL, options: { impostors: 3 }, tag: 'tres-de-uma-vez' },
+  { mode: 'classico', players: 24, size: SMALL, options: { impostors: 11 }, theme: 'sol', tag: 'onze-impostores' },
+  { mode: 'pergunta', players: 9, size: COMMON, options: { impostors: 3, format: 'eliminacao' }, tag: 'um-por-rodada' },
+  { mode: 'pergunta', players: 7, size: SMALL, options: { impostors: 2, format: 'eliminacao', answerMode: 'responsavel' }, theme: 'sol', tag: 'rodadas-em-voz-alta' },
+  { mode: 'desenho', players: 7, size: COMMON, options: { impostors: 2, format: 'eliminacao', laps: 1 }, tag: 'um-por-rodada' },
+  { mode: 'sabedemais', players: 9, size: COMMON, options: { impostors: 3 }, shared: { voting: 'digital' }, tag: 'tres-em-segredo' },
+  { mode: 'historia', players: 7, size: SMALL, options: { impostors: 2 }, shared: { voting: 'verbal' }, theme: 'sol', tag: 'so-marcar' },
   { mode: 'pista', players: 5, size: COMMON, shared: { voting: 'digital' } },
   { mode: 'invisivel', players: 6, size: TALL, theme: 'sol' },
   { mode: 'misturadas', players: 7, size: COMMON, options: { finalGuess: true }, guess: true },
@@ -59,6 +66,7 @@ for (const c of CASES) {
     const altGiven = end.base !== 'faccoes' && end.content.alt !== '' && end.seats.some((s) => s.item === end.content.alt);
     await expect(page.getByText(/^A (palavra diferente|outra pergunta|outra premissa|outra ação|pista da maioria) era$/)).toHaveCount(altGiven ? 1 : 0);
     if (c.guess) expect(end.outcome!.winner).toBe('impostores');
+    if (c.options?.scenarios?.includes('dois')) expect(end.outcome!.winner).toBe('grupo');
 
     // Pontos gravados uma vez, e só uma.
     const records = await stored<{ session: { matches: number; points: Record<string, { points: number }> }; history: unknown[] }>(page, 'historico');
