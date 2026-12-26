@@ -3,6 +3,30 @@ import { slug } from './parse';
 
 /** Pista ampla|respostas possíveis separadas por ponto e vírgula. Cada resposta vira uma partida. */
 const DATA = `
+Algo que tem em todo casamento|Buquê;Choro;Valsa;Bem-casado;Primo bêbado
+Algo que tem na praça|Banco;Pombo;Pipoqueiro;Coreto;Chafariz
+Algo que tem na farmácia|Balança;Curativo;Xarope;Escova de dente;Termômetro
+Algo que se faz no chuveiro|Cantar;Chorar;Pensar na vida;Ensaiar discussão;Depilar a perna
+Algo que se faz antes de dormir|Rezar;Mexer no celular;Apagar a luz;Escovar os dentes;Trancar a porta
+Algo que tem bico|Pato;Chaleira;Tucano;Mamadeira;Bule
+Algo que tem cabo|Vassoura;Panela;Televisão;Martelo;Guarda-chuva
+Algo que tem asa|Avião;Xícara;Galinha;Anjo;Borboleta
+Algo que tem roda|Skate;Mala;Carrinho de feira;Patins;Cadeira de escritório
+Algo que tem casca|Ovo;Banana;Árvore;Tartaruga;Amendoim
+Algo que tem folha|Árvore;Caderno;Alface;Porta;Chá
+Algo que tem rei|Baralho;Xadrez;Castelo;Carnaval;Conto de fadas
+Algo redondo|Pizza;Lua;Moeda;Bola;Rosquinha
+Algo amarelo|Banana;Sol;Girassol;Abacaxi;Ovo frito
+Algo verde|Alface;Sapo;Semáforo;Cacto;Limão
+Algo branco|Neve;Leite;Algodão;Papel higiênico;Vestido de noiva
+Algo gelado|Picolé;Geladeira;Piso de manhã;Piscina;Nariz de cachorro
+Algo quente|Café;Areia ao meio-dia;Ferro de passar;Sopa;Fofoca
+Algo que arde|Pimenta;Álcool no corte;Xampu no olho;Sol nas costas;Saudade
+Algo que coça|Etiqueta da roupa;Picada de mosquito;Suéter de lã;Piolho;Barba crescendo
+Algo que se faz em silêncio|Prova;Oração;Leitura;Xadrez;Chegar tarde em casa
+Algo que passa rápido|Férias;Fim de semana;Moto;Infância;Salário
+Algo que demora|Fila do banco;Obra;Elevador;Gravidez;Resposta dele ou dela
+Algo que tem no aniversário|Vela;Parabéns;Presente repetido;Brigadeiro;Tia que aperta a bochecha
 Algo que encontramos no verão|Protetor solar;Picolé;Ventilador;Mosquito;Melancia
 Algo que faz barulho à noite|Pernilongo;Vizinho;Cachorro latindo;Geladeira;Torneira pingando
 Algo que cabe no bolso|Isqueiro;Moeda;Fone de ouvido;Chiclete;Chave

@@ -2,7 +2,7 @@ import type { ContentSource } from '../content-types';
 import { drawFresh } from '../draw';
 import type { MatchOptions } from '../types';
 import type { ModeDefinition } from './definition';
-import { byDifficulty, drawImpostors, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS, ELIMINATION_WIN, ELIMINATION_SCORE } from './shared';
+import { byDifficulty, COUNT_OPTIONS, drawImpostors, GUESS_OPTIONS, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS, ELIMINATION_WIN, ELIMINATION_SCORE } from './shared';
 
 const pool = (s: ContentSource, o: MatchOptions) => byDifficulty(s.drawings, o);
 
@@ -10,7 +10,6 @@ export const desenho: ModeDefinition = {
   id: 'desenho',
   name: 'Desenho Coletivo',
   tagline: 'Um desenho, muitas mãos, um perdido.',
-  group: 'criativos',
   paper: 'branco',
   min: 3,
   max: 24,
@@ -22,7 +21,8 @@ export const desenho: ModeDefinition = {
   ],
   win: `${ELIMINATION_WIN} Pegos todos, os impostores ainda vencem se acertarem o tema no palpite final.`,
   score: ELIMINATION_SCORE,
-  options: ['impostors', 'secretCount', 'impostorsKnow', ...VOTE_OPTIONS, 'drawClue', 'laps', 'strokeLimit', 'turnTimer', 'difficulty', 'timer', 'shuffleOrder', 'finalGuess', ...TABLE_OPTIONS],
+  options: [...COUNT_OPTIONS, 'impostorsKnow', ...VOTE_OPTIONS, 'drawClue', 'laps', 'strokeLimit', 'turnTimer', 'difficulty', 'timer', 'shuffleOrder', 'impostorStarts', 'inkColors', ...GUESS_OPTIONS, ...TABLE_OPTIONS],
+  quick: ['impostors', 'strokeLimit', 'laps', 'format', 'voting'],
   defaults: { laps: 2, strokeLimit: 3, turnTimer: 20, finalGuess: true },
   forced: { guided: true },
   roles: ['comum', 'impostor'],

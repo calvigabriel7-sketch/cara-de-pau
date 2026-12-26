@@ -74,12 +74,12 @@ export const AnswerList = ({ m, answers }: { m: Match; answers?: Record<Id, stri
 export function Mural({ m }: { m: Match }) {
   return (
     <Stage
-      m={m} title="A pergunta era"
+      m={m} title={m.options.hideQuestion ? 'As respostas' : 'A pergunta era'}
       foot={<><Btn onClick={() => play((x) => openDiscussion(x, now()))}>Discutir</Btn><Btn kind="line" size="slim" onClick={() => play(openVote)}>Votar direto</Btn></>}
     >
       <div className="stack">
-        <p className="big-q">{m.content.truth}</p>
-        <p className="muted">{m.round > 1 ? 'Tem gente que recebeu outra. Cada um explica a sua resposta.' : 'Alguém aqui respondeu outra pergunta. Cada um explica a sua.'}</p>
+        {m.options.hideQuestion ? <p className="big-q">A pergunta fica escondida até o fim.</p> : <p className="big-q">{m.content.truth}</p>}
+        <p className="muted">{m.options.hideQuestion ? 'Cada um defende a sua resposta sem dizer o que perguntaram.' : m.round > 1 ? 'Tem gente que recebeu outra. Cada um explica a sua resposta.' : 'Alguém aqui respondeu outra pergunta. Cada um explica a sua.'}</p>
         <AnswerList m={m} />
       </div>
     </Stage>

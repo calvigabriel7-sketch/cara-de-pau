@@ -2,14 +2,13 @@ import { drawFresh } from '../draw';
 import { shuffle } from '../rng';
 import { classico } from './classico';
 import type { ModeDefinition } from './definition';
-import { byDifficulty, drawImpostors, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS, ELIMINATION_WIN } from './shared';
+import { byDifficulty, COUNT_OPTIONS, drawImpostors, GUESS_OPTIONS, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS, ELIMINATION_WIN } from './shared';
 
 export const local: ModeDefinition = {
   ...classico,
   id: 'local',
   name: 'Local Secreto',
   tagline: 'Todos estão no mesmo lugar. Um está perdido.',
-  group: 'investigacao',
   paper: 'azul',
   minutes: [8, 15],
   steps: [
@@ -18,8 +17,9 @@ export const local: ModeDefinition = {
     'Tem certeza de quem é? Acuse na hora. Senão, votem no fim.',
   ],
   win: `${ELIMINATION_WIN} Acusar um inocente na hora errada também pode custar a partida. Pegos todos, os impostores ainda vencem se acertarem o lugar no palpite final.`,
-  options: ['impostors', 'secretCount', 'impostorsKnow', ...VOTE_OPTIONS, 'placeRoles', 'difficulty', 'timer', 'laps', 'turnTimer', 'shuffleOrder', 'finalGuess', ...TABLE_OPTIONS],
-  defaults: { finalGuess: true },
+  options: [...COUNT_OPTIONS, 'impostorsKnow', ...VOTE_OPTIONS, 'placeRoles', 'difficulty', 'askOrder', 'timer', 'laps', 'turnTimer', 'shuffleOrder', 'impostorStarts', ...GUESS_OPTIONS, ...TABLE_OPTIONS],
+  quick: ['impostors', 'placeRoles', 'laps', 'format', 'voting'],
+  defaults: { finalGuess: true, accusations: true },
   forced: { guided: true },
   content: 'locais',
   modifiers: ['palavraUnica', 'tresSegundos', 'interrogatorio', 'ordemMaluca', 'acusacaoFinal'],

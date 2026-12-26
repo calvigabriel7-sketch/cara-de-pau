@@ -4,6 +4,9 @@ import { slug } from './parse';
 /** `>` abre um gênero. Cada linha: premissa do grupo|premissa do impostor. */
 const DATA = `
 > Praia
+O quiosque mais famoso da orla só abre quando chove.|A sorveteria mais famosa da serra só abre quando neva.
+Uma família aluga caiaques e acorda em outra praia.|Uma família aluga bicicletas e acaba em outra cidade.
+O concurso de castelos de areia tem um participante que não é humano.|O concurso de bolos tem um jurado que não é humano.
 Um grupo de amigos encontra um baú enterrado na praia.|Um grupo de amigos encontra um objeto misterioso durante um acampamento.
 Alguém perde a roupa no mar e precisa voltar para o hotel.|Alguém perde a mala no aeroporto e precisa ir a um casamento.
 Um vendedor de milho descobre que é herdeiro de uma ilha.|Um vendedor de pipoca descobre que é herdeiro de um circo.
@@ -15,6 +18,9 @@ Um surfista pega uma onda que não acaba nunca.|Um esquiador desce uma montanha 
 O salva-vidas da praia não sabe nadar.|O piloto do balão não sabe pousar.
 Durante um luau, a lua simplesmente desaparece.|Durante um piquenique, o sol simplesmente não se põe.
 > Festas
+Um karaokê realiza tudo o que a letra da música diz.|Um livro de receitas realiza tudo o que a página diz.
+A noiva chega ao altar e o noivo está em uma videochamada.|O formando chega ao palco e o diploma está em outra língua.
+Na festa da firma, a pessoa mais tímida pega o microfone.|Na reunião de pais, a pessoa mais tímida pega o microfone.
 Na festa de aniversário, ninguém sabe quem é o aniversariante.|No casamento, ninguém sabe quem é a noiva.
 O bolo do casamento some meia hora antes da festa.|As alianças do casamento somem meia hora antes da cerimônia.
 Um penetra é confundido com o convidado de honra.|Um garçom é confundido com o dono da festa.
@@ -24,6 +30,9 @@ No amigo secreto da firma, todos tiraram o chefe.|No sorteio da firma, todos gan
 Uma festa à fantasia recebe um monstro de verdade.|Um baile de máscaras recebe um ladrão procurado.
 A festa junina sai do controle quando a fogueira começa a falar.|A ceia de Natal sai do controle quando o peru começa a falar.
 > Mistério
+As fotos antigas da família mostram sempre o mesmo estranho ao fundo.|Os vídeos antigos da família têm sempre a mesma voz desconhecida.
+O elevador chega ao térreo com uma mala que ninguém reconhece.|O caminhão de mudança entrega um piano que ninguém comprou.
+Toda noite, alguém rega as plantas da praça sem ser visto.|Toda noite, alguém pinta os bancos da estação sem ser visto.
 Todos os relógios da cidade param às três da manhã.|Todos os telefones da cidade tocam às três da manhã.
 O quadro da sala muda um pouco a cada noite.|O espelho do corredor atrasa um segundo a cada noite.
 Um detetive recebe uma carta escrita por ele mesmo.|Um carteiro recebe uma carta com a data de amanhã.
@@ -36,6 +45,9 @@ Um livro da biblioteca conta a vida de quem o abre.|Um rádio antigo transmite a
 Uma ligação anônima avisa tudo o que vai acontecer no dia.|Um bolo da sorte acerta tudo o que vai acontecer no dia.
 O detector de metais apita em um túmulo vazio.|O cachorro late toda noite para uma cadeira vazia.
 > Viagens
+O passaporte de uma turista tem carimbos de países que não existem.|O álbum de uma turista tem fotos de dias que não existiram.
+Um casal faz check-in e descobre que o hotel é um navio.|Um casal compra uma casa e descobre que ela é um cenário de novela.
+Uma excursão entra no ônibus errado e vira torcida organizada.|Uma excursão entra no teatro errado e vira elenco da peça.
 Uma família pega a estrada com o GPS falando mentiras.|Uma família pega a estrada com um caroneiro muito estranho.
 O avião faz um pouso de emergência em uma cidade que não está no mapa.|O ônibus quebra em uma cidade onde todos se chamam João.
 Dois amigos trocam de mala sem querer no aeroporto.|Dois amigos trocam de passaporte sem querer no hotel.
@@ -48,6 +60,9 @@ Um mochileiro viaja o mundo sem gastar um centavo.|Um milionário viaja o mundo 
 Um taxista leva um passageiro que não sabe para onde quer ir.|Um guia turístico conduz um grupo que se recusa a sair do ônibus.
 A lua de mel acontece junto com a excursão dos sogros.|As férias da família acontecem no mesmo hotel do chefe.
 > Situações absurdas
+Os semáforos da cidade começam a dar conselhos amorosos.|Os caixas eletrônicos da cidade começam a dar broncas.
+Um prédio inteiro acorda de ponta-cabeça.|Um bairro inteiro acorda sem cor.
+Um cachorro é contratado como gerente e faz sucesso.|Um papagaio é eleito síndico e faz sucesso.
 As vacas de uma fazenda decidem entrar em greve.|Os pombos de uma praça decidem abrir uma empresa.
 Um homem acorda falando só em rimas.|Uma mulher acorda ouvindo o pensamento das plantas.
 A gravidade é desligada por dez minutos todo dia.|O som é desligado por dez minutos todo dia.
@@ -60,6 +75,9 @@ Uma pessoa espirra e troca de lugar com quem estiver por perto.|Uma pessoa bocej
 Todos os sapatos esquerdos do mundo somem.|Todas as portas do mundo passam a abrir para o mesmo lugar.
 O Papai Noel perde o emprego e procura vaga de verão.|O Coelho da Páscoa se machuca e procura um substituto.
 > Aventura
+Uma equipe precisa devolver um ovo gigante antes de ele chocar.|Uma equipe precisa devolver uma coroa antes de o rei acordar.
+Quatro desconhecidos acordam em um barco sem remos.|Quatro desconhecidos acordam em um trem sem portas.
+Uma alpinista chega ao topo e encontra uma lanchonete.|Uma mergulhadora chega ao fundo e encontra uma padaria.
 Três irmãos seguem um mapa achado dentro de um livro velho.|Três irmãos seguem um rastro de tinta que sai da parede.
 Um explorador cai em um templo cheio de armadilhas.|Um mergulhador entra em um navio afundado cheio de armadilhas.
 Uma tripulação precisa consertar a nave antes de o oxigênio acabar.|Uma equipe precisa consertar o submarino antes de a luz acabar.
@@ -72,6 +90,9 @@ Piratas aposentados são chamados para uma última missão.|Ladrões aposentados
 Um farol abandonado volta a acender sozinho, e alguém precisa ir até lá.|Um poço seco volta a ter água sozinho, e alguém precisa descer até o fundo.
 O campeão mundial de pique-esconde sumiu, e é preciso achá-lo.|O maior mágico do mundo sumiu no próprio truque, e é preciso achá-lo.
 > Cotidiano
+Alguém compra um sofá usado e leva a vida do dono junto.|Alguém compra um carro usado e leva a avó do dono junto.
+O despertador toca, e é o mesmo dia de ontem.|O despertador toca, e já se passaram dez anos.
+A vizinha pede uma xícara de açúcar e não vai mais embora.|O encanador vem ver um vazamento e não vai mais embora.
 Alguém manda no grupo da família uma mensagem que era para outra pessoa.|Alguém manda para o chefe uma mensagem que era para outra pessoa.
 A fila do banco não anda há três dias.|A sala de espera do dentista não anda há três dias.
 O vizinho de cima se muda, mas os passos continuam.|O vizinho do lado viaja, mas a música continua.
@@ -84,6 +105,9 @@ A chave da casa cai no bueiro à meia-noite.|O celular cai na privada na vésper
 O entregador traz um pedido que ninguém da casa fez.|O correio traz um convite para uma festa que já passou.
 Alguém ganha na loteria e perde o bilhete dentro de casa.|Alguém ganha um carro no sorteio e não sabe dirigir.
 > Comédia
+Um ator decora o texto da peça errada na noite de estreia.|Um professor prepara a aula da turma errada no primeiro dia.
+Dois ladrões escolhem a mesma casa na mesma noite.|Dois detetives seguem um ao outro por engano.
+A avó vence um campeonato de videogame e vira lenda.|O avô vence uma batalha de rima e vira lenda.
 Um ladrão entra na casa e acaba ajudando na faxina.|Um ladrão entra na casa e acaba ficando para jantar.
 Um palhaço é contratado por engano para um velório.|Um padre é contratado por engano para animar festa infantil.
 Um cozinheiro serve ração por engano ao crítico de comida.|Um garçom serve detergente por engano ao prefeito.

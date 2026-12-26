@@ -1,7 +1,10 @@
 import type { ModeId, MatchOptions } from '../../src/engine/types';
 import { MODES } from '../../src/engine/modes';
 import { make } from '../unit/helpers';
-import { checkLayout, expect, inject, main, openMatch, playThrough, resume, seed, stored, test } from './kit';
+import { GAMES } from '../../src/games/catalog';
+import type { GameId } from '../../src/games/types';
+import { playGame } from './games-kit';
+import { booklet, checkLayout, expect, inject, main, openMatch, playThrough, resume, seed, stored, patience, test } from './kit';
 
 const PHONES: [number, number][] = [[375, 667], [393, 852]];
 const CASES: [ModeId, number, Partial<MatchOptions>, Partial<MatchOptions>?][] = [
@@ -23,6 +26,26 @@ CASES.forEach(([mode, players, options, shared], i) => {
   });
 });
 
+const GAME_CASES: [GameId, number, object][] = [
+  ['duvido', 3, { lives: 1 }],
+  ['cidade', 6, { voting: 'digital' }],
+  ['telefone', 4, { style: 'desenho' }],
+  ['verdade', 3, { rounds: 1 }],
+  ['amigos', 3, {}],
+];
+
+GAME_CASES.forEach(([id, players, options], i) => {
+  const [width, height] = PHONES[i % 2]!;
+  test(`${GAMES[id].name} no WebKit em ${width}x${height}`, async ({ page, url }) => {
+    patience(120_000);
+    await page.setViewportSize({ width, height });
+    await seed(page, { players, perMode: { [id]: options }, theme: i % 2 ? 'sol' : 'noite', motion: true });
+    await openMatch(page, url, GAMES[id].name);
+    await expect(page.locator('.logo, .bar h1')).toBeVisible();
+    await playGame(page, async (where) => void (await page.screenshot({ path: `test-results/etapas/safari-${id}-${where}.png` })));
+  });
+});
+
 test('menus no WebKit', async ({ page, url }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await seed(page, { players: 5, lastMode: 'classico' });
@@ -30,12 +53,16 @@ test('menus no WebKit', async ({ page, url }) => {
   await page.waitForTimeout(300);
   await checkLayout(page, 'início');
   await page.screenshot({ path: 'test-results/etapas/safari-inicio.png' });
-  await page.getByRole('button', { name: 'Jogar', exact: true }).click();
+  await booklet(page, 'Cidade Dorme').click();
   await page.waitForTimeout(300);
-  await checkLayout(page, 'modos');
-  await page.screenshot({ path: 'test-results/etapas/safari-modos.png' });
-  await page.getByRole('button', { name: 'Voltar' }).click();
-  await page.getByRole('button', { name: 'Ajustes' }).click();
+  await checkLayout(page, 'ficha');
+  await main(page).click();
+  await page.getByRole('button', { name: 'Mais regras' }).click();
+  await page.waitForTimeout(300);
+  await checkLayout(page, 'preparar');
+  await page.screenshot({ path: 'test-results/etapas/safari-preparar.png' });
+  await page.goto(url);
+  await page.locator('.tabs').getByRole('button', { name: 'Ajustes' }).click();
   await page.getByRole('radio', { name: 'Sol forte' }).click();
   await page.waitForTimeout(300);
   await checkLayout(page, 'ajustes');

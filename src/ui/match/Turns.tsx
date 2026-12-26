@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { accuse, addTime, currentPlayer, emojiLaps, endInterrogation, endTurns, nextTurn, openVote, runClock, setEmojis, stopClock } from '../../engine/match';
+import { accuse, addTime, askWhom, currentPlayer, emojiLaps, endInterrogation, endTurns, freeAsking, nextTurn, openVote, runClock, setEmojis, stopClock } from '../../engine/match';
 import { BASE_MODES } from '../../engine/modes';
 import { alive, seatOf } from '../../engine/outcome';
 import type { Id, Match } from '../../engine/types';
@@ -13,6 +13,14 @@ import { now, play, Reminder, rng, Stage } from './shared';
 
 /** Vezes curtas demais para começar sozinhas: a pessoa precisa dizer "valendo". */
 const QUICK = 5;
+
+export const turnHelp = (m: Match) => {
+  const { help } = BASE_MODES[m.base].turn;
+  return typeof help === 'function' ? help(m.options) : help;
+};
+
+/** Só faz sentido acusar em jogos que tiram gente da roda. */
+export const canAccuse = (m: Match) => BASE_MODES[m.base].ballot === 'eliminacao';
 
 export function advance(x: Match): Match {
   const next = nextTurn(x, rng, now());
@@ -30,6 +38,10 @@ export function Turns({ m }: { m: Match }) {
   const lastTurn = !nextId && m.lap >= m.options.laps;
   const waiting = m.clock !== null && m.clock.endsAt === null && m.clock.left === m.clock.total;
   const chosen = emojiLaps(m, p.id)[m.lap - 1] ?? '';
+  const perTurn = m.options.cluesPerTurn;
+  // Na ordem livre, quem pergunta escolhe a quem; o alvo ainda não existe.
+  const free = freeAsking(m);
+  const [asking, setAsking] = useState(false);
   const title = m.options.laps > 1 ? `Volta ${m.lap} de ${m.options.laps}` : m.round > 1 ? `Rodada ${m.round}` : 'Uma volta';
 
   return (
@@ -40,10 +52,10 @@ export function Turns({ m }: { m: Match }) {
           {waiting ? (
             <Btn onClick={() => play((x) => runClock(x, now()))}>Valendo</Btn>
           ) : (
-            <Btn disabled={emoji && !chosen} onClick={() => play(advance)}>{lastTurn ? 'Fim das dicas' : nextId ? `Próximo: ${seatOf(m, nextId).player.name}` : 'Próxima volta'}</Btn>
+            <Btn disabled={(emoji && !chosen) || (free && !target)} onClick={() => play(advance)}>{lastTurn ? 'Fim das dicas' : free && target ? `Agora pergunta ${target.name}` : nextId ? `Próximo: ${seatOf(m, nextId).player.name}` : 'Próxima volta'}</Btn>
           )}
           <div className="row">
-            {target && <Btn kind="line" size="slim" icon="acusar" onClick={() => setAccusing(true)}>Acusar</Btn>}
+            {m.options.accusations && canAccuse(m) && <Btn kind="line" size="slim" icon="acusar" onClick={() => setAccusing(true)}>Acusar</Btn>}
             <Btn kind="line" size="slim" onClick={() => play((x) => endTurns(x, rng, now()))}>Discutir já</Btn>
           </div>
         </>
@@ -64,14 +76,20 @@ export function Turns({ m }: { m: Match }) {
           <>
             {!emoji && <Face id={p.avatar} />}
             <h2>{p.name}</h2>
-            <p className="act">{emoji ? 'escolhe até três emojis' : gesture ? 'faz um gesto' : turn.title}</p>
+            <p className="act">{emoji ? 'escolhe até três emojis' : gesture ? 'faz um gesto' : free ? 'pergunta para quem quiser' : perTurn > 1 && turn.many ? turn.many(perTurn) : turn.title}</p>
           </>
         )}
-        {!emoji && <p className="muted">{gesture ? 'Um gesto curto, sem som e sem palavras.' : turn.help}</p>}
+        {free && <Btn kind={target ? 'line' : 'full'} size="slim" onClick={() => setAsking(true)}>{target ? 'Trocar quem responde' : 'Escolher quem responde'}</Btn>}
+        {!emoji && <p className="muted">{gesture ? 'Um gesto curto, sem som e sem palavras.' : turnHelp(m)}</p>}
         {emoji && <EmojiPicker m={m} id={p.id} value={chosen} />}
       </div>
       {m.clock && <MiniClock clock={m.clock} />}
       {accusing && <Accuse m={m} onClose={() => setAccusing(false)} />}
+      {asking && (
+        <Sheet title={`${p.name} pergunta para`} onClose={() => setAsking(false)}>
+          <PeoplePicker label="Quem responde" people={alive(m).map((s) => s.player).filter((x) => x.id !== p.id)} selected={target ? [target.id] : []} onToggle={(id) => (play((x) => askWhom(x, id)), setAsking(false))} />
+        </Sheet>
+      )}
     </Stage>
   );
 }

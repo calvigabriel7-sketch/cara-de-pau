@@ -1,6 +1,6 @@
 # Cara de Pau: guia de desenvolvimento
 
-Party game de blefe em português brasileiro, um celular para a roda toda, 100% offline depois da primeira visita. React, TypeScript, Vite, Zustand e Motion; PWA com Workbox; publicado no GitHub Pages. Não há backend, e nada do jogador sai do aparelho.
+Coleção de jogos presenciais em português brasileiro (impostor, dedução, festa, desafios e amigos), um celular para a roda toda, 100% offline depois da primeira visita. React, TypeScript, Vite, Zustand e Motion; PWA com Workbox; publicado no GitHub Pages. Não há backend, e nada do jogador sai do aparelho.
 
 Tudo que o usuário lê, os comentários e os nomes de teste são em pt-BR. Identificadores de código são em inglês, exceto valores de domínio (`'classico'`, `'votacao'`).
 
@@ -9,11 +9,14 @@ Tudo que o usuário lê, os comentários e os nomes de teste são em pt-BR. Iden
 ```sh
 npm run dev          # desenvolvimento, sem Service Worker
 npm test             # unidade (poucos segundos)
-npm run test:e2e     # navegação sobre o build de produção (cerca de 1 min)
+npm run test:e2e     # navegação sobre o build de produção (de 2 a 4 min)
 npx playwright test modes -g "Mímica"   # só uma parte
+SEM_BUILD=1 npx playwright test ...      # repete sem refazer o build, só se `src` não mudou
 npm run check        # tipos + unidade + build + navegação, igual ao deploy
 npm run release -- patch|minor|major
 ```
+
+Unidade e navegação ao mesmo tempo disputam o processador e estouram prazos: rode uma de cada vez.
 
 Os testes de navegação geram `dist` e `dist-anterior` (versão 0.9.0, ponto de partida do teste de atualização). Fotos de cada etapa ficam em `test-results/etapas`: olhe-as depois de mexer em tela.
 
@@ -21,27 +24,43 @@ Os testes de navegação geram `dist` e `dist-anterior` (versão 0.9.0, ponto de
 
 ```
 src/config/app.ts     nome do jogo, limites de jogadores e prefixo do armazenamento
-src/engine/           regras puras: não importa React, store nem navegador
+src/engine/           regras puras dos modos de impostor: não importa React, store nem navegador
   modes/              um arquivo por modo + registro em index.ts
   match.ts            máquina de estados da partida (funções Match -> Match)
   draw.ts             sorteio de papéis e de conteúdo
   voting.ts           cédulas, soma dos votos, mais votados e empate na última vaga
   outcome.ts          vitória e pontos padrão
-  options.ts          configurações: rótulo, opções e quando aparecem
+  options.ts          configurações dos modos: rótulo, grupo, opções, conjuntos prontos e quando aparecem
+  option-types.ts     formato das configurações, comum a todos os jogos
   modifiers.ts        regras do Caos e conflitos entre elas
   clock.ts            relógio por horário real, não por contagem de intervalos
   stats.ts            estatísticas e destaques
+src/games/            os outros jogos, um módulo por pasta
+  types.ts            contrato: GameCard, GameState, GameModule
+  families.ts         famílias e ordem da coleção na tela inicial
+  catalog.ts          fichas de tudo o que se joga e carregamento sob demanda
+  engine-kit.ts       sorteio, colocação, nomes e plural, comuns aos motores
+  content-kit.ts      leitura dos blocos de conteúdo
+  <id>/               card.ts, engine.ts, content.ts, View.tsx, index.ts
 src/content/          palavras, perguntas, lugares, ações, histórias, temas, categorias próprias
 src/store/            estado e armazenamento no aparelho (Zustand + localStorage)
 src/pwa/              Service Worker, instalação, atualização, tela acesa, novidades
 src/audio/            sons gerados na hora, sem arquivos
-src/ui/               telas (screens/), etapas da partida (match/), componentes, arte e styles.css
+src/ui/               telas (screens/), etapas dos modos (match/), peças dos outros jogos (game/), componentes, arte e styles.css
 tests/unit, tests/e2e
 ```
 
 O caminho é sempre `ui -> store -> engine`. O motor recebe de fora o sorteador (`Rng`) e a hora (`now`), por isso é testável com semente fixa. A interface avança a partida só por `play((m) => ...)`.
 
-Etapas (`Stage`): `regras`, `revelacao`, `registro`, `mural`, `turnos`, `desenho`, `interrogatorio`, `discussao`, `votacao`, `apuracao`, `chance`, `resultado`. Cada modo usa as que precisa.
+**Dois tipos de jogo.** Os modos de impostor (`ModeId`) dividem uma máquina de estados só, em `engine/match.ts`. Os outros (`GameId`) são independentes: cada um tem estado, etapas, vitória e telas próprias. `PlayId` é qualquer um dos dois, e `listing(id)` dá a ficha de qualquer um.
+
+**Uma partida aberta por vez.** `store/table.ts` é a porta única: `startPlay`, `useOpenTable`, `clearTable`. Ela decide entre `store/match.ts` e `store/game.ts`.
+
+**Cada jogo é um arquivo à parte no build**, já guardado pelo Service Worker. A ficha (`card.ts`) fica sempre na memória, então precisa ser leve: não importe conteúdo nem motor nela. Um defeito na tela de um jogo para no `Fence`, em `GameScreen.tsx`, e o resto do app continua.
+
+**Caminho de quem joga:** início (coleção) → ficha → turma, se faltar gente → preparar → jogo → resultado → de novo, outro jogo ou início. Ninguém precisa cadastrar pessoas para ver os jogos.
+
+Etapas dos modos de impostor (`Stage`): `regras`, `revelacao`, `registro`, `mural`, `turnos`, `desenho`, `interrogatorio`, `discussao`, `votacao`, `apuracao`, `chance`, `resultado`. Cada modo usa as que precisa.
 
 ## Regras que não podem quebrar
 
@@ -63,15 +82,25 @@ Etapas (`Stage`): `regras`, `revelacao`, `registro`, `mural`, `turnos`, `desenho
 
 **Sorteio equilibrado.** Quem está há mais partidas sem papel especial ganha peso, com teto de 3, para não virar previsível.
 
-**Conteúdo 18+** só entra com a chave geral ligada por confirmação, mesmo que a categoria esteja marcada.
+**Conteúdo 18+** só entra com a chave geral ligada por confirmação, mesmo que a categoria ou o pacote estejam marcados.
+
+**Sigilo nos outros jogos.** Segredo só aparece no `HoldCard`, e o celular passa por uma tela neutra (`Private`, em `game/kit.tsx`). Na noite da Cidade Dorme todos fazem os mesmos toques, inclusive quem não tem poder; `tests/e2e/games-safety.spec.ts` compara pixels, sons e vibrações entre papéis.
+
+**Duvido!** Quem está na vez aumenta a aposta ou duvida de quem apostou por último, nunca de outra pessoa. Quem perde o confronto perde uma vida; sem vidas, sai da ordem. Depois de cada confronto vem pergunta nova. Acaba com um sobrevivente.
+
+**Cidade Dorme.** Proteção vale antes do ataque. A cidade vence sem infiltrados; os infiltrados, ao igualar o resto. Papel que já saiu continua sendo chamado pelo narrador, para ninguém deduzir. As combinações de papéis possíveis saem de `roles.ts`.
+
+**Festa sem pressão.** Beber nunca é regra, e toda pergunta ou desafio pode ser pulado sem castigo. Nada perigoso, humilhante ou que envolva alguém sem que a pessoa tope. Há teste procurando esses termos.
 
 **Sem rede.** Nenhuma fonte, imagem, script ou medição externa. Há teste para isso.
 
 ## Dados no aparelho
 
-Chaves `cdp:partida`, `cdp:historico`, `cdp:turma`, `cdp:ajustes`, `cdp:categorias`. O prefixo `cdp` **nunca** muda, nem se o jogo trocar de nome.
+Chaves `cdp:partida` (modos de impostor), `cdp:jogo` (outros jogos), `cdp:historico` (sessão, estatísticas, campeonatos, turmas), `cdp:turma`, `cdp:ajustes`, `cdp:categorias` e `cdp:proprios` (o que a turma escreveu para os jogos). O prefixo `cdp` **nunca** muda, nem se o jogo trocar de nome.
 
-As migrações da partida e dos ajustes ficam em `src/store/upgrade.ts`; `tests/unit/upgrade.test.ts` abre partidas reais da 1.0.1 (`fixtures/`) e joga até o fim.
+As migrações da partida e dos ajustes ficam em `src/store/upgrade.ts`; `tests/unit/upgrade.test.ts` abre dados reais da 1.0.1 e da 1.1.0 (`fixtures/`) e joga até o fim.
+
+Cada jogo guarda as próprias escolhas em `perMode[id]`, só com o que foi mudado. Voltar ao padrão apaga essa entrada e mais nada.
 
 Para mudar o formato de um store: aumente a versão passada a `persisted(...)` e acrescente a migração com o número novo (`{ 2: (old) => ({ ...old, novo: valor }) }`). Migração publicada não se edita. Teste com dados da versão anterior.
 
@@ -90,11 +119,12 @@ Literatura de cordel e xilogravura. Os modos são folhetos pendurados num varal,
 - Fontes: Londrina Solid (títulos e botões) e Atkinson Hyperlegible Next (texto). Ambas embutidas.
 - Cores só pelas variáveis de `styles.css`: tinta `--ink`, oito papéis (`--amarelo` a `--branco`), `--bg`, `--fg`, `--accent`, `--alert`. Texto sobre papel é sempre `--ink`.
 - Temas `noite` e `sol`. O segundo é branco, preto e cor cheia, para ler na areia. Todo par de texto e fundo tem contraste de 4,5 ou mais, com teste.
+- Cada família tem cor, selo e textura próprios (classes `fam-<id>`); a cor do jogo vem de `paper`, na ficha.
 - Bordas irregulares por `--cut-1/2/3`; textura de goiva por `--chips`. Sem degradê, sem sombra borrada, sem canto arredondado.
 - Ação principal embaixo, ao alcance do polegar. Uma por tela.
 - `prefers-reduced-motion` e a opção "Animações intensas" precisam continuar valendo.
 
-Componentes comuns: `components/basics.tsx` (tela, botão, folha, confirmação), `HoldCard` (segurar para ver), `People` (escolher pessoas), `Options` (configurações), `Icon`, `ClockView`, `toast`. Na partida, `match/shared.tsx` traz `Stage`, que já inclui regras e saída.
+Componentes comuns: `components/basics.tsx` (tela, botão, folha, confirmação), `HoldCard` (segurar para ver), `People` (escolher pessoas), `Options` (configurações rápidas, avançadas e conjuntos prontos de qualquer jogo), `Rules`, `After` (o que fazer depois do resultado), `Icon`, `ClockView`, `toast`. Nos modos de impostor, `match/shared.tsx` traz `Stage`, que já inclui regras e saída; nos outros, `game/kit.tsx` traz `Stage`, `Private`, `PlayCard`, `Strip` e `BigClock`.
 
 Textos: curtos, falados, segunda pessoa. Diga o que fazer, não como o app funciona.
 
@@ -107,16 +137,25 @@ Em `src/content/words/*.ts`. Uma linha por palavra:
 palavra|dificuldade (f, m, d)|palavra parecida|pista média|pista específica
 ```
 
-Categoria nova é mais um objeto `{ id, name, forbidden, data }` na lista do arquivo; aparece sozinha no app. `forbidden` são palavras comuns do tema usadas pela Dica Proibida. O `id` não muda depois de publicado.
+Categoria nova é mais um objeto `{ id, name, forbidden, data }` na lista do arquivo; aparece sozinha no app. Quem já tem o app só a recebe ligada se uma migração dos ajustes fizer isso (veja `V2_CATEGORIES` em `upgrade.ts`). `forbidden` são palavras comuns do tema usadas pela Dica Proibida. O `id` não muda depois de publicado.
 
 Um bom par permite a mesma dica para os dois lados (Praia / Piscina). Uma boa pista não contém a palavra nem a entrega. Palavras não se repetem entre categorias. `npm test` acusa repetição, pista que vaza e linha malformada.
 
-Os outros conteúdos (`questions.ts`, `places.ts`, `actions.ts`, `stories.ts`, `themes.ts`) explicam o próprio formato no topo do arquivo.
+Os outros conteúdos (`questions.ts`, `places.ts`, `actions.ts`, `stories.ts`, `themes.ts`) explicam o próprio formato no topo do arquivo. O dos jogos de `src/games` fica no `content.ts` de cada um: `> pacote` abre um bloco, `texto|nível` é uma carta, `{outro}` e `{nome}` viram alguém da roda.
 
-## Como adicionar um modo
+## Como adicionar um jogo
+
+1. Acrescente o id em `GameId` (`games/types.ts`) e em `GAME_IDS` e `FAMILIES` (`games/families.ts`).
+2. Crie `src/games/<id>/` com `card.ts`, `engine.ts`, `content.ts`, `View.tsx` e `index.ts`. Comece pelo mais parecido: `eununca` (cartas), `duvido` (turnos e eliminação), `cidade` (papéis secretos), `telefone` (celular passando).
+3. O motor são funções `estado -> estado`, com `rng` e `now` de fora. A última etapa é sempre `'resultado'`, com `outcome` preenchido; jogo sem disputa deixa `winners` e `ranking` vazios.
+4. Ligue a ficha e o carregamento em `games/catalog.ts` e desenhe a ilustração em `ui/art/PlayArt.tsx`.
+5. Configurações entram em `options` da ficha, com `group`; as que ficam à vista, em `quick`. Tela de configuração não precisa de código.
+6. Testes: partidas sorteadas com `runMany` (`tests/unit/games-kit.ts`), um piloto em `tests/e2e/games-kit.ts` e um caso em `games.spec.ts`. `games.test.ts` já confere ficha, configurações e conteúdo de qualquer jogo novo.
+
+## Como adicionar um modo de impostor
 
 1. Crie `src/engine/modes/<id>.ts` exportando uma `ModeDefinition` (contrato comentado em `definition.ts`). Comece copiando o mais parecido: `classico` (palavra), `pergunta` (respostas), `desenho` (canvas), `faccoes` (vitória própria).
-2. Acrescente o id em `ModeId` e `BaseModeId` (`types.ts`), o modo em `BASE_MODES` e no grupo certo de `MODE_GROUPS` (`modes/index.ts`).
+2. Acrescente o id em `ModeId` e `BaseModeId` (`types.ts`), o modo em `BASE_MODES` (`modes/index.ts`) e na família certa em `games/families.ts`.
 3. Desenhe a ilustração em `src/ui/art/ModeArt.tsx`.
 4. Papel novo: `RoleId` em `types.ts`. Configuração nova: `MatchOptions` e `options.ts`. Etapa nova: `Stage`, `match.ts` e um componente em `ui/match/`, ligado na `MatchScreen`.
 5. Liste em `modifiers` só as regras do Caos que fazem sentido. Com três ou mais, o modo entra sozinho no Caos.

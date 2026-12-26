@@ -16,7 +16,7 @@ concurrency:
 jobs:
   testar:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -34,7 +34,8 @@ jobs:
       - name: Testes de navegação
         run: npm run test:e2e
       - uses: actions/upload-artifact@v7
-        if: failure()
+        # As fotos de cada etapa vão junto, para conferir as telas sem rodar tudo em casa.
+        if: ${{ !cancelled() }}
         with:
           name: relatorio-dos-testes
           path: |

@@ -1,6 +1,11 @@
 import { test as base, expect, type Page } from '@playwright/test';
+import { MODE_IDS } from '../../src/engine/modes';
 import type { Match, MatchOptions, ModeId, Player, Seat } from '../../src/engine/types';
+import type { GameId, PlayId } from '../../src/games/types';
 import { Site } from './server';
+
+/** Prazo para partidas compridas. No GitHub, que é mais lento, dobra. */
+export const patience = (ms: number) => test.setTimeout(process.env.CI ? ms * 2 : ms);
 
 export const NAMES = ['Gabriel', 'Lucas', 'Pedro', 'Eduardo', 'João', 'Maria Fernanda', 'Bia', 'Zeca', 'Lívia', 'Tati', 'Nando', 'Duda', 'Rafa', 'Léo', 'Cris', 'Malu', 'Beto', 'Nina', 'Ivo', 'Gil', 'Rosa', 'Tom', 'Vera', 'Caio'];
 
@@ -25,18 +30,28 @@ export { expect };
 
 export const makePlayers = (n: number): Player[] => NAMES.slice(0, n).map((name, i) => ({ id: `p${i}`, name, avatar: i }));
 
-interface Seed { players?: number; shared?: Partial<MatchOptions>; perMode?: Partial<Record<ModeId, Partial<MatchOptions>>>; theme?: 'noite' | 'sol'; lastMode?: ModeId; motion?: boolean; categories?: string[] }
+interface Seed {
+  players?: number;
+  /** Escolhas repetidas em todos os modos de impostor. */
+  shared?: Partial<MatchOptions>;
+  perMode?: Partial<Record<ModeId, Partial<MatchOptions>> & Record<GameId, object>>;
+  theme?: 'noite' | 'sol';
+  lastMode?: PlayId;
+  motion?: boolean;
+  categories?: string[];
+}
 
 /** Prepara o aparelho com um grupo e configurações, como se já tivesse sido usado. */
 export async function seed(page: Page, s: Seed) {
   const players = makePlayers(s.players ?? 5);
+  const perMode = { ...s.perMode, ...Object.fromEntries(MODE_IDS.map((id) => [id, { ...s.shared, ...s.perMode?.[id] }])) };
   await page.addInitScript(([turma, ajustes]) => {
     if (localStorage.getItem('cdp:turma')) return;
     localStorage.setItem('cdp:turma', turma!);
     localStorage.setItem('cdp:ajustes', ajustes!);
   }, [
     JSON.stringify({ state: { players, groups: [], known: players }, version: 1 }),
-    JSON.stringify({ state: { theme: s.theme ?? 'noite', sound: false, motion: s.motion ?? false, shared: s.shared ?? {}, perMode: s.perMode ?? {}, ...(s.lastMode ? { lastMode: s.lastMode } : {}), ...(s.categories ? { categories: s.categories } : {}) }, version: 2 }),
+    JSON.stringify({ state: { theme: s.theme ?? 'noite', sound: false, motion: s.motion ?? false, perMode, ...(s.lastMode ? { lastMode: s.lastMode } : {}), ...(s.categories ? { categories: s.categories } : {}) }, version: 3 }),
   ]);
 }
 
@@ -52,12 +67,12 @@ export async function checkLayout(page: Page, where: string) {
     const out: string[] = [];
     const W = innerWidth, H = innerHeight;
     if (document.documentElement.scrollWidth > W) out.push(`página mais larga que a tela (${document.documentElement.scrollWidth} > ${W})`);
-    const name = (e: Element) => `${e.className || e.tagName} "${(e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 30)}"`;
+    const name = (e: Element) => `${e.getAttribute('class') || e.tagName} "${(e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 30)}"`;
     const top = [...document.querySelectorAll('.sheet')].at(-1) ?? document;
     for (const e of top.querySelectorAll('button, input, textarea, h1, h2, p, .big-q')) {
       const r = e.getBoundingClientRect();
       if (!r.width || !r.height) continue;
-      if (e.closest('.rail ul, .emoji-log, .confetti')) continue;
+      if (e.closest('.rail ul, .presets, .emoji-log, .confetti')) continue;
       if (r.left < -1 || r.right > W + 1) out.push(`fora da largura: ${name(e)} ${Math.round(r.left)}–${Math.round(r.right)}`);
       if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX === 'visible' && getComputedStyle(e).display !== 'inline') out.push(`texto vazando: ${name(e)}`);
       if (e.matches('button') && !e.closest('.emoji-grid') && r.height < 40) out.push(`botão baixo (${Math.round(r.height)}px): ${name(e)}`);
@@ -69,6 +84,14 @@ export async function checkLayout(page: Page, where: string) {
       }
       if (e.closest('.foot') && H > 460 && (r.bottom > H + 1 || r.top < 0)) out.push(`rodapé fora da tela: ${name(e)}`);
     }
+    // Texto ou rosto por cima de outro texto.
+    const parts = [...top.querySelectorAll('.body h2, .body p, .body .face, .body .big-clock .num, .body .counter b, .sheet p, .sheet h2')].filter((e) => !e.closest('.folheto, .badge, .shade, .faces'));
+    const boxes = parts.map((e) => ({ e, r: e.getBoundingClientRect() })).filter(({ r }) => r.width > 0 && r.height > 0);
+    boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => {
+      if (a.e.contains(b.e) || b.e.contains(a.e)) return;
+      const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+      if (w > 0 && h > 0 && w * h > 0.2 * Math.min(a.r.width * a.r.height, b.r.width * b.r.height)) out.push(`um por cima do outro: ${name(a.e)} e ${name(b.e)}`);
+    }));
     const sheet = document.querySelector('.sheet')?.getBoundingClientRect();
     if (sheet && (sheet.top < 0 || sheet.bottom > H + 1)) out.push(`folha fora da tela (${Math.round(sheet.top)}–${Math.round(sheet.bottom)} de ${H})`);
     const fit = document.querySelector('.body.fit');
@@ -258,14 +281,20 @@ async function step(page: Page, m: Match, plan: Plan) {
   }
 }
 
-export async function openMatch(page: Page, url: string, mode: string) {
+/** Folheto de um jogo na tela inicial. */
+export const booklet = (page: Page, name: string) => page.locator('.booklet').filter({ has: page.locator('h3', { hasText: new RegExp(`^${name.replace(/[?!()]/g, '\\$&')}$`) }) }).first();
+
+/** Da capa até a preparação: escolhe o jogo, lê a ficha e segue. */
+export async function openSetup(page: Page, url: string, name: string) {
   await page.goto(url);
-  await page.getByRole('button', { name: 'Jogar', exact: true }).click();
-  const next = page.getByRole('button', { name: 'Escolher o jogo' });
-  await next.or(page.getByText('Escolha o jogo')).first().waitFor();
-  if (await next.isVisible()) await next.click();
-  await page.locator('.booklet').filter({ has: page.getByRole('heading', { name: mode, exact: true }) }).first().click();
-  await expect(page.locator('.mode-head h1')).toHaveText(mode);
+  await booklet(page, name).click();
+  await expect(page.locator('.mode-head h1')).toHaveText(name);
+  await main(page).click();
+  await expect(page.locator('.bar h1')).toHaveText(name);
+}
+
+export async function openMatch(page: Page, url: string, name: string) {
+  await openSetup(page, url, name);
   await main(page).click();
 }
 
@@ -273,7 +302,7 @@ export async function openMatch(page: Page, url: string, mode: string) {
 export async function inject(page: Page, m: Match) {
   await page.addInitScript((data) => {
     if (!localStorage.getItem('cdp:partida')) localStorage.setItem('cdp:partida', data);
-  }, JSON.stringify({ state: { match: m }, version: 2 }));
+  }, JSON.stringify({ state: { match: m }, version: 3 }));
 }
 export const resume = (page: Page) => page.getByRole('button', { name: 'Continuar', exact: true }).click();
 /** Vê e passa o celular até a última pessoa. */

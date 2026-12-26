@@ -1,14 +1,13 @@
 import { drawFresh } from '../draw';
 import { classico } from './classico';
 import type { ModeDefinition } from './definition';
-import { drawImpostors, partnersNote, seat, VOTE_OPTIONS, TABLE_OPTIONS, ELIMINATION_WIN } from './shared';
+import { COUNT_OPTIONS, drawImpostors, FLOW_OPTIONS, partnersNote, seat, VOTE_OPTIONS, TABLE_OPTIONS, ELIMINATION_WIN } from './shared';
 
 export const sabedemais: ModeDefinition = {
   ...classico,
   id: 'sabedemais',
   name: 'Sabe Demais',
   tagline: 'Desta vez, quem sabe é o suspeito.',
-  group: 'investigacao',
   paper: 'lilas',
   minutes: [5, 12],
   steps: [
@@ -17,13 +16,14 @@ export const sabedemais: ModeDefinition = {
     'Votem em quem foi específico demais.',
   ],
   win: ELIMINATION_WIN,
-  options: ['impostors', 'secretCount', 'impostorsKnow', ...VOTE_OPTIONS, 'timer', 'laps', 'guided', 'turnTimer', 'shuffleOrder', ...TABLE_OPTIONS],
+  options: [...COUNT_OPTIONS, 'impostorsKnow', ...VOTE_OPTIONS, ...FLOW_OPTIONS, ...TABLE_OPTIONS],
+  quick: ['impostors', 'timer', 'format', 'voting'],
   defaults: {},
   forced: { finalGuess: false },
   roles: ['comum', 'sabichao'],
   content: 'temas',
   modifiers: ['palavraUnica', 'tresSegundos', 'semRepeticao', 'mimicaRelampago', 'emoji', 'interrogatorio', 'ordemMaluca', 'acusacaoFinal'],
-  turn: { title: 'diz o que a pista lembra', help: 'Fale do que imaginou. Quem sabe a resposta não pode dizê-la.' },
+  turn: { title: 'diz o que a pista lembra', many: (n) => `diz ${n} coisas que a pista lembra`, help: 'Fale do que imaginou. Quem sabe a resposta não pode dizê-la.' },
   check: (s) => (s.themes.length ? null : 'Nenhuma pista disponível.'),
   deal(ctx) {
     const t = drawFresh(ctx.rng, ctx.source.themes, ctx.recent);

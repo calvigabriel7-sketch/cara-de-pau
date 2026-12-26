@@ -5,7 +5,7 @@ import { begin } from '../../engine/match';
 import { BASE_MODES, MODES } from '../../engine/modes';
 import { impostorCount } from '../../engine/modes/shared';
 import type { Match, ModeId } from '../../engine/types';
-import { optionsFor, useSettings } from '../../store/settings';
+import { modeOptions, useSettings } from '../../store/settings';
 import { ModeArt } from '../art/ModeArt';
 import { Btn } from '../components/basics';
 import { Modifiers, play, Stage } from './shared';
@@ -21,7 +21,8 @@ function hiddenLine(m: Match): string | null {
     const [i, b] = [count('infiltrado'), count('blefador')];
     return [i && `${i} ${i === 1 ? 'infiltrado' : 'infiltrados'}`, b && `${b} ${b === 1 ? 'blefador' : 'blefadores'}`].filter(Boolean).join(' e ') + ` entre ${n} pessoas.`;
   }
-  if (o.secretCount && impostorCount(n, o) > 1) return `De 1 a ${impostorCount(n, o)} impostores entre ${n} pessoas.`;
+  const top = impostorCount(n, o);
+  if (o.secretCount && top > 1) return o.randomCount ? `De 1 a ${top} impostores entre ${n} pessoas.` : `Tem impostor entre ${n} pessoas. Quantos, só no fim.`;
   const c = m.seats.filter((s) => s.role !== 'comum').length;
   if (m.base === 'sabedemais') return `${c === 1 ? 'Uma pessoa sabe' : `${c} pessoas sabem`} demais, entre ${n}.`;
   return `${c === 1 ? '1 impostor' : `${c} impostores`} entre ${n} pessoas.`;
@@ -33,7 +34,7 @@ export function Briefing({ m }: { m: Match }) {
   const mode = MODES[m.modeId];
   const base = BASE_MODES[m.base];
   const chaos = m.modeId === 'caos';
-  if (spinning) return <Roulette target={m.modeId} pool={optionsFor('roleta').rouletteModes} fast={!motionOn} onDone={() => setSpinning(false)} m={m} />;
+  if (spinning) return <Roulette target={m.modeId} pool={modeOptions('roleta').rouletteModes} fast={!motionOn} onDone={() => setSpinning(false)} m={m} />;
 
   return (
     <Stage m={m} title={`Partida ${m.number}`} foot={<Btn paper={mode.paper} onClick={() => play(begin)}>Distribuir em segredo</Btn>}>

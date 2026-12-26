@@ -27,13 +27,23 @@ export type ModifierId =
 export interface MatchOptions {
   /** 0 = usar a quantidade recomendada para o tamanho do grupo. */
   impostors: number;
-  /** Sorteia em segredo entre 1 e `impostors`. */
+  /** Sorteia a quantidade entre 1 e `impostors`. */
+  randomCount: boolean;
+  /** Não conta à roda quantos são. */
   secretCount: boolean;
   infiltrators: number;
   bluffers: number;
   clueLevel: ClueLevel;
+  /** Com vários impostores: a mesma pista para todos ou uma para cada. */
+  clueSpread: 'igual' | 'diferente';
+  /** Conta ao impostor de que categoria é a palavra. */
+  tellCategory: boolean;
+  /** Distância entre as duas palavras: o par escolhido a dedo, o mesmo tema ou só a mesma categoria. */
+  pairDistance: 'par' | 'tema' | 'contraste';
   difficulty: Difficulty | 'misturado';
   laps: number;
+  /** Dicas que cada um dá na sua vez. */
+  cluesPerTurn: number;
   /** Segundos de discussão; 0 desliga. */
   timer: number;
   /** Segundos por vez; 0 desliga. */
@@ -47,23 +57,41 @@ export interface MatchOptions {
   /** `unica`: uma votação, saem tantos quantos forem os impostores. `eliminacao`: sai um por rodada. */
   format: 'eliminacao' | 'unica';
   finalGuess: boolean;
+  /** Quantos palpites cabem na última chance. */
+  guessTries: number;
   revealRoles: boolean;
   impostorsKnow: boolean;
   awareImpostor: boolean;
   shuffleOrder: boolean;
+  /** Desligado, quem começa a rodada é sempre inocente. */
+  impostorStarts: boolean;
   /** O app passa a vez de cada jogador na tela. */
   guided: boolean;
   balanced: boolean;
+  avoidRepeats: boolean;
   scoring: boolean;
   answerMode: 'individual' | 'responsavel';
+  /** Formatos de pergunta que podem sair. */
+  questionKinds: AnswerKind[];
+  /** Só mostra as respostas; a pergunta da maioria fica para o fim. */
+  hideQuestion: boolean;
   placeRoles: boolean;
+  /** Quem pergunta a quem: sorteado pelo app ou quem respondeu escolhe o próximo. */
+  askOrder: 'sorteada' | 'livre';
+  /** Permite acusar alguém na hora, antes da votação. */
+  accusations: boolean;
   mimicVariant: 'sem' | 'pista' | 'diferente';
+  soundAllowed: boolean;
   drawClue: boolean;
+  /** Uma cor de tinta para cada pessoa. */
+  inkColors: boolean;
+  genres: string[];
   scenarios: Scenario[];
   multiAccuse: boolean;
   factionSplit: 'equilibrado' | 'assimetrico';
   chaosIntensity: 'leve' | 'moderada' | 'caotica';
   chaosBases: BaseModeId[];
+  chaosMods: ModifierId[];
   rouletteModes: Exclude<ModeId, 'roleta'>[];
 }
 
@@ -216,6 +244,7 @@ export interface Match {
   clock: Clock | null;
   vote: Vote | null;
   log: RoundLog[];
-  guess: { by: Id; text: string; right: boolean | null } | null;
+  /** `missed`: palpites que já erraram, quando há mais de uma tentativa. */
+  guess: { by: Id; text: string; right: boolean | null; missed?: string[] } | null;
   outcome: Outcome | null;
 }

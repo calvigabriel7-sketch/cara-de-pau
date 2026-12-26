@@ -4,8 +4,8 @@ import { formatClock, remaining } from '../../engine/clock';
 import type { Clock } from '../../engine/types';
 import { Icon } from './Icon';
 
-/** Mede o tempo restante pelo horário real; os tiques só servem para redesenhar. */
-export function useRemaining(clock: Clock | null, onEnd?: () => void): number {
+/** Mede o tempo restante pelo horário real; os tiques só servem para redesenhar. `silent` quando outro já faz o som. */
+export function useRemaining(clock: Clock | null, onEnd?: () => void, silent = false): number {
   const [left, setLeft] = useState(() => (clock ? remaining(clock, Date.now()) : 0));
   const last = useRef(-1);
   const end = useRef(onEnd);
@@ -22,13 +22,15 @@ export function useRemaining(clock: Clock | null, onEnd?: () => void): number {
       setLeft(ms);
       const s = Math.ceil(ms / 1000);
       if (endsAt !== null && s !== last.current) {
-        if (s > 0 && s <= 5 && last.current !== -1) sfx.tick();
+        if (s > 0 && s <= 5 && last.current !== -1 && !silent) sfx.tick();
         last.current = s;
       }
       if (ms <= 0 && !done) {
         done = true;
-        sfx.timeUp();
-        buzz([120, 70, 120]);
+        if (!silent) {
+          sfx.timeUp();
+          buzz([120, 70, 120]);
+        }
         end.current?.();
       }
     };

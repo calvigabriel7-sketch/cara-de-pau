@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildSource } from '../../src/content';
-import { BASE_IDS, BASE_MODES, MODE_GROUPS, MODE_IDS, MODES } from '../../src/engine/modes';
+import { BASE_IDS, BASE_MODES, MODE_IDS, MODES } from '../../src/engine/modes';
 import { mixedCounts } from '../../src/engine/modes/misturadas';
 import { possibleScenarios } from '../../src/engine/modes/misterioso';
 import { factionSizes } from '../../src/engine/modes/faccoes';
@@ -10,20 +10,21 @@ import { OPTIONS, resolveOptions, visibleOptions } from '../../src/engine/option
 import { isHostile } from '../../src/engine/outcome';
 import { seededRng } from '../../src/engine/rng';
 import type { ModifierId } from '../../src/engine/types';
+import { FAMILIES } from '../../src/games/families';
 import { make, SOURCE } from './helpers';
 
 const secretsOf = (m: ReturnType<typeof make>['match'], role: string) => m.seats.filter((s) => s.role === role).map((s) => s.secret);
 
 describe('catálogo', () => {
-  it('tem 14 modos, todos em exatamente um grupo', () => {
+  it('tem 14 modos de impostor, todos na coleção', () => {
     expect(MODE_IDS).toHaveLength(14);
-    expect(MODE_GROUPS.flatMap((g) => g.modes).sort()).toEqual([...MODE_IDS].sort());
-    for (const g of MODE_GROUPS) for (const id of g.modes) expect(MODES[id].group).toBe(g.id);
+    const shown = FAMILIES.flatMap((f) => f.games);
+    for (const id of MODE_IDS) expect(shown, id).toContain(id);
   });
 
   it('toda configuração exibida existe e não é forçada', () => {
     for (const id of MODE_IDS) {
-      const o = resolveOptions(id, {}, {});
+      const o = resolveOptions(id, undefined);
       for (const k of visibleOptions(id, o, 8)) {
         expect(OPTIONS[k], `${id}.${k}`).toBeDefined();
         expect(MODES[id].forced ?? {}).not.toHaveProperty(k);
@@ -54,10 +55,14 @@ describe('distribuição por modo', () => {
     }
   });
 
-  it('quantidade secreta varia de 1 até o máximo escolhido', () => {
-    const seen = new Set<number>();
-    for (let seed = 0; seed < 200; seed++) seen.add(make('classico', 12, { impostors: 4, secretCount: true }, seed).match.seats.filter((s) => s.role === 'impostor').length);
-    expect([...seen].sort()).toEqual([1, 2, 3, 4]);
+  it('quantidade sorteada varia de 1 até o escolhido; secreta e fixa não muda', () => {
+    const run = (o: object) => {
+      const seen = new Set<number>();
+      for (let seed = 0; seed < 200; seed++) seen.add(make('classico', 12, { impostors: 4, ...o }, seed).match.seats.filter((s) => s.role === 'impostor').length);
+      return [...seen].sort();
+    };
+    expect(run({ randomCount: true })).toEqual([1, 2, 3, 4]);
+    expect(run({ secretCount: true })).toEqual([4]);
   });
 
   it('pista: cada nível entrega o que promete', () => {
@@ -99,7 +104,7 @@ describe('distribuição por modo', () => {
   it('misturadas: quantidades impossíveis são ajustadas', () => {
     expect(mixedCounts(5, { infiltrators: 4, bluffers: 4 })).toEqual({ infiltrators: 2, bluffers: 0 });
     expect(mixedCounts(5, { infiltrators: 0, bluffers: 0 })).toEqual({ infiltrators: 1, bluffers: 0 });
-    expect(matchProblem('misturadas', { source: SOURCE, optionsFor: (id) => resolveOptions(id, {}, {}) }, 4)).toMatch(/5/);
+    expect(matchProblem('misturadas', { source: SOURCE, optionsFor: (id) => resolveOptions(id, undefined) }, 4)).toMatch(/5/);
   });
 
   it('pergunta: mesmo formato, mesmo nome nas duas versões e nada que denuncie', () => {
@@ -251,7 +256,7 @@ describe('compatibilidade de conteúdo', () => {
 
   it('sem palavra compatível, a partida é recusada com explicação', () => {
     const empty = buildSource([], [], false);
-    const optionsFor = (id: never) => resolveOptions(id, {}, {});
+    const optionsFor = (id: never) => resolveOptions(id, undefined);
     expect(matchProblem('classico', { source: empty, optionsFor: optionsFor as never }, 5)).toMatch(/categorias/);
     expect(() => make('invisivel', 5, {}, 1, { source: empty })).toThrow(/categorias/);
     expect(matchProblem('classico', { source: SOURCE, optionsFor: optionsFor as never }, 2)).toMatch(/3/);

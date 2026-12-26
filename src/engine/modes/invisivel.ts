@@ -16,7 +16,8 @@ export const invisivel: ModeDefinition = {
     'Pelas dicas dos outros, descubra se você está na maioria ou se o impostor é você.',
     'Desconfiou de si mesmo? Disfarce. Depois, votem.',
   ],
-  options: ['awareImpostor', ...classico.options.filter((k) => k !== 'impostorsKnow')],
+  options: ['awareImpostor', 'pairDistance', ...classico.options.filter((k) => !['impostorsKnow', 'clueLevel', 'clueSpread', 'tellCategory'].includes(k))],
+  quick: ['impostors', 'pairDistance', 'timer', 'format', 'voting'],
   defaults: {},
   check: (s, o) => (pairPool(s, o).length ? null : NO_PAIRS),
   deal(ctx) {

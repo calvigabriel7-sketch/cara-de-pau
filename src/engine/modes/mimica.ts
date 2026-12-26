@@ -3,7 +3,7 @@ import { drawFresh } from '../draw';
 import type { MatchOptions } from '../types';
 import { classico } from './classico';
 import type { ModeDefinition } from './definition';
-import { byDifficulty, drawImpostors, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS } from './shared';
+import { byDifficulty, COUNT_OPTIONS, drawImpostors, GUESS_OPTIONS, partnersNote, seat, TABLE_OPTIONS, VOTE_OPTIONS } from './shared';
 
 const pool = (s: ContentSource, o: MatchOptions) => byDifficulty(s.actions, o);
 
@@ -12,7 +12,6 @@ export const mimica: ModeDefinition = {
   id: 'mimica',
   name: 'Mímica',
   tagline: 'Boca fechada. O corpo entrega.',
-  group: 'criativos',
   paper: 'laranja',
   minutes: [6, 15],
   steps: [
@@ -20,13 +19,14 @@ export const mimica: ModeDefinition = {
     'Um por vez, cada um faz um gesto curto ligado à ação, em silêncio total.',
     'O impostor copia o clima e torce. No fim, votem.',
   ],
-  options: ['mimicVariant', 'impostors', 'secretCount', 'impostorsKnow', ...VOTE_OPTIONS, 'turnTimer', 'laps', 'difficulty', 'timer', 'shuffleOrder', 'finalGuess', ...TABLE_OPTIONS],
+  options: ['mimicVariant', ...COUNT_OPTIONS, 'impostorsKnow', ...VOTE_OPTIONS, 'turnTimer', 'laps', 'difficulty', 'timer', 'shuffleOrder', 'impostorStarts', 'soundAllowed', ...GUESS_OPTIONS, ...TABLE_OPTIONS],
+  quick: ['impostors', 'mimicVariant', 'difficulty', 'format', 'voting'],
   defaults: { turnTimer: 15 },
   forced: { guided: true },
   content: 'mimicas',
   modifiers: ['tresSegundos', 'interrogatorio', 'ordemMaluca', 'acusacaoFinal'],
   play: () => 'turnos',
-  turn: { title: 'faz a mímica', help: 'Um gesto curto, sem som e sem palavras.' },
+  turn: { title: 'faz a mímica', help: (o) => (o.soundAllowed ? 'Um gesto curto. Barulho vale, palavra não.' : 'Um gesto curto, sem som e sem palavras.') },
   check: (s, o) => (pool(s, o).length ? null : 'Nenhuma ação nessa dificuldade.'),
   deal(ctx) {
     const a = drawFresh(ctx.rng, pool(ctx.source, ctx.options), ctx.recent);

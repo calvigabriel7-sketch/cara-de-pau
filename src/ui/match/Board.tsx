@@ -28,22 +28,28 @@ function setup(g: CanvasRenderingContext2D, side: number, color: string) {
   g.lineCap = g.lineJoin = 'round';
 }
 
-export function paint(g: CanvasRenderingContext2D, strokes: Stroke[], side: number, highlight?: Id | null) {
+/** Tintas da opção "uma cor para cada um": escuras o bastante para o papel branco. */
+const INKS = ['#c2210f', '#0b62b8', '#1d7a34', '#8a3ec2', '#c25a00', '#00767a', '#b3176b', '#5a4300', '#3a3fb5', '#6b7a00', '#7a1f1f', '#2f4f4f'];
+export type Inks = Record<Id, string>;
+export const inksFor = (ids: readonly Id[]): Inks => Object.fromEntries(ids.map((id, i) => [id, INKS[i % INKS.length]!]));
+
+export function paint(g: CanvasRenderingContext2D, strokes: Stroke[], side: number, highlight?: Id | null, inks?: Inks) {
   g.fillStyle = '#ffffff';
   g.fillRect(0, 0, side, side);
   for (const s of strokes) {
     const on = highlight === s.by;
-    setup(g, side, on ? '#e0301a' : highlight ? '#bdb7ae' : '#140f0c');
+    setup(g, side, on ? '#e0301a' : highlight ? '#bdb7ae' : (inks?.[s.by] ?? '#140f0c'));
     paintStroke(g, s.pts, side);
   }
 }
 
 /** Quadro quadrado que ocupa o espaço disponível. Sem `onStroke`, é só para olhar. */
-export function Board({ strokes, by, locked = false, highlight, label, onStroke, size }: { strokes: Stroke[]; by?: Id; locked?: boolean; highlight?: Id | null; label: string; onStroke?: (pts: number[]) => void; size?: number }) {
+export function Board({ strokes, by, locked = false, highlight, inks, label, onStroke, size }: { strokes: Stroke[]; by?: Id; locked?: boolean; highlight?: Id | null; inks?: Inks | undefined; label: string; onStroke?: (pts: number[]) => void; size?: number }) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [auto, setAuto] = useState(0);
   const side = size ?? auto;
+  const mine = (by && inks?.[by]) ?? '#140f0c';
   const live = useRef<number[] | null>(null);
   const pointer = useRef<number | null>(null);
   const send = useRef(onStroke);
@@ -70,12 +76,12 @@ export function Board({ strokes, by, locked = false, highlight, label, onStroke,
     if (canvas.current.width !== Math.round(side * dpr)) {
       canvas.current.width = canvas.current.height = Math.round(side * dpr);
     }
-    paint(ctx(), strokes, side, highlight);
+    paint(ctx(), strokes, side, highlight, inks);
     if (live.current) {
-      setup(ctx(), side, '#140f0c');
+      setup(ctx(), side, mine);
       paintStroke(ctx(), live.current, side);
     }
-  }, [strokes, side, highlight, ctx]);
+  }, [strokes, side, highlight, ctx, inks, mine]);
 
   const finish = useCallback(() => {
     const pts = live.current;
@@ -113,7 +119,7 @@ export function Board({ strokes, by, locked = false, highlight, label, onStroke,
               e.currentTarget.setPointerCapture(e.pointerId);
             } catch { /* segue sem captura */ }
             live.current = at(e);
-            setup(ctx(), side, '#140f0c');
+            setup(ctx(), side, mine);
             paintStroke(ctx(), live.current, side);
           }}
           onPointerMove={(e) => {
@@ -126,7 +132,7 @@ export function Board({ strokes, by, locked = false, highlight, label, onStroke,
               if (pts.length < MAX_POINTS * 2 && Math.hypot(x - pts.at(-2)!, y - pts.at(-1)!) >= STEP) pts.push(x, y);
             }
             if (pts.length - 2 > from) {
-              setup(ctx(), side, '#140f0c');
+              setup(ctx(), side, mine);
               paintStroke(ctx(), pts, side, from);
             }
           }}
@@ -139,13 +145,13 @@ export function Board({ strokes, by, locked = false, highlight, label, onStroke,
 }
 
 /** Gera a imagem com o desenho e o tema embaixo, e abre o compartilhar (ou baixa). */
-export async function saveDrawing(strokes: Stroke[], title: string, credit: string) {
+export async function saveDrawing(strokes: Stroke[], title: string, credit: string, inks?: Inks) {
   const side = 1400;
   const c = document.createElement('canvas');
   c.width = side;
   c.height = side + 220;
   const g = c.getContext('2d')!;
-  paint(g, strokes, side);
+  paint(g, strokes, side, null, inks);
   g.fillStyle = '#ffc92e';
   g.fillRect(0, side, side, 220);
   g.fillStyle = '#140f0c';

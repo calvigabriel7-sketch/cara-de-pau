@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { buzz, sfx } from '../../audio/sounds';
 import { APP } from '../../config/app';
@@ -8,35 +8,24 @@ import { isHostile, roleName } from '../../engine/outcome';
 import type { Match, Seat, Winner } from '../../engine/types';
 import { startProblem, useMatch } from '../../store/match';
 import { useNav } from '../../store/nav';
-import { useRecords } from '../../store/records';
 import { useRoster } from '../../store/roster';
 import { useSettings } from '../../store/settings';
 import { Face } from '../art/Face';
 import { Liar } from '../art/Liar';
+import { AfterFoot, BoardNote } from '../components/After';
 import { Btn, IconBtn, Screen } from '../components/basics';
+import { Flags } from '../components/Flags';
 import { toast } from '../components/toast';
-import { UpdateNotice } from '../screens/Home';
+import { UpdateNotice } from '../components/Notices';
 import { AnswerList } from './Answers';
 import { saveDrawing } from './Board';
 import { DrawingReview } from './Discussion';
+import { inksOf } from './shared';
 
 const LOOK: Record<Winner, Paper> = { grupo: 'verde', impostores: 'vermelho', individual: 'amarelo', ninguem: 'lilas' };
-const FLAGS: Paper[] = ['amarelo', 'rosa', 'verde', 'azul', 'laranja', 'lilas'];
-
-function Flags() {
-  // Valores fixos por posição: a festa é a mesma a cada desenho, sem saltos.
-  const bits = useMemo(() => Array.from({ length: 34 }, (_, i) => {
-    const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
-    return { paper: FLAGS[i % FLAGS.length]!, style: { left: `${r(1) * 100}%`, '--d': `${2 + r(2) * 1.6}s`, '--w': `${r(3) * 0.9}s`, '--x': `${(r(4) - 0.5) * 160}px`, '--r': `${(r(5) - 0.5) * 900}deg` } as CSSProperties };
-  }), []);
-  return <div className="confetti" aria-hidden="true">{bits.map((b, i) => <i key={i} className={`p-${b.paper}`} style={b.style} />)}</div>;
-}
-
 export function Result({ m }: { m: Match }) {
-  const { reset, home } = useNav();
   const motionOn = useSettings((s) => s.motion);
   const players = useRoster((s) => s.players.length);
-  const session = useRecords((s) => s.session);
   const [saving, setSaving] = useState(false);
   const o = m.outcome!;
   const fell = o.winner === 'grupo';
@@ -62,7 +51,7 @@ export function Result({ m }: { m: Match }) {
   };
   const save = async () => {
     setSaving(true);
-    await saveDrawing(m.strokes, m.content.truth, `${APP.name}, ${m.seats.length} pessoas`).catch((e: Error) => toast(e.message));
+    await saveDrawing(m.strokes, m.content.truth, `${APP.name}, ${m.seats.length} pessoas`, inksOf(m)).catch((e: Error) => toast(e.message));
     setSaving(false);
   };
 
@@ -71,15 +60,7 @@ export function Result({ m }: { m: Match }) {
       <Screen
         title={MODES[m.modeId].name} onBack={null}
         side={<IconBtn icon="trofeu" label="Placar" onClick={() => useNav.getState().go({ name: 'placar' })} />}
-        foot={
-          <>
-            <Btn size="big" quiet onClick={() => (sfx.start(), again())}>Jogar novamente</Btn>
-            <div className="row">
-              <Btn kind="line" size="slim" onClick={() => reset({ name: 'modos' })}>Trocar de jogo</Btn>
-              <Btn kind="line" size="slim" onClick={home}>Início</Btn>
-            </div>
-          </>
-        }
+        foot={<AfterFoot id={m.viaRoulette ? 'roleta' : m.modeId} onAgain={again} />}
       >
         <div className="stack lg">
           <motion.section className={`final p-${LOOK[o.winner]}`} initial={fell ? { y: -40, opacity: 0 } : { scale: 0.9, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}>
@@ -114,7 +95,7 @@ export function Result({ m }: { m: Match }) {
               <Btn kind="line" size="slim" icon="baixar" disabled={saving} style={{ marginTop: 12 }} onClick={() => void save()}>Salvar imagem</Btn>
             </section>
           )}
-          {session && m.options.scoring && <p className="muted">{session.matches} {session.matches === 1 ? 'partida jogada' : 'partidas jogadas'} nesta sessão. O placar está no troféu.</p>}
+          <BoardNote scored={m.options.scoring} />
           <UpdateNotice />
         </div>
       </Screen>

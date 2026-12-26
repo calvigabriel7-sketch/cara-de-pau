@@ -11,11 +11,18 @@ vi.stubGlobal('localStorage', storage);
 
 const { runMigrations } = await import('../../src/store/storage');
 const { useRoster, splitNames } = await import('../../src/store/roster');
-const { useSettings, optionsFor } = await import('../../src/store/settings');
+const { useSettings, modeOptions, gameOptions } = await import('../../src/store/settings');
 const { useWords } = await import('../../src/store/words');
 const { useRecords } = await import('../../src/store/records');
 const { useMatch, startProblem, supply } = await import('../../src/store/match');
 const { closeCount, countVote, decideAloud, begin, seen, openVote, proceed } = await import('../../src/engine/match');
+const seenCard = (m: Parameters<typeof seen>[0]) => seen(m);
+const { useGame, gameProblem } = await import('../../src/store/game');
+const { useOwn, ownItems } = await import('../../src/store/own');
+const { startPlay, playProblem, clearTable } = await import('../../src/store/table');
+const eununca = await import('../../src/games/eununca/engine');
+const duvido = await import('../../src/games/duvido/engine');
+const provavel = await import('../../src/games/provavel/engine');
 const { parseChangelog } = await import('../../src/pwa/changelog');
 
 const saved = (name: string) => JSON.parse(storage.getItem(`cdp:${name}`)!) as { state: Record<string, unknown>; version: number };
@@ -79,13 +86,17 @@ describe('turma', () => {
 });
 
 describe('configurações', () => {
-  it('preferência da roda vale em todos os modos; a do modo fica nele', () => {
+  it('cada jogo guarda as próprias escolhas, e voltar ao padrão só mexe nele', () => {
     const s = useSettings.getState();
     s.setOption('classico', 'voting', 'digital');
     s.setOption('classico', 'laps', 3);
-    expect(optionsFor('pista')).toMatchObject({ voting: 'digital', laps: 1 });
-    expect(optionsFor('classico').laps).toBe(3);
-    s.resetOptions('classico');
+    s.setOption('duvido', 'time', 15);
+    expect(modeOptions('classico')).toMatchObject({ voting: 'digital', laps: 3 });
+    expect(modeOptions('pista')).toMatchObject({ voting: 'contagem', laps: 1 });
+    s.setOptions('classico', {});
+    expect(modeOptions('classico')).toMatchObject({ voting: 'contagem', laps: 1 });
+    expect(gameOptions('duvido')).toMatchObject({ time: 15, lives: 1 });
+    s.setOptions('duvido', {});
   });
 
   it('conteúdo adulto começa desligado', () => {
@@ -149,6 +160,161 @@ describe('partida', () => {
     expect(g().match).toMatchObject({ stage: 'revelacao', round: 2 });
     expect(g().match!.content.id).not.toBe(first);
     expect(useRecords.getState().recent.slice(-2)).toEqual([first, g().match!.content.id]);
+  });
+});
+
+describe('jogos novos na mesa', () => {
+  const crew = (names: string) => { clearTable(); useRoster.setState({ players: [], groupId: null }); useRoster.getState().add(names); };
+  const g = () => useGame.getState();
+  const ids = () => useRoster.getState().players.map((p) => p.id);
+  /** Um Duvido! inteiro: quem duvida sempre ganha. */
+  const duel = async () => {
+    await startPlay('duvido');
+    while (!g().game!.outcome) {
+      g().play((x) => duvido.bid(x as never, duvido.minBid(x as never)));
+      g().play((x) => duvido.doubt(x as never));
+      g().play((x) => duvido.go(x as never, 0));
+      g().play((x) => duvido.giveUp(x as never));
+      g().play((x) => duvido.settle(x as never, Math.random));
+    }
+    return g().game!;
+  };
+
+  it('uma mesa só: começar um jogo encerra o outro', async () => {
+    crew('Ana, Beto, Caio');
+    expect(await startPlay('classico')).toEqual({ name: 'partida' });
+    expect(await startPlay('duvido')).toEqual({ name: 'jogo' });
+    expect(useMatch.getState().match).toBeNull();
+    await startPlay('pista');
+    expect(g().game).toBeNull();
+  });
+
+  it('gente de menos ou de mais: explica e não começa', async () => {
+    crew('Ana, Beto');
+    expect(playProblem('cidade')).toMatch(/pelo menos 5/);
+    await expect(startPlay('cidade')).rejects.toThrow(/5 pessoas/);
+    expect(g().game).toBeNull();
+    expect(gameProblem('duvido', 99)).toMatch(/até/);
+  });
+
+  it('fica salvo a cada jogada e volta igual', async () => {
+    crew('Ana, Beto, Caio');
+    await startPlay('duvido');
+    g().play((x) => duvido.bid(x as never, 4));
+    expect(saved('jogo').state.game).toEqual(JSON.parse(JSON.stringify(g().game)));
+    await useGame.persist.rehydrate();
+    expect(duvido.lastBid(g().game as never)).toMatchObject({ n: 4 });
+  });
+
+  it('o resultado entra uma vez só no placar, no pódio e no histórico', async () => {
+    useRecords.getState().resetStats();
+    useRecords.getState().clearRecent();
+    crew('Ana, Beto, Caio, Duda');
+    const end = await duel();
+    g().play((x) => ({ ...x }));
+    const r = useRecords.getState();
+    expect(r.history).toHaveLength(1);
+    expect(r.history[0]).toMatchObject({ mode: 'duvido', players: 4 });
+    expect(r.session!.matches).toBe(1);
+    const [first, second, third, last] = end.outcome!.ranking.flat() as [string, string, string, string];
+    expect([first, second, third, last].map((id) => r.session!.points[id]!.points)).toEqual([3, 2, 1, 0]);
+    expect(r.stats[first]).toMatchObject({ matches: 1, wins: 1, by: { duvido: { played: 1, won: 1 } } });
+    expect(r.stats[last]).toMatchObject({ matches: 1, wins: 0 });
+    expect(r.seen.duvido!.length).toBe(end.used.length);
+  });
+
+  it('jogo sem disputa conta presença, mas não dá ponto nem quebra a sequência', async () => {
+    crew('Ana, Beto, Caio');
+    await duel();
+    const streak = () => ids().map((id) => useRecords.getState().stats[id]!.streak);
+    const before = streak();
+    useSettings.getState().setOptions('provavel', { rounds: 5 });
+    await startPlay('provavel');
+    g().play((x) => provavel.finish(x as never));
+    expect(before.sort()).toEqual([0, 0, 1]);
+    expect(streak().sort()).toEqual(before);
+    expect(useRecords.getState().stats[ids()[0]!]!.matches).toBe(2);
+    expect(useRecords.getState().history[0]!.winners).toEqual([]);
+  });
+
+  it('o que já saiu demora a voltar', async () => {
+    crew('Ana, Beto, Caio');
+    useSettings.getState().setOptions('eununca', { style: 'livre', rounds: 10 });
+    const seen = new Set<string>();
+    for (let i = 0; i < 5; i++) {
+      await startPlay('eununca');
+      while (!g().game!.outcome) g().play((x) => eununca.confess(x as never, []));
+      for (const id of g().game!.used) { expect(seen.has(id)).toBe(false); seen.add(id); }
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(50);
+  });
+
+  it('campeonato soma jogos diferentes e fecha sozinho na última partida', async () => {
+    crew('Ana, Beto, Caio, Duda');
+    useRecords.getState().startCup('  Verão  ', 2, 10);
+    await duel();
+    expect(useRecords.getState().cup).toMatchObject({ name: 'Verão', matches: 1 });
+    await startPlay('classico');
+    const m = () => useMatch.getState();
+    m().play(begin);
+    while (m().match!.stage === 'revelacao') m().play((x) => seenCard(x));
+    m().play(openVote);
+    m().play((x) => decideAloud(x, [x.seats.find((s) => s.role === 'impostor')!.player.id]));
+    m().play((x) => proceed(x, Math.random, 0));
+    const r = useRecords.getState();
+    expect(r.cup).toBeNull();
+    expect(r.pastCups[0]).toMatchObject({ name: 'Verão', matches: 2 });
+    expect(r.pastCups[0]!.endedAt).toBeTruthy();
+    expect(Object.values(r.pastCups[0]!.points).reduce((a, p) => a + p.points, 0)).toBe(6 + 6);
+    await duel();
+    expect(useRecords.getState().pastCups[0]!.matches).toBe(2);
+  });
+
+  it('encerrar campeonato vazio não deixa rastro', () => {
+    const n = useRecords.getState().pastCups.length;
+    useRecords.getState().startCup('', 0, 1);
+    expect(useRecords.getState().cup!.name).toBe('Campeonato');
+    useRecords.getState().endCup(2);
+    expect(useRecords.getState()).toMatchObject({ cup: null });
+    expect(useRecords.getState().pastCups).toHaveLength(n);
+  });
+
+  it('cada turma salva tem o próprio placar', async () => {
+    crew('Ana, Beto, Caio');
+    useRoster.getState().saveGroup('Praia');
+    const beach = useRoster.getState().groupId!;
+    await duel();
+    await duel();
+    crew('Ana, Duda, Enzo');
+    useRoster.getState().saveGroup('Trabalho');
+    await duel();
+    const { crews, history } = useRecords.getState();
+    expect(crews[beach]).toMatchObject({ name: 'Praia', matches: 2, games: { duvido: 2 } });
+    expect(Object.values(crews[beach]!.points).map((p) => p.name).sort()).toEqual(['Ana', 'Beto', 'Caio']);
+    expect(history[0]!.crew).toBe('Trabalho');
+    // Turma sem nome não entra na conta de ninguém.
+    crew('Ana, Beto, Caio');
+    await duel();
+    expect(useRecords.getState().crews[beach]!.matches).toBe(2);
+    expect(useRecords.getState().history[0]!.crew).toBeUndefined();
+  });
+});
+
+describe('conteúdo próprio', () => {
+  it('uma por linha, sem repetir, separado por jogo e por tipo', () => {
+    const o = useOwn.getState();
+    expect(o.add('verdade', 'verdade', 'Quem é o mais lento?\n\n  quem é o mais LENTO? \nQual foi o pior corte?')).toBe(2);
+    expect(o.add('verdade', 'desafio', 'Quem é o mais lento?')).toBe(1);
+    expect(ownItems('verdade')).toHaveLength(3);
+    expect(ownItems('eununca')).toEqual([]);
+    const id = ownItems('verdade')[0]!.id;
+    o.edit('verdade', id, '  Novo   texto ');
+    expect(ownItems('verdade')[0]!.text).toBe('Novo texto');
+    o.edit('verdade', id, '   ');
+    expect(ownItems('verdade')[0]!.text).toBe('Novo texto');
+    o.remove('verdade', id);
+    expect(ownItems('verdade')).toHaveLength(2);
+    expect((saved('proprios').state.items as { verdade: object[] }).verdade).toHaveLength(2);
   });
 });
 

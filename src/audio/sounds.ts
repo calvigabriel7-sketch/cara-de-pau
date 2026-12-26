@@ -98,6 +98,15 @@ export const sfx = {
   tick: () => wood(1250, 0, 0.18),
   timeUp: () => [0, 0.18, 0.36].forEach((t) => bell(660, t, 0.22)),
   spin: () => wood(700 + Math.random() * 500, 0, 0.2),
+  /** Alguém duvidou: pancada seca e metal. */
+  doubt: () => {
+    drum(0, 0.7);
+    drum(0.09, 0.6);
+    bell(330, 0.1, 0.24);
+  },
+  /** Cidade: a noite desce, o dia sobe. */
+  night: () => [440, 330, 247, 165].forEach((f, i) => tone({ at: i * 0.22, freq: f, dur: 0.5, gain: 0.16 })),
+  dawn: () => [262, 330, 392, 523].forEach((f, i) => tone({ at: i * 0.14, freq: f, dur: 0.4, gain: 0.18, type: 'triangle' })),
   /** Suspense antes da apuração. */
   roll: () => {
     for (let i = 0; i < 9; i++) drum(i * (0.13 - i * 0.006), 0.18 + i * 0.045);

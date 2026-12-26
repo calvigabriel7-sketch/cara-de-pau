@@ -41,6 +41,17 @@ Quanto tempo, em dias, dura uma mala bem-feita sua?|Em quantos dias você supera
 Quantas selfies você tira até gostar de uma?|Quantos filtros você testa antes de postar?
 Quanto você daria de gorjeta em uma conta de cem reais?|Quanto você daria em uma vaquinha de aniversário?
 Quantos travesseiros tem na sua cama?|Quantos controles remotos tem na sua casa?
+Quantas pizzas esta roda come?|Quantos litros de refrigerante esta roda bebe?
+Quantos degraus você sobe sem parar para respirar?|Quantas flexões você faz sem parar?
+Quantos amigos sabem o seu maior segredo?|Quantos amigos você chamaria para ajudar em uma mudança?
+Quanto você pagaria para nunca mais lavar louça?|Quanto você pagaria para nunca mais pegar trânsito?
+Quantos minutos você aguenta em uma sauna?|Quantos minutos você aguenta em um banho gelado?
+Quantos dias seguidos você usaria a mesma calça?|Quantos dias seguidos você comeria a mesma comida?
+Quantas plantas vivas tem na sua casa?|Quantos ímãs tem na sua geladeira?
+Quantas vezes você já mudou de casa?|Quantas vezes você já andou de avião?
+Até que idade você acha que vai viver?|Até que idade alguém pode usar boné para trás?
+Quantas fotos você tira em um dia de passeio?|Quantos áudios você manda em um dia?
+Quantos minutos um filme bom pode ter?|Quantos minutos um casamento na igreja pode ter?
 > nota
 De 0 a 10, quanto você cozinha bem?|De 0 a 10, quanto você dança bem?
 De 0 a 10, qual a sua paciência no trânsito?|De 0 a 10, qual a sua paciência com crianças?
@@ -64,6 +75,14 @@ De 0 a 10, quanto você é bom de papo com desconhecidos?|De 0 a 10, quanto voc�
 De 0 a 10, quanto você gosta de praia lotada?|De 0 a 10, quanto você gosta de show lotado?
 De 0 a 10, quanto você come pimenta?|De 0 a 10, quanto você come doce?
 De 0 a 10, quanto você é teimoso?|De 0 a 10, quanto você é competitivo?
+De 0 a 10, quanto você acredita em amor à primeira vista?|De 0 a 10, quanto você acredita em destino?
+De 0 a 10, quanto {jogador} aguentaria sem celular?|De 0 a 10, quanto {jogador} aguentaria sem café?
+De 0 a 10, quanto você dirige bem, ou dirigiria?|De 0 a 10, quanto você é bom em dar carona e carregar gente?
+De 0 a 10, quanto você é dramático?|De 0 a 10, quanto você é mandão?
+De 0 a 10, quanto você gosta de surpresa?|De 0 a 10, quanto você gosta de rotina?
+De 0 a 10, quanto você gosta de tirar foto?|De 0 a 10, quanto você gosta de receber visita?
+De 0 a 10, quanto você é bom com dinheiro?|De 0 a 10, quanto você é bom com tecnologia?
+De 0 a 10, quanto {jogador} manda bem em uma briga de travesseiro?|De 0 a 10, quanto {jogador} manda bem em uma gincana?
 > jogador
 Quem do grupo seria um bom presidente?|Quem do grupo seria um bom apresentador de televisão?
 Quem do grupo sobreviveria mais tempo na selva?|Quem do grupo ganharia um reality show?
@@ -89,6 +108,15 @@ Quem do grupo tem a risada mais contagiante?|Quem do grupo tem o melhor sorriso?
 Quem do grupo teria doze gatos?|Quem do grupo teria uma horta?
 Quem do grupo seria um bom detetive?|Quem do grupo seria um bom advogado?
 Para quem do grupo você ligaria às três da manhã?|Quem do grupo você chamaria para dividir apartamento?
+Quem do grupo faria amizade em uma fila de banco?|Quem do grupo dormiria em uma sala de espera?
+Quem do grupo esqueceria o próprio aniversário?|Quem do grupo esqueceria a mala no aeroporto?
+Quem do grupo compraria uma moto amanhã?|Quem do grupo compraria um sítio amanhã?
+Quem do grupo seria pego colando na prova?|Quem do grupo seria o primeiro da turma?
+Quem do grupo chora mais fácil?|Quem do grupo ri mais fácil?
+Quem do grupo saltaria de paraquedas?|Quem do grupo seguraria uma cobra?
+Quem do grupo pediria para falar com o gerente?|Quem do grupo conseguiria desconto em qualquer loja?
+Quem do grupo manda os áudios mais longos?|Quem do grupo manda as melhores figurinhas?
+Quem do grupo viraria influenciador?|Quem do grupo viraria político?
 > texto
 Qual animal você teria como estimação?|Qual animal você gostaria de ver em um safári?
 Qual lugar do mundo você quer conhecer?|Em qual lugar do mundo você moraria?
@@ -164,6 +192,28 @@ O que te faz desligar uma ligação?|O que te faz sair de um grupo de mensagens?
 O que você sempre esquece antes de viajar?|O que você sempre esquece no mercado?
 Qual tarefa de casa você odeia?|Qual tarefa de casa você faz sem reclamar?
 Que coisa barata te deixa feliz?|Que coisa cara não vale o preço?
+O que você faria com uma máquina do tempo?|O que você faria com um controle remoto que pausa o mundo?
+O que você levaria para uma casa mal-assombrada?|O que você levaria para uma trilha no mato?
+Que comida você faria para conquistar alguém?|Que comida você faria para espantar alguém?
+Qual é o pior momento para o celular tocar?|Qual é o pior momento para ter soluço?
+Que conselho você daria para quem vai casar?|Que conselho você daria para quem vai morar sozinho?
+Qual barulho da casa te assusta de noite?|Qual barulho te acorda de manhã?
+Qual seria o título do filme da sua vida?|Qual seria o título do seu livro de receitas?
+O que você faria com uma piscina de gelatina?|O que você faria com um caminhão de sorvete?
+Que profissão combina com {jogador}?|Que esporte combina com {jogador}?
+O que você esconde quando chega visita?|O que você mostra quando chega visita?
+Qual é o melhor esconderijo para um doce?|Qual é o melhor esconderijo para um presente?
+Que frase a sua mãe sempre dizia?|Que frase a sua professora sempre dizia?
+Que nome você daria para um planeta?|Que nome você daria para uma cachaça?
+Que comida não pode faltar no Natal?|Que comida não pode faltar na festa junina?
+O que você faria se acordasse com dez anos de idade?|O que você faria se acordasse com oitenta anos?
+Qual é a pior fila para enfrentar?|Qual é o pior lugar para esquecer o guarda-chuva?
+O que você faria se achasse uma mala de dinheiro?|O que você faria se achasse um filhote na rua?
+Que comida você levaria para a Lua?|Que comida você esconderia dos amigos?
+Qual é a melhor parte de um casamento?|Qual é a melhor parte de uma viagem de carro?
+O que você gritaria do alto de uma montanha?|O que você gritaria em um estádio?
+Que coisa você perde toda semana?|Que coisa você acha todo dia no bolso?
+Que cheiro você colocaria em um perfume?|Que sabor você colocaria em um sorvete?
 > numero +18
 Quantos drinques você aguenta antes de falar besteira?|Quantos drinques você aguenta antes de mandar mensagem para o ex?
 Com quantos encontros é normal ir para a cama?|Com quantos encontros é normal assumir namoro?

@@ -1,17 +1,22 @@
 import { create } from 'zustand';
-import type { ModeId } from '../engine/types';
+import type { GameId, PlayId } from '../games/types';
 
 export type Route =
   | { name: 'inicio' }
-  | { name: 'jogadores' }
-  | { name: 'modos' }
-  | { name: 'modo'; mode: ModeId }
+  /** Ficha de um jogo: regras, antes de qualquer cadastro. */
+  | { name: 'modo'; mode: PlayId }
+  /** Quem joga. Com `next`, o botão segue para a preparação desse jogo. */
+  | { name: 'jogadores'; next?: PlayId }
+  /** Turma e configurações, logo antes de começar. */
+  | { name: 'preparar'; mode: PlayId }
+  | { name: 'proprios'; game: GameId }
   | { name: 'categorias' }
   | { name: 'categoria'; id: string }
   | { name: 'placar' }
   | { name: 'ajustes' }
   | { name: 'instalar' }
-  | { name: 'partida' };
+  | { name: 'partida' }
+  | { name: 'jogo' };
 
 interface NavState {
   stack: Route[];

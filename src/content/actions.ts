@@ -135,6 +135,51 @@ Colher uva|d|Catar piolho|Dedos escolhem
 Pentear cachorro|m|Lavar o carro|Cuida de algo grande
 Dar comida para pombos|m|Jogar arroz nos noivos|Joga aos pouquinhos
 Matar pernilongo de noite|f|Bater palmas|As mãos se encontram
+Lavar o carro|f|Lavar janela|Água, sabão e braço
+Passar fio dental|m|Palitar os dentes|Acontece na boca
+Pintar o cabelo|m|Lavar o cabelo|Mãos na cabeça
+Espremer limão|f|Torcer um pano|Força nas mãos
+Abrir um vinho|m|Abrir pote de azeitona|Precisa de jeito
+Tomar sorvete|f|Chupar limão|Língua de fora
+Estourar plástico-bolha|m|Digitar no celular|Dedos ocupados
+Chutar a quina da cama|f|Pisar em peça de montar|Dói
+Passar por porta giratória|d|Andar em círculo|Dá voltas
+Empurrar carro quebrado|f|Empurrar carrinho de mercado|Corpo inclinado
+Carregar sacolas pesadas|f|Levar mala|Braços para baixo
+Puxar rede de pesca|d|Cabo de guerra|Puxa com força
+Andar de patins|m|Patinar no gelo|Equilíbrio
+Andar de skate|m|Andar de patinete|Um pé trabalha mais
+Dirigir moto|m|Andar de jet ski|Mãos no guidão
+Pilotar avião|m|Dirigir trator|Muitos botões
+Jogar videogame|f|Mandar mensagem|Polegares rápidos
+Jogar pingue-pongue|f|Jogar frescobol|Vai e volta depressa
+Jogar peteca|m|Bater bolo|Palma da mão
+Fazer embaixadinha|f|Pisar em brasa|Um pé no ar
+Fazer abdominal|f|Levantar da cama|A barriga trabalha
+Meditar|m|Dormir sentado|Quase nada acontece
+Espreguiçar|f|Bocejar|Coisa de manhã
+Tocar violino|m|Serrar madeira|Um braço vai e vem
+Tocar flauta|f|Beber de canudo|Perto da boca
+Reger uma orquestra|m|Espantar mosca|Braços no ar
+Tocar sanfona|m|Abrir jornal|Abre e fecha
+Cantar parabéns|f|Aplaudir um show|Todo mundo faz junto
+Dançar quadrilha|m|Dançar forró|Precisa de par
+Dançar tango|d|Dançar bolero|Drama e par
+Imitar pinguim|f|Imitar pato|Bicho que anda engraçado
+Imitar canguru|m|Imitar sapo|Bicho que pula
+Imitar caranguejo|m|Imitar aranha|Muitas pernas
+Ser estátua|f|Ser manequim|Nada se mexe
+Ser vampiro|m|Ser lobisomem|Dá medo à noite
+Ser garçom|f|Ser malabarista|Equilíbrio nas mãos
+Ser guarda de trânsito|m|Ser técnico de futebol|Dá ordens com os braços
+Apagar incêndio|m|Lavar a calçada|Mangueira
+Fazer tatuagem|m|Levar ponto|Dói um pouco
+Montar quebra-cabeça|m|Jogar dominó|Peças
+Procurar sinal de celular|f|Trocar canal de antena|Braço levantado
+Entrar em água gelada|f|Pisar em areia quente|O pé vai primeiro
+Enterrar alguém na areia|d|Cavar um buraco|Pá e paciência
+Enrolar brigadeiro|f|Fazer bolinha de massinha|Mãos em círculo
+Assoar o nariz|f|Cheirar uma flor|No meio do rosto
 `);
 
 /** Temas de desenho: tema|dificuldade|tema parecido|pista parcial */
@@ -254,4 +299,39 @@ Jogo de futebol|d|Show de rock|Muita gente junta
 Cidade à noite|d|Teclado de piano|Cheia de janelas
 Trânsito|d|Fila de formigas|Tudo parado
 Sala de aula|d|Cinema|Pessoas olhando para a frente
+Abelha|f|Joaninha|Bicho pequeno
+Tubarão|f|Golfinho|Vive no mar
+Polvo|f|Água-viva|Tem tentáculo
+Baleia|f|Submarino|Grande e molhada
+Tartaruga|f|Caracol|Devagar e sempre
+Leão|f|Cachorro peludo|Tem muito pelo
+Canguru|m|Dinossauro|Anda em pé
+Jacaré|f|Lagarto|Boca comprida
+Ninho com ovos|m|Cesta de frutas|Redondinhos juntos
+Colmeia|d|Favo de janela|Muitos iguais
+Submarino|m|Baleia|Embaixo da água
+Disco voador|f|Chapéu|Aba em volta
+Lua e estrelas|f|Sol e nuvem|Fica no céu
+Planeta com anéis|m|Olho|Um círculo no meio
+Caminhão|f|Ônibus|Tem rodas
+Ônibus|f|Trem|Leva muita gente
+Moto|m|Bicicleta|Duas rodas
+Roda-gigante|m|Relógio de parede|Círculo cheio de coisa
+Carrossel|d|Circo|Diversão
+Semáforo|f|Controle remoto|Três bolinhas
+Moinho de vento|m|Ventilador|Gira
+Ventilador|f|Flor|Pétalas em volta
+Geladeira|f|Guarda-roupa|Tem porta
+Fogão|m|Máquina de lavar|Aparelho de casa
+Cadeira de balanço|m|Cavalinho de pau|Vai e volta
+Espantalho|m|Boneco de neve|Boneco parado
+Múmia|m|Rolo de papel|Toda enrolada
+Bolo de casamento|f|Torre|Vários andares
+Espaguete|m|Novelo de lã|Um fio só confuso
+Ovo frito|f|Sol|Amarelo no meio
+Coxinha|m|Gota|Ponta em cima
+Balão de ar quente|f|Lâmpada|Redondo em cima, pequeno embaixo
+Mapa do tesouro|m|Papel de carta|Papel com linhas
+Labirinto|d|Impressão digital|Muitas linhas
+Estante de livros|d|Teclado de piano|Retângulos lado a lado
 `);

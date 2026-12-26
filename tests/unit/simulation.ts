@@ -1,6 +1,6 @@
 /** Joga partidas inteiras com escolhas aleatórias e confere o que precisa ser verdade em todas. */
 import { expect, it } from 'vitest';
-import { addStroke, begin, cast, closeCount, countVote, currentPlayer, decideAloud, endInterrogation, judgeGuess, needsAnswer, nextTurn, openVote, proceed, registerAnswers, seen } from '../../src/engine/match';
+import { addStroke, askWhom, begin, cast, closeCount, countVote, currentPlayer, decideAloud, endInterrogation, freeAsking, judgeGuess, needsAnswer, nextTurn, openVote, proceed, registerAnswers, seen } from '../../src/engine/match';
 import { BASE_MODES, MODES } from '../../src/engine/modes';
 import { alive, isHostile, standing } from '../../src/engine/outcome';
 import { pick, randInt, seededRng, shuffle, type Rng } from '../../src/engine/rng';
@@ -26,6 +26,9 @@ function randomOptions(rng: Rng, n: number): Partial<MatchOptions> {
     voting: pick(rng, ['contagem', 'digital', 'verbal']), selfVote: bool(), tie: pick(rng, ['revotar', 'discutir', 'ninguem']), format: pick(rng, ['eliminacao', 'unica']),
     finalGuess: bool(), revealRoles: bool(), impostorsKnow: bool(), awareImpostor: bool(), shuffleOrder: bool(), guided: bool(), balanced: bool(), scoring: bool(),
     answerMode: pick(rng, ['individual', 'responsavel']), placeRoles: bool(), mimicVariant: pick(rng, ['sem', 'pista', 'diferente']), drawClue: bool(),
+    randomCount: bool(), clueSpread: pick(rng, ['igual', 'diferente']), tellCategory: bool(), pairDistance: pick(rng, ['par', 'tema', 'contraste']),
+    cluesPerTurn: randInt(rng, 1, 3), guessTries: randInt(rng, 1, 3), impostorStarts: bool(), avoidRepeats: bool(), hideQuestion: bool(),
+    askOrder: pick(rng, ['sorteada', 'livre']), accusations: bool(), soundAllowed: bool(), inkColors: bool(),
     multiAccuse: bool(), factionSplit: pick(rng, ['equilibrado', 'assimetrico']), chaosIntensity: pick(rng, ['leve', 'moderada', 'caotica']),
   };
 }
@@ -42,7 +45,11 @@ function simulate(mode: ModeId, n: number, seed: number): Match {
       case 'revelacao': m = seen(m, needsAnswer(m) ? 'resposta' : undefined); break;
       case 'registro': m = registerAnswers(m, {}); break;
       case 'mural': case 'discussao': m = openVote(m); break;
-      case 'turnos': m = nextTurn(m, rng, NOW); break;
+      case 'turnos': {
+        if (freeAsking(m)) m = askWhom(m, pick(r, alive(m).map((s) => s.player.id).filter((id) => id !== currentPlayer(m).id)));
+        m = nextTurn(m, rng, NOW);
+        break;
+      }
       case 'desenho': m = nextTurn(addStroke(m, { by: currentPlayer(m).id, pts: [1, 2, 3, 4] }), rng, NOW); break;
       case 'interrogatorio': m = endInterrogation(m, NOW); break;
       case 'votacao': {
@@ -107,7 +114,7 @@ function verify(m: Match, n: number) {
 }
 
 export function simulateMode(mode: ModeId, matches = 400) {
-  it(`${MODES[mode].name}: ${matches} partidas terminam com resultado coerente`, { timeout: 30_000 }, () => {
+  it(`${MODES[mode].name}: ${matches} partidas terminam com resultado coerente`, () => {
     let done = 0;
     for (let seed = 0; seed < matches; seed++) {
       const n = randInt(seededRng(seed), MODES[mode].min, 24);

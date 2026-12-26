@@ -1,6 +1,6 @@
 import type { Match } from '../../src/engine/types';
 import { make } from '../unit/helpers';
-import { checkLayout, expect, foot, inject, main, match, openMatch, playThrough, resume, revealAll, seed, setHidden, stored, test } from './kit';
+import { checkLayout, expect, foot, inject, main, match, openMatch, openSetup, playThrough, resume, revealAll, seed, setHidden, stored, patience, test } from './kit';
 
 const bad = (m: Match) => m.seats.filter((s) => s.role !== 'comum' && s.alive).map((s) => s.player.id);
 const good = (m: Match) => m.seats.filter((s) => s.role === 'comum' && s.alive).map((s) => s.player.id);
@@ -217,9 +217,13 @@ test('pausar guarda, encerrar descarta e não conta ponto', async ({ page, url }
   await page.getByRole('button', { name: 'Pausar e ir ao início' }).click();
   await expect(page.getByText('Partida aberta')).toBeVisible();
   // Começar outra com uma aberta pede confirmação.
-  await page.getByRole('button', { name: 'Jogar', exact: true }).click();
+  await openSetup(page, url, 'Duvido!');
+  await main(page).click();
   await expect(page.getByRole('heading', { name: 'Largar a partida aberta?' })).toBeVisible();
-  await page.getByRole('button', { name: 'Voltar' }).click();
+  await page.goBack();
+  await expect(page.locator('.sheet')).toHaveCount(0);
+  expect(await match(page)).not.toBeNull();
+  await page.goto(url);
   await resume(page);
   await page.getByRole('button', { name: 'Encerrar a partida' }).click();
   await page.locator('.sheet').getByRole('button', { name: 'Encerrar a partida' }).click();
@@ -232,7 +236,7 @@ test('pausar guarda, encerrar descarta e não conta ponto', async ({ page, url }
 });
 
 test('grupo de 24 pessoas cabe em todas as etapas', async ({ page, url }) => {
-  test.setTimeout(90_000);
+  patience(90_000);
   await page.setViewportSize({ width: 320, height: 568 });
   await seed(page, { players: 24, shared: { timer: 0, shuffleOrder: true }, perMode: { classico: { format: 'unica' } } });
   await openMatch(page, url, 'Impostor Clássico');
@@ -256,7 +260,7 @@ test('placar soma, zera, e o troféu mostra as estatísticas', async ({ page, ur
   await page.getByRole('radio', { name: 'Histórico' }).click();
   await expect(page.locator('.item')).toHaveCount(1);
   await page.getByRole('radio', { name: 'Sessão' }).click();
-  await page.getByRole('button', { name: 'Zerar e começar outro' }).click();
+  await page.getByRole('button', { name: 'Zerar e começar outra' }).click();
   await page.locator('.sheet').getByRole('button', { name: 'Zerar' }).click();
   await expect(page.getByText('O placar começa sozinho')).toBeVisible();
   const r = await stored<{ session: unknown; stats: object }>(page, 'historico');

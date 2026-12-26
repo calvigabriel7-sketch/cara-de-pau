@@ -3,6 +3,8 @@ import { useRef, useState } from 'react';
 import { sfx } from '../../audio/sounds';
 import { MAX_PLAYERS, MIN_PLAYERS } from '../../config/app';
 import type { Player } from '../../engine/types';
+import { listing } from '../../games/catalog';
+import type { PlayId } from '../../games/types';
 import { useNav } from '../../store/nav';
 import { FACE_COUNT, NAME_LIMIT, useRoster } from '../../store/roster';
 import { Face } from '../art/Face';
@@ -10,14 +12,22 @@ import { Btn, Confirm, IconBtn, Screen, Sheet } from '../components/basics';
 import { Icon } from '../components/Icon';
 import { toast } from '../components/toast';
 
-export function Players() {
+/** A turma. Com `next`, é parada no caminho para um jogo e mostra quantos ele pede. */
+export function Players({ next }: { next?: PlayId | undefined }) {
   const { players, groups, add } = useRoster();
-  const { go } = useNav();
+  const { stack, back, replace, home } = useNav();
   const [name, setName] = useState('');
   const [sheet, setSheet] = useState<null | 'lote' | 'grupos' | 'salvar' | 'limpar'>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
-  const missing = MIN_PLAYERS - players.length;
+  const need = next ? listing(next).min : MIN_PLAYERS;
+  const missing = need - players.length;
+  const onward = () => {
+    if (!next) return home();
+    // Quem veio da preparação volta para ela; quem veio da ficha segue em frente.
+    if (stack.at(-2)?.name === 'preparar') back();
+    else replace({ name: 'preparar', mode: next });
+  };
 
   const submit = (text: string) => {
     if (!text.trim()) return;
@@ -33,8 +43,8 @@ export function Players() {
       title={players.length ? `${players.length} na roda` : 'Quem joga?'}
       side={groups.length > 0 && <button type="button" className="link" onClick={() => setSheet('grupos')}>Grupos</button>}
       foot={
-        <Btn disabled={missing > 0} onClick={() => go({ name: 'modos' })}>
-          {missing > 0 ? `Falta${missing > 1 ? 'm' : ''} ${missing} ${missing > 1 ? 'pessoas' : 'pessoa'}` : 'Escolher o jogo'}
+        <Btn disabled={next !== undefined && missing > 0} onClick={onward}>
+          {!next ? 'Escolher um jogo' : missing > 0 ? `Falta${missing > 1 ? 'm' : ''} ${missing} ${missing > 1 ? 'pessoas' : 'pessoa'}` : 'Continuar'}
         </Btn>
       }
     >
@@ -71,8 +81,8 @@ export function Players() {
         {players.length === 0 ? (
           <div className="empty">
             <div className="faces">{[2, 9, 15, 4].map((i) => <Face key={i} id={i} />)}</div>
-            <p>De {MIN_PLAYERS} a {MAX_PLAYERS} pessoas, um celular só. Sentem em roda e digitem os nomes nessa ordem.</p>
-            {groups.length > 0 && <Btn kind="line" size="slim" onClick={() => setSheet('grupos')}>Usar um grupo salvo</Btn>}
+            <p>{next ? `${listing(next).name} pede pelo menos ${need} pessoas.` : `Até ${MAX_PLAYERS} pessoas, um celular só.`} Sentem em roda e digitem os nomes nessa ordem.</p>
+            {groups.length > 0 && <GroupList title="Ou chame um grupo" />}
           </div>
         ) : (
           <Reorder.Group axis="y" values={players} onReorder={(list) => useRoster.setState({ players: list })} className="people">
@@ -158,8 +168,9 @@ function Batch({ onAdd, onClose }: { onAdd: (t: string) => void; onClose: () => 
 }
 
 function SaveGroup({ onClose }: { onClose: () => void }) {
-  const [name, setName] = useState('');
-  const { saveGroup, groups } = useRoster();
+  const { saveGroup, groups, groupId } = useRoster();
+  // Grupo já aberto: salvar com o mesmo nome atualiza quem faz parte dele.
+  const [name, setName] = useState(groups.find((g) => g.id === groupId)?.name ?? '');
   return (
     <Sheet title="Salvar grupo" onClose={onClose}>
       <form
@@ -175,6 +186,22 @@ function SaveGroup({ onClose }: { onClose: () => void }) {
         <Btn type="submit" quiet>Salvar</Btn>
       </form>
     </Sheet>
+  );
+}
+
+/** Grupos salvos em linhas grandes: um toque e a roda está pronta. */
+function GroupList({ title }: { title: string }) {
+  const { groups, loadGroup } = useRoster();
+  return (
+    <section className="group-list" aria-label={title}>
+      <h2>{title}</h2>
+      {groups.map((g) => (
+        <button key={g.id} type="button" onClick={() => (sfx.tap(), loadGroup(g.id))}>
+          <span className="faces">{g.players.slice(0, 5).map((p) => <Face key={p.id} id={p.avatar} />)}</span>
+          <span><b>{g.name}</b><span className="s">{g.players.length} pessoas</span></span>
+        </button>
+      ))}
+    </section>
   );
 }
 

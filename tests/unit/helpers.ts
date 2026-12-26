@@ -15,7 +15,7 @@ export function make(mode: ModeId, n: number, options: Partial<MatchOptions> = {
     players: people(n),
     number: 1,
     // As opções do teste entram como preferências do modo; o que o modo força continua valendo.
-    optionsFor: (id) => resolveOptions(id, {}, { [id]: options }),
+    optionsFor: (id) => resolveOptions(id, options),
     source: SOURCE,
     recent: [],
     memory: { drought: {} },

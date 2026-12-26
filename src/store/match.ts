@@ -5,8 +5,8 @@ import { begin, createMatch, matchProblem, type Supply } from '../engine/match';
 import { deviceRng } from '../engine/rng';
 import type { Match, ModeId } from '../engine/types';
 import { useRecords } from './records';
-import { useRoster } from './roster';
-import { optionsFor, useSettings } from './settings';
+import { currentCrew, useRoster } from './roster';
+import { modeOptions, useSettings } from './settings';
 import { persisted } from './storage';
 import { MATCH_MIGRATIONS } from './upgrade';
 import { useWords } from './words';
@@ -32,7 +32,7 @@ export function currentSource() {
 export const supply = (): Supply => ({ source: currentSource(), recent: useRecords.getState().recent });
 
 /** Motivo pelo qual o modo não pode começar agora, ou `null`. */
-export const startProblem = (mode: ModeId, players: number) => matchProblem(mode, { optionsFor, source: currentSource() }, players);
+export const startProblem = (mode: ModeId, players: number) => matchProblem(mode, { optionsFor: modeOptions, source: currentSource() }, players);
 
 export const useMatch = create<MatchState>()(
   persist(
@@ -44,7 +44,7 @@ export const useMatch = create<MatchState>()(
           mode,
           players: useRoster.getState().players,
           number: (records.session?.matches ?? 0) + 1,
-          optionsFor,
+          optionsFor: modeOptions,
           source: currentSource(),
           recent: records.recent,
           memory: records.memory,
@@ -62,7 +62,7 @@ export const useMatch = create<MatchState>()(
         if (after === before) return;
         set({ match: after });
         if (after.content.id !== before.content.id) useRecords.getState().renewed(after.content.id);
-        if (after.stage === 'resultado' && before.stage !== 'resultado') useRecords.getState().finished(after, Date.now());
+        if (after.stage === 'resultado' && before.stage !== 'resultado') useRecords.getState().finished(after, Date.now(), currentCrew());
       },
       again() {
         const m = get().match;
@@ -73,7 +73,7 @@ export const useMatch = create<MatchState>()(
       },
       quit: () => set({ match: null }),
     }),
-    persisted<MatchState, MatchData>('partida', 2, MATCH_MIGRATIONS, (s) => ({ match: s.match })),
+    persisted<MatchState, MatchData>('partida', 3, MATCH_MIGRATIONS, (s) => ({ match: s.match })),
   ),
 );
 

@@ -2,6 +2,17 @@
 
 Cada versão tem uma lista curta, escrita para quem joga. O próprio app mostra estas linhas depois de atualizar.
 
+## [2.0.0] - 2026-12-26
+
+- O Cara de Pau virou uma coleção: são 24 jogos, e dá para ver todos e ler as regras antes de chamar a turma.
+- Dez jogos novos: Cidade Dorme, Duvido!, Quem Sou Eu?, Palavra Proibida, Telefone Sem Fio, Eu Nunca, Verdade ou Desafio, Quem É Mais Provável?, Escolha Impossível e Conhece Teus Amigos?
+- Regras prontas com um toque: Casual, Rápido, Competitivo e Caos total. Cada jogo lembra das suas.
+- Muito mais o que mudar nos modos de impostor: pistas diferentes para cada um, várias dicas por vez, mais chances no palpite final e papéis em segredo até o fim.
+- Campeonatos com jogos misturados e o retrospecto de cada turma salva.
+- Escrevam as próprias perguntas, desafios e frases para os jogos.
+- Seis categorias novas de palavras, e mais perguntas, lugares, mímicas, desenhos e histórias.
+- Grupos, placar, categorias e regras que você já tinha continuam aqui.
+
 ## [1.1.0] - 2026-12-26
 
 - Com vários impostores, dá para acusar todos: se são três, saem os três mais votados e o app diz quem venceu.

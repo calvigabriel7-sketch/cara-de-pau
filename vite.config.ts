@@ -58,5 +58,6 @@ export default defineConfig({
       },
     }),
   ],
-  test: { include: ['tests/unit/**/*.test.ts'], environment: 'node' },
+  // Milhares de partidas simuladas: em máquina ocupada ou no GitHub, demoram bem mais que o padrão de 5 s.
+  test: { include: ['tests/unit/**/*.test.ts'], environment: 'node', testTimeout: 120_000 },
 });

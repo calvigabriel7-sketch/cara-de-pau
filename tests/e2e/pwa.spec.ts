@@ -1,11 +1,15 @@
 import sharp from 'sharp';
-import { checkLayout, expect, main, match, openMatch, playThrough, seed, stored, test } from './kit';
+import { GAME_IDS } from '../../src/games/families';
+import { GAMES } from '../../src/games/catalog';
+import { game, playGame } from './games-kit';
+import { checkLayout, expect, main, match, openMatch, playThrough, seed, stored, patience, test } from './kit';
 
 const READY = 'Pronto para jogar sem internet';
 const version = (page: import('@playwright/test').Page) => page.getByText(/^Cara de Pau \d/).innerText();
 
 test('funciona de verdade sem internet, com o servidor desligado', async ({ page, context, url, site }) => {
-  await seed(page, { players: 4, shared: { timer: 0 } });
+  patience(150_000);
+  await seed(page, { players: 5, shared: { timer: 0 }, perMode: { duvido: { lives: 1 } } });
   await page.goto(url);
   await expect(page.getByText(READY)).toBeVisible();
   // O aviso só vale se cada arquivo publicado estiver mesmo guardado.
@@ -30,6 +34,17 @@ test('funciona de verdade sem internet, com o servidor desligado', async ({ page
   for (const mode of ['Impostor Clássico', 'Desenho Coletivo']) {
     await openMatch(again, url, mode);
     await playThrough(again);
+  }
+  // Cada jogo novo é um arquivo à parte: todos abrem sem rede, e dois vão até o fim.
+  for (const id of GAME_IDS) {
+    await openMatch(again, url, GAMES[id].name);
+    await expect.poll(async () => (await game(again))?.game, id).toBe(id);
+    if (id === 'duvido' || id === 'cidade') await playGame(again);
+    else {
+      await expect(again.locator('.foot .btn').first(), id).toBeVisible();
+      await again.getByRole('button', { name: 'Encerrar a partida' }).click();
+      await again.locator('.sheet').getByRole('button', { name: 'Encerrar a partida' }).click();
+    }
   }
   expect(errors).toEqual([]);
   expect(site.hits).toEqual([]);
@@ -66,7 +81,7 @@ test('versão nova ainda na primeira visita: atualiza sem travar', async ({ page
 });
 
 test('versão nova: espera a partida, avisa no fim e preserva tudo', async ({ page, url, site }) => {
-  test.setTimeout(80_000);
+  patience(80_000);
   site.root = 'dist-anterior';
   await seed(page, { players: 4, shared: { timer: 0 }, theme: 'sol' });
   await page.goto(url);

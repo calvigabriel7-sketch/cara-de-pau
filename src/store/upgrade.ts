@@ -1,5 +1,6 @@
+import { MODE_IDS } from '../engine/modes';
 import { isHostile } from '../engine/outcome';
-import type { Id, Match, RoundLog, Tally } from '../engine/types';
+import type { Id, Match, MatchOptions, RoundLog, Tally } from '../engine/types';
 import { newVote } from '../engine/voting';
 import type { Migrations } from './storage';
 
@@ -23,14 +24,46 @@ function upgradeMatch(old: Match): Match {
   return m;
 }
 
+/** Configurações que nasceram na 2.0.0, com o valor que mantém a partida aberta igual ao que era. */
+const v2Options = (m: Match): Partial<MatchOptions> => ({
+  // Até a 1.1.0, "quantidade secreta" também sorteava a quantidade. Agora são duas escolhas.
+  randomCount: m.options.secretCount,
+  clueSpread: 'igual', tellCategory: false, pairDistance: 'par', cluesPerTurn: 1, guessTries: 1, impostorStarts: true, avoidRepeats: true,
+  questionKinds: ['numero', 'nota', 'jogador', 'texto'], hideQuestion: false, askOrder: 'sorteada', accusations: m.base === 'local', soundAllowed: false, inkColors: false,
+  genres: ['Praia', 'Festas', 'Mistério', 'Viagens', 'Situações absurdas', 'Aventura', 'Cotidiano', 'Comédia'],
+  chaosMods: ['palavraUnica', 'tresSegundos', 'semRepeticao', 'mimicaRelampago', 'emoji', 'interrogatorio', 'ordemMaluca', 'dicaProibida', 'acusacaoFinal'],
+});
+
 export const MATCH_MIGRATIONS: Migrations = {
   2: (old) => ({ ...old, match: old.match ? upgradeMatch(old.match as Match) : null }),
+  3: (old) => {
+    const m = old.match as Match | null;
+    return { ...old, match: m && { ...m, options: { ...v2Options(m), ...m.options } } };
+  },
 };
+
+/** Categorias de palavras até a 1.1.0 e as que nasceram na 2.0.0. */
+const V1_CATEGORIES = ['objetos', 'animais', 'comidas', 'bebidas', 'profissoes', 'lugares', 'paises', 'brasil', 'riogrande', 'esportes', 'futebol', 'filmes', 'musica', 'cultura', 'internet', 'jogos', 'tecnologia', 'marcas', 'praia', 'festas', 'churrasco', 'faculdade', 'cotidiano', 'relacionamentos', 'engracadas'];
+const V2_CATEGORIES = ['trabalho', 'infancia', 'roupas', 'corpo', 'fantasia', 'natureza'];
 
 export const SETTINGS_MIGRATIONS: Migrations = {
   // "Verbal" era a votação em voz alta. Agora ela soma os votos na tela.
   2: (old) => {
     const shared = (old.shared ?? {}) as Data;
     return shared.voting === 'verbal' ? { ...old, shared: { ...shared, voting: 'contagem' } } : old;
+  },
+  // Cada modo passa a guardar as próprias escolhas: o que era comum é copiado para todos.
+  3: ({ shared = {}, perMode = {}, ...old }) => {
+    const mine = perMode as Record<string, Data>;
+    const common = shared as Data;
+    const next = Object.fromEntries(MODE_IDS.flatMap((id) => {
+      const o: Data = { ...common, ...mine[id] };
+      if (o.secretCount === true) o.randomCount = true;
+      return Object.keys(o).length ? [[id, o]] : [];
+    }));
+    // Quem jogava com todas as categorias continua com todas; quem escolheu algumas fica como estava.
+    const on = old.categories as string[] | undefined;
+    const categories = on && V1_CATEGORIES.every((id) => on.includes(id)) ? [...on, ...V2_CATEGORIES] : on;
+    return { ...old, ...(categories && { categories }), perMode: next };
   },
 };

@@ -5,7 +5,6 @@ export const roleta: ModeCard = {
   id: 'roleta',
   name: 'Roleta de Modos',
   tagline: 'Gire e jogue o que vier.',
-  group: 'experimentais',
   paper: 'amarelo',
   min: 3,
   max: 24,
@@ -18,5 +17,6 @@ export const roleta: ModeCard = {
   win: 'Vale a regra de vitória do modo sorteado.',
   score: 'Cada modo pontua do seu jeito, e tudo soma no placar da sessão.',
   options: ['rouletteModes'],
+  quick: ['rouletteModes'],
   defaults: {},
 };

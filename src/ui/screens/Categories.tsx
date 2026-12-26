@@ -2,7 +2,10 @@ import { useRef, useState } from 'react';
 import { sfx } from '../../audio/sounds';
 import { ADULT_CATEGORY, BUILTIN_CATEGORIES } from '../../content';
 import { APP } from '../../config/app';
+import { GAMES } from '../../games/catalog';
+import { GAME_IDS } from '../../games/families';
 import { useNav } from '../../store/nav';
+import { useOwn } from '../../store/own';
 import { useSettings } from '../../store/settings';
 import { useWords } from '../../store/words';
 import { shareFile } from '../share';
@@ -14,6 +17,7 @@ export function Categories() {
   const { go } = useNav();
   const { categories, setCategories, toggleCategory, adult, setAdult } = useSettings();
   const words = useWords();
+  const own = useOwn((s) => s.items);
   const [sheet, setSheet] = useState<null | 'nova' | 'adulto'>(null);
   const file = useRef<HTMLInputElement>(null);
   const builtin = BUILTIN_CATEGORIES.filter((c) => !c.adult);
@@ -76,11 +80,29 @@ export function Categories() {
         </section>
 
         <section className="section">
+          <h2>Escreva para os jogos</h2>
+          <p className="muted">Perguntas, desafios e frases da sua turma entram no sorteio de cada jogo.</p>
+          <ul style={{ marginTop: 10 }}>
+            {GAME_IDS.filter((id) => GAMES[id].custom).map((id) => {
+              const n = own[id]?.length ?? 0;
+              return (
+                <li key={id}>
+                  <button type="button" className="item" onClick={() => (sfx.tap(), go({ name: 'proprios', game: id }))}>
+                    <span><b>{GAMES[id].name}</b><span className="s">{n ? `${n} da turma` : GAMES[id].custom!.map((k) => k.name).join(', ')}</span></span>
+                    <Icon name="seta" className="chev" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="section">
           <h2>Só para maiores</h2>
           <div className="opt inline" style={{ borderTop: 0, paddingTop: 0 }}>
             <div>
               <div className="lbl">Conteúdo 18+</div>
-              <div className="help">Libera a categoria {adultInfo.name} ({adultInfo.count} palavras) e perguntas picantes.</div>
+              <div className="help">Libera a categoria {adultInfo.name} ({adultInfo.count} palavras) e os pacotes picantes dos jogos de festa.</div>
             </div>
             <Switch on={adult} label="Conteúdo 18+" onChange={(on) => (on ? setSheet('adulto') : setAdult(false))} />
           </div>

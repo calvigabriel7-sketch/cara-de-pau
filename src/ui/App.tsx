@@ -8,27 +8,31 @@ import { useSettings } from '../store/settings';
 import { Btn, Sheet } from './components/basics';
 import { Toaster } from './components/toast';
 import { MatchScreen } from './match/MatchScreen';
+import { GameScreen } from './game/GameScreen';
 import { Categories, CategoryEditor } from './screens/Categories';
+import { GameDetail } from './screens/GameDetail';
 import { Home } from './screens/Home';
 import { Install } from './screens/Install';
-import { ModeDetail } from './screens/ModeDetail';
-import { Modes } from './screens/Modes';
+import { OwnContent } from './screens/OwnContent';
 import { Players } from './screens/Players';
+import { Prepare } from './screens/Prepare';
 import { Records } from './screens/Records';
 import { News, Settings } from './screens/Settings';
 
 function View({ route }: { route: Route }) {
   switch (route.name) {
     case 'inicio': return <Home />;
-    case 'jogadores': return <Players />;
-    case 'modos': return <Modes />;
-    case 'modo': return <ModeDetail mode={route.mode} />;
+    case 'jogadores': return <Players next={route.next} />;
+    case 'modo': return <GameDetail mode={route.mode} />;
+    case 'preparar': return <Prepare mode={route.mode} />;
+    case 'proprios': return <OwnContent game={route.game} />;
     case 'categorias': return <Categories />;
     case 'categoria': return <CategoryEditor id={route.id} />;
     case 'placar': return <Records />;
     case 'ajustes': return <Settings />;
     case 'instalar': return <Install />;
     case 'partida': return <MatchScreen />;
+    case 'jogo': return <GameScreen />;
   }
 }
 

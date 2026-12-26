@@ -1,12 +1,16 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { ADULT_CATEGORY, DEFAULT_CATEGORIES } from '../content';
-import { DEFAULT_OPTIONS, resolveOptions, SHARED_KEYS, type PerMode } from '../engine/options';
-import type { MatchOptions, ModeId, OptionKey } from '../engine/types';
+import { resolveOptions } from '../engine/options';
+import type { OptionValue } from '../engine/option-types';
+import type { MatchOptions, ModeId } from '../engine/types';
+import { GAMES } from '../games/catalog';
+import type { GameId, PlayId } from '../games/types';
 import { persisted } from './storage';
 import { SETTINGS_MIGRATIONS } from './upgrade';
 
 export type Theme = 'noite' | 'sol';
+type Saved = Record<string, OptionValue>;
 
 interface SettingsData {
   theme: Theme;
@@ -16,11 +20,11 @@ interface SettingsData {
   motion: boolean;
   adult: boolean;
   categories: string[];
-  shared: Partial<MatchOptions>;
-  perMode: PerMode;
-  favorites: ModeId[];
-  recentModes: ModeId[];
-  lastMode: ModeId | null;
+  /** Últimas escolhas de cada jogo, separadas. */
+  perMode: Partial<Record<PlayId, Saved>>;
+  favorites: PlayId[];
+  recentModes: PlayId[];
+  lastMode: PlayId | null;
   seenVersion: string | null;
 }
 
@@ -29,14 +33,15 @@ interface SettingsState extends SettingsData {
   setAdult: (on: boolean) => void;
   setCategories: (ids: string[]) => void;
   toggleCategory: (id: string) => void;
-  setOption: <K extends OptionKey>(mode: ModeId, key: K, value: MatchOptions[K]) => void;
-  resetOptions: (mode: ModeId) => void;
-  toggleFavorite: (mode: ModeId) => void;
-  played: (mode: ModeId) => void;
+  setOption: (id: PlayId, key: string, value: OptionValue) => void;
+  /** Troca todas as escolhas do jogo por um conjunto pronto. Vazio = padrão. */
+  setOptions: (id: PlayId, patch: Saved) => void;
+  toggleFavorite: (id: PlayId) => void;
+  played: (id: PlayId) => void;
 }
 
 const pick = (s: SettingsState): SettingsData => ({
-  theme: s.theme, sound: s.sound, haptics: s.haptics, motion: s.motion, adult: s.adult, categories: s.categories, shared: s.shared,
+  theme: s.theme, sound: s.sound, haptics: s.haptics, motion: s.motion, adult: s.adult, categories: s.categories,
   perMode: s.perMode, favorites: s.favorites, recentModes: s.recentModes, lastMode: s.lastMode, seenVersion: s.seenVersion,
 });
 
@@ -49,7 +54,6 @@ export const useSettings = create<SettingsState>()(
       motion: true,
       adult: false,
       categories: DEFAULT_CATEGORIES,
-      shared: {},
       perMode: {},
       favorites: [],
       recentModes: [],
@@ -63,29 +67,16 @@ export const useSettings = create<SettingsState>()(
         })),
       setCategories: (categories) => set({ categories }),
       toggleCategory: (id) => set((s) => ({ categories: s.categories.includes(id) ? s.categories.filter((c) => c !== id) : [...s.categories, id] })),
-      setOption: (mode, key, value) =>
-        set((s) =>
-          SHARED_KEYS.includes(key)
-            ? { shared: { ...s.shared, [key]: value } }
-            : { perMode: { ...s.perMode, [mode]: { ...s.perMode[mode], [key]: value } } },
-        ),
-      resetOptions: (mode) => set((s) => ({ perMode: { ...s.perMode, [mode]: {} }, shared: {} })),
-      toggleFavorite: (mode) => set((s) => ({ favorites: s.favorites.includes(mode) ? s.favorites.filter((m) => m !== mode) : [...s.favorites, mode] })),
-      played: (mode) => set((s) => ({ lastMode: mode, recentModes: [mode, ...s.recentModes.filter((m) => m !== mode)].slice(0, 4) })),
+      setOption: (id, key, value) => set((s) => ({ perMode: { ...s.perMode, [id]: { ...s.perMode[id], [key]: value } } })),
+      setOptions: (id, patch) => set((s) => ({ perMode: { ...s.perMode, [id]: patch } })),
+      toggleFavorite: (id) => set((s) => ({ favorites: s.favorites.includes(id) ? s.favorites.filter((m) => m !== id) : [...s.favorites, id] })),
+      played: (id) => set((s) => ({ lastMode: id, recentModes: [id, ...s.recentModes.filter((m) => m !== id)].slice(0, 6) })),
     }),
-    persisted<SettingsState, SettingsData>('ajustes', 2, SETTINGS_MIGRATIONS, pick),
+    persisted<SettingsState, SettingsData>('ajustes', 3, SETTINGS_MIGRATIONS, pick),
   ),
 );
 
-export const optionsFor = (mode: ModeId): MatchOptions => {
-  const { shared, perMode } = useSettings.getState();
-  return resolveOptions(mode, shared, perMode);
-};
+export const modeOptions = (mode: ModeId): MatchOptions => resolveOptions(mode, useSettings.getState().perMode[mode] as Partial<MatchOptions>);
 
-export function useOptions(mode: ModeId): MatchOptions {
-  const shared = useSettings((s) => s.shared);
-  const perMode = useSettings((s) => s.perMode);
-  return resolveOptions(mode, shared, perMode);
-}
-
-export { DEFAULT_OPTIONS };
+/** Escolhas de um jogo novo: o padrão da ficha mais o que ficou salvo. */
+export const gameOptions = (id: GameId): object => ({ ...GAMES[id].defaults, ...useSettings.getState().perMode[id] });

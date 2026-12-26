@@ -10,7 +10,7 @@ const unique = (list: string[]) => {
 
 describe('banco de palavras', () => {
   it('tem mais de mil palavras distintas sem contar a categoria adulta', () => {
-    expect(WORDS.filter((w) => !w.adult).length).toBeGreaterThanOrEqual(1000);
+    expect(WORDS.filter((w) => !w.adult).length).toBeGreaterThanOrEqual(1300);
     expect(unique(WORDS.map((w) => w.word))).toEqual([]);
     expect(new Set(WORDS.map((w) => w.id)).size).toBe(WORDS.length);
   });
@@ -44,8 +44,8 @@ describe('banco de palavras', () => {
 });
 
 describe('outros conteúdos', () => {
-  it('perguntas: 150 pares ou mais, sem repetição entre lados', () => {
-    expect(QUESTIONS.filter((q) => !q.adult).length).toBeGreaterThanOrEqual(150);
+  it('perguntas: 200 pares ou mais, sem repetição entre lados', () => {
+    expect(QUESTIONS.filter((q) => !q.adult).length).toBeGreaterThanOrEqual(200);
     expect(unique(QUESTIONS.flatMap((q) => [q.main, q.alt]))).toEqual([]);
     expect(new Set(QUESTIONS.map((q) => q.id)).size).toBe(QUESTIONS.length);
     expect(new Set(QUESTIONS.map((q) => q.kind))).toEqual(new Set(['numero', 'nota', 'jogador', 'texto']));
@@ -55,26 +55,26 @@ describe('outros conteúdos', () => {
     for (const q of QUESTIONS) for (const t of [q.main, q.alt]) expect(t.replaceAll('{jogador}', '')).not.toMatch(/[{}]/);
   });
 
-  it('80 lugares ou mais, cada um com sete funções distintas', () => {
-    expect(PLACES.length).toBeGreaterThanOrEqual(80);
+  it('100 lugares ou mais, cada um com sete funções distintas', () => {
+    expect(PLACES.length).toBeGreaterThanOrEqual(100);
     expect(unique(PLACES.map((p) => p.place))).toEqual([]);
     for (const p of PLACES) expect(new Set(p.roles).size, p.place).toBe(7);
   });
 
-  it('80 histórias ou mais em todos os gêneros', () => {
-    expect(STORIES.length).toBeGreaterThanOrEqual(80);
+  it('100 histórias ou mais em todos os gêneros', () => {
+    expect(STORIES.length).toBeGreaterThanOrEqual(100);
     expect(unique(STORIES.flatMap((s) => [s.main, s.alt]))).toEqual([]);
     expect(new Set(STORIES.map((s) => s.genre)).size).toBeGreaterThanOrEqual(8);
   });
 
   it('mímica, desenho e pistas sem repetição', () => {
     for (const list of [ACTIONS, DRAWINGS]) {
-      expect(list.length).toBeGreaterThanOrEqual(100);
+      expect(list.length).toBeGreaterThanOrEqual(150);
       expect(unique(list.map((a) => a.text))).toEqual([]);
       for (const a of list) expect(norm(a.alt), a.text).not.toBe(norm(a.text));
     }
     expect(new Set(THEMES.map((t) => t.id)).size).toBe(THEMES.length);
-    expect(new Set(THEMES.map((t) => t.clue)).size).toBeGreaterThanOrEqual(80);
+    expect(new Set(THEMES.map((t) => t.clue)).size).toBeGreaterThanOrEqual(100);
   });
 });
 

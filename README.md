@@ -1,12 +1,18 @@
 # Cara de Pau
 
-Jogos de blefe para a roda inteira com um celular só. O aparelho passa de mão em mão, cada um vê seu segredo e alguém está mentindo. Feito para churrasco, viagem e praia: depois da primeira visita, funciona sem internet.
+Uma coleção de jogos para a roda inteira com um celular só: impostor, dedução, blefe, desafios e festa. Feita para churrasco, viagem e praia: depois da primeira visita, funciona sem internet.
 
 **Jogar:** https://calvigabriel7-sketch.github.io/cara-de-pau/
 
-- 14 modos, de 3 a 24 pessoas (alguns modos pedem mais gente).
-- Mais de mil palavras em português, com pistas e pares, além de perguntas, lugares, mímicas, desenhos e histórias.
-- Categorias da turma, grupos salvos, placar e estatísticas.
+- 24 jogos, de 2 a 24 pessoas:
+  - **Impostor:** Clássico, com Pista, Invisível, Identidades Misturadas, Mímica, Desenho Coletivo, História Sabotada, Misterioso, Caos e Roleta.
+  - **Dedução social:** Cidade Dorme, Local Secreto, Pergunta Diferente, Sabe Demais e Duas Facções.
+  - **Desafios e blefe:** Duvido!, Palavra Proibida, Quem Sou Eu? e Telefone Sem Fio.
+  - **Festa:** Eu Nunca, Verdade ou Desafio, Quem É Mais Provável? e Escolha Impossível.
+  - **Entre amigos:** Conhece Teus Amigos?
+- Mais de 1.300 palavras e milhares de perguntas, desafios, frases e identidades em português.
+- Regras ajustáveis em cada jogo, com conjuntos prontos (Casual, Rápido, Competitivo) e as últimas escolhas guardadas.
+- Conteúdo da turma, grupos salvos, campeonatos, placar e estatísticas.
 - Sem cadastro, sem anúncio, sem servidor. Nomes, palavras e placar ficam só no aparelho.
 
 ## Instalar no celular
@@ -49,4 +55,4 @@ O GitHub testa de novo e só publica se tudo passar. Quem já instalou recebe a 
 
 ## Continuar o desenvolvimento
 
-Arquitetura, regras, identidade visual e o passo a passo para criar modos e categorias estão no [CLAUDE.md](CLAUDE.md).
+Arquitetura, regras, identidade visual e o passo a passo para criar jogos, modos e categorias estão no [CLAUDE.md](CLAUDE.md).

@@ -16,6 +16,8 @@ export interface Group {
 
 interface RosterData {
   players: Player[];
+  /** Grupo salvo que está na roda, para as estatísticas da turma. */
+  groupId: string | null;
   groups: Group[];
   /** Todo mundo que já jogou neste aparelho, para reaproveitar o cadastro pelo nome. */
   known: Player[];
@@ -48,6 +50,7 @@ export const useRoster = create<RosterState>()(
   persist(
     (set, get) => ({
       players: [],
+      groupId: null,
       groups: [],
       known: [],
       add(input) {
@@ -98,18 +101,29 @@ export const useRoster = create<RosterState>()(
           players.splice(Math.max(0, Math.min(players.length, to)), 0, p!);
           return { players };
         }),
-      clear: () => set({ players: [] }),
+      clear: () => set({ players: [], groupId: null }),
       saveGroup: (raw) =>
         set((s) => {
           const name = raw.trim().slice(0, 24) || `Turma ${s.groups.length + 1}`;
           const same = s.groups.find((g) => key(g.name) === key(name));
           const group = { id: same?.id ?? uid(), name, players: s.players };
-          return { groups: same ? s.groups.map((g) => (g.id === same.id ? group : g)) : [group, ...s.groups] };
+          return { groupId: group.id, groups: same ? s.groups.map((g) => (g.id === same.id ? group : g)) : [group, ...s.groups] };
         }),
-      loadGroup: (id) => set((s) => ({ players: s.groups.find((g) => g.id === id)?.players ?? s.players })),
+      loadGroup: (id) =>
+        set((s) => {
+          const g = s.groups.find((x) => x.id === id);
+          return g ? { players: g.players, groupId: id } : s;
+        }),
       renameGroup: (id, name) => set((s) => ({ groups: s.groups.map((g) => (g.id === id && name.trim() ? { ...g, name: name.trim().slice(0, 24) } : g)) })),
-      deleteGroup: (id) => set((s) => ({ groups: s.groups.filter((g) => g.id !== id) })),
+      deleteGroup: (id) => set((s) => ({ groups: s.groups.filter((g) => g.id !== id), groupId: s.groupId === id ? null : s.groupId })),
     }),
-    persisted<RosterState, RosterData>('turma', 1, {}, (s) => ({ players: s.players, groups: s.groups, known: s.known })),
+    persisted<RosterState, RosterData>('turma', 1, {}, (s) => ({ players: s.players, groupId: s.groupId, groups: s.groups, known: s.known })),
   ),
 );
+
+/** Grupo salvo em jogo agora. */
+export function currentCrew(): { id: string; name: string } | null {
+  const { groupId, groups } = useRoster.getState();
+  const g = groups.find((x) => x.id === groupId);
+  return g ? { id: g.id, name: g.name } : null;
+}

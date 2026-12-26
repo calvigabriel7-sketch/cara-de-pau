@@ -5,10 +5,15 @@ import { deviceRng } from '../../engine/rng';
 import type { Match } from '../../engine/types';
 import { useMatch } from '../../store/match';
 import { IconBtn, Screen, Sheet } from '../components/basics';
-import { Rules } from '../screens/ModeDetail';
+import { Rules } from '../components/Rules';
+import { inksFor, type Inks } from './Board';
 
 /** Pede para sair da partida; quem confirma é a MatchScreen. */
+/** Cor de cada um no desenho, quando a opção está ligada. */
+export const inksOf = (m: Match): Inks | undefined => (m.options.inkColors ? inksFor(m.seats.map((s) => s.player.id)) : undefined);
+
 export const ExitContext = createContext<() => void>(() => {});
+export const useExit = () => useContext(ExitContext);
 
 export const play = (move: (m: Match) => Match) => useMatch.getState().play(move);
 export const rng = deviceRng;
@@ -29,7 +34,7 @@ export function Stage({ m, title, foot, fit, children }: { m: Match; title: Reac
       {rules && (
         <Sheet title={MODES[m.modeId].name} onClose={() => setRules(false)}>
           <Modifiers m={m} />
-          <Rules mode={m.base} />
+          <Rules id={m.base} />
         </Sheet>
       )}
     </>

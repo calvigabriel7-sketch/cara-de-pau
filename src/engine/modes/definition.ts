@@ -5,7 +5,6 @@ import type {
   ContentKind, Id, Match, MatchContent, MatchOptions, ModeId, ModifierId, OptionKey, Outcome, Player, RoleId, Scenario, Seat, Stage,
 } from '../types';
 
-export type ModeGroup = 'classicos' | 'investigacao' | 'criativos' | 'experimentais';
 export type Paper = 'amarelo' | 'rosa' | 'verde' | 'azul' | 'laranja' | 'vermelho' | 'lilas' | 'branco';
 
 export interface DealContext {
@@ -30,7 +29,6 @@ export interface ModeCard {
   id: ModeId;
   name: string;
   tagline: string;
-  group: ModeGroup;
   paper: Paper;
   min: number;
   max: number;
@@ -42,8 +40,10 @@ export interface ModeCard {
   win: string;
   /** Pontuação em uma frase. */
   score: string;
-  /** Configurações exibidas, em ordem. */
+  /** Configurações do modo, na ordem em que aparecem dentro de cada grupo. */
   options: OptionKey[];
+  /** As poucas que ficam à vista; as outras vão para "Mais regras". */
+  quick: OptionKey[];
   defaults: Partial<MatchOptions>;
   /** Valores fixos, que não podem ser mudados neste modo. */
   forced?: Partial<MatchOptions>;
@@ -58,8 +58,8 @@ export interface ModeDefinition extends ModeCard {
   ballot: 'eliminacao' | 'cenario' | 'faccao';
   /** Etapa logo após a revelação. */
   play: (o: MatchOptions) => Stage;
-  /** O que fazer na própria vez. */
-  turn: { title: string; help: string };
+  /** O que fazer na própria vez. `many` é o título quando são várias dicas seguidas. */
+  turn: { title: string; many?: (n: number) => string; help: string | ((o: MatchOptions) => string) };
   /** Mensagem de erro quando não há conteúdo compatível com as escolhas. */
   check: (source: ContentSource, options: MatchOptions, players: number) => string | null;
   deal: (ctx: DealContext) => Deal;

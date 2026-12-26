@@ -1,7 +1,7 @@
 import type { MatchOptions, ModeId } from '../../src/engine/types';
 import { WORDS } from '../../src/content/words';
 import { make } from '../unit/helpers';
-import { expect, inject, peek, resume, seed, test } from './kit';
+import { expect, inject, peek, resume, seed, patience, test } from './kit';
 
 const CASES: [string, ModeId, number, Partial<MatchOptions>][] = [
   ['classico', 'classico', 5, {}],
@@ -41,7 +41,7 @@ for (const [width, height, theme] of [[320, 568, 'noite'], [360, 640, 'sol'], [3
 }
 
 test('todas as palavras do jogo cabem inteiras no menor celular', async ({ page, url }) => {
-  test.setTimeout(90_000);
+  patience(90_000);
   await page.setViewportSize({ width: 320, height: 568 });
   const { match: m } = make('classico', 3, {}, 1);
   m.stage = 'revelacao';

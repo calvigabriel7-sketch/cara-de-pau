@@ -166,10 +166,13 @@ describe('todos de uma vez', () => {
 
   it('quantidade secreta: o limite de nomes não conta quantos são', () => {
     for (let seed = 0; seed < 30; seed++) {
-      const { match, rng } = make('classico', 12, { format: 'unica', impostors: 4, secretCount: true }, seed);
-      const m = toVote(match, rng);
+      const drawn = make('classico', 12, { format: 'unica', impostors: 4, secretCount: true, randomCount: true }, seed);
+      const m = toVote(drawn.match, drawn.rng);
       expect(m.vote!.limit).toBe(4);
-      expect(m.vote!.slots).toBe(roleIds(match, true).length);
+      expect(m.vote!.slots).toBe(roleIds(drawn.match, true).length);
+      // Quantidade fixa e secreta: o limite é o que cabe na roda, e não o número escolhido.
+      const fixed = make('classico', 12, { format: 'unica', impostors: 2, secretCount: true }, seed);
+      expect(toVote(fixed.match, fixed.rng).vote).toMatchObject({ limit: 5, slots: 2 });
     }
   });
 

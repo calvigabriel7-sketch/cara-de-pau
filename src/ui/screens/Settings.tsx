@@ -19,7 +19,7 @@ export function Settings() {
   const s = useSettings();
   const { go } = useNav();
   const pwa = usePwa();
-  const recent = useRecords((r) => r.recent.length);
+  const recent = useRecords((r) => r.recent.length + Object.values(r.seen).reduce((n, l) => n + l.length, 0));
   const [news, setNews] = useState(false);
   const row = (label: string, help: string, key: 'sound' | 'haptics' | 'motion') => (
     <div className="opt inline">
@@ -49,8 +49,8 @@ export function Settings() {
         </section>
 
         <section className="section">
-          <h2>Palavras repetidas</h2>
-          <p className="muted">O jogo evita o que já saiu. {recent ? `${recent} itens na memória.` : 'Nada na memória por enquanto.'}</p>
+          <h2>Conteúdo repetido</h2>
+          <p className="muted">Os jogos evitam o que já saiu. {recent ? `${recent} itens na memória.` : 'Nada na memória por enquanto.'}</p>
           <Btn kind="line" size="slim" disabled={!recent} style={{ marginTop: 12 }} onClick={() => (useRecords.getState().clearRecent(), toast('Memória limpa. Tudo pode sair de novo.'))}>Esquecer o que já saiu</Btn>
         </section>
 

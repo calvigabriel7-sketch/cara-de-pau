@@ -4,7 +4,7 @@
  */
 import type { ContentSource } from './content-types';
 import { extendClock, newClock, pauseClock, startClock } from './clock';
-import { questionChain, type DrawMemory } from './draw';
+import { maxImpostors, questionChain, type DrawMemory } from './draw';
 import { BASE_MODES, CHAOS_BASES, MODES } from './modes';
 import { impostorCount } from './modes/shared';
 import { applyModifiers, drawModifiers, INTENSITY } from './modifiers';
@@ -76,14 +76,17 @@ export function createMatch(input: MatchInput): { match: Match; special: Id[] } 
   let options: MatchOptions;
   if (mode === 'caos') {
     base = pick(rng, chaosPool(input, n));
-    modifiers = drawModifiers(rng, BASE_MODES[base].modifiers, INTENSITY[input.optionsFor('caos').chaosIntensity]);
-    options = applyModifiers(input.optionsFor(base), modifiers);
+    const { chaosIntensity, chaosMods } = input.optionsFor('caos');
+    const allowed = BASE_MODES[base].modifiers.filter((id) => chaosMods.includes(id));
+    modifiers = drawModifiers(rng, allowed.length ? allowed : BASE_MODES[base].modifiers, INTENSITY[chaosIntensity]);
+    // As regras malucas mexem nas vezes, então quem conduz é sempre o app.
+    options = { ...applyModifiers(input.optionsFor(base), modifiers), askOrder: 'sorteada' };
   } else {
     base = mode as BaseModeId;
     options = input.optionsFor(base);
   }
 
-  const deal = BASE_MODES[base].deal({ players, options, source: input.source, recent: input.recent, memory: input.memory, rng });
+  const deal = BASE_MODES[base].deal({ players, options, source: input.source, recent: options.avoidRepeats ? input.recent : [], memory: input.memory, rng });
   const match: Match = {
     id: uid(rng),
     number: input.number,
@@ -117,17 +120,28 @@ export function createMatch(input: MatchInput): { match: Match; special: Id[] } 
   return { match: { ...match, ...newOrder(match, rng) }, special: deal.special };
 }
 
-/** Ordem da rodada: começa em alguém sorteado e segue a roda, ou é toda embaralhada. */
-function newOrder(m: Match, rng: Rng): Pick<Match, 'order' | 'targets' | 'turn'> {
-  const ids = alive(m).map((s) => s.player.id);
+/**
+ * Ordem da rodada: começa em alguém sorteado e segue a roda, ou é toda embaralhada. Quando o
+ * impostor não pode começar, a primeira vez da rodada vai para um inocente.
+ */
+function newOrder(m: Match, rng: Rng, opening = true): Pick<Match, 'order' | 'targets' | 'turn'> {
+  const live = alive(m);
+  const ids = live.map((s) => s.player.id);
+  const innocent = live.filter((s) => !isHostile(s.role)).map((s) => s.player.id);
+  const first = opening && !m.options.impostorStarts && innocent.length ? pick(rng, innocent) : pick(rng, ids);
   let order: Id[];
-  if (m.options.shuffleOrder) order = shuffle(rng, ids);
+  if (m.options.shuffleOrder) order = [first, ...shuffle(rng, ids.filter((id) => id !== first))];
   else {
-    const start = Math.floor(rng() * ids.length);
+    const start = ids.indexOf(first);
     order = [...ids.slice(start), ...ids.slice(0, start)];
   }
+  // Ordem livre: só a primeira pessoa é conhecida; cada resposta decide a vez seguinte.
+  if (freeAsking(m)) return { order: [first], turn: 0, targets: [] };
   return { order, turn: 0, targets: m.base === 'local' ? questionChain(rng, order) : [] };
 }
+
+/** Local Secreto em que quem respondeu escolhe para quem perguntar. */
+export const freeAsking = (m: Pick<Match, 'base' | 'options'>) => m.base === 'local' && m.options.askOrder === 'livre';
 
 const expect = (m: Match, ...stages: Match['stage'][]) => {
   if (!stages.includes(m.stage)) throw new Error(`Ação inválida na etapa ${m.stage}`);
@@ -168,13 +182,27 @@ export function registerAnswers(m: Match, answers: Record<Id, string>): Match {
 
 // ── Vezes ───────────────────────────────────────────────────────────────────
 
+/** Quem está na vez escolhe a quem perguntar (ordem livre). */
+export function askWhom(m: Match, target: Id): Match {
+  expect(m, 'turnos');
+  if (!freeAsking(m)) throw new Error('A ordem é do app');
+  if (target === currentPlayer(m).id || !alive(m).some((s) => s.player.id === target)) throw new Error('Alvo inválido');
+  return { ...m, targets: [...m.targets.slice(0, m.turn), target] };
+}
+
 export function nextTurn(m: Match, rng: Rng, now: number): Match {
   expect(m, 'turnos', 'desenho');
   const clock = newClock(m.options.turnTimer);
   const turnFrom = m.strokes.length;
+  if (freeAsking(m)) {
+    const next = m.targets[m.turn];
+    if (!next) throw new Error('Falta escolher quem responde');
+    if (m.turn + 1 < alive(m).length) return { ...m, order: [...m.order, next], turn: m.turn + 1, clock };
+    return m.lap < m.options.laps ? { ...m, order: [next], targets: [], turn: 0, lap: m.lap + 1, clock } : endTurns(m, rng, now);
+  }
   if (m.turn + 1 < m.order.length) return { ...m, turn: m.turn + 1, clock, turnFrom };
   if (m.lap < m.options.laps) {
-    const again = m.modifiers.includes('ordemMaluca') || m.base === 'local' ? newOrder(m, rng) : { turn: 0 };
+    const again = m.modifiers.includes('ordemMaluca') || m.base === 'local' ? newOrder(m, rng, false) : { turn: 0 };
     return { ...m, ...again, lap: m.lap + 1, clock, turnFrom };
   }
   return endTurns(m, rng, now);
@@ -238,7 +266,8 @@ function voteSize(m: Match, people: number): Pick<Vote, 'slots' | 'limit'> {
   if (ballot === 'cenario' || m.options.format === 'eliminacao') return { slots: 1, limit: 1 };
   const slots = hostileLeft(m);
   // Quantidade secreta: o limite é o máximo possível, para não contar quantos são.
-  const limit = m.options.secretCount ? Math.max(slots, impostorCount(m.seats.length, m.options)) : slots;
+  const most = m.options.randomCount ? impostorCount(m.seats.length, m.options) : maxImpostors(m.seats.length);
+  const limit = m.options.secretCount ? Math.max(slots, most) : slots;
   return { slots, limit: Math.min(limit, people - 1) };
 }
 
@@ -368,7 +397,7 @@ function nextRound(m: Match, rng: Rng, supply?: Supply): Match {
   const past = [...(m.past ?? []), { number: m.round, contentId: m.content.id, truth: m.content.truth, alt: m.content.alt, answers: m.answers }];
   const live = alive(m);
   const { seats, content } = renew(
-    { players: live.map((s) => s.player), options: m.options, source: supply.source, recent: [...supply.recent, ...past.map((p) => p.contentId)], memory: { drought: {} }, rng },
+    { players: live.map((s) => s.player), options: m.options, source: supply.source, recent: [...(m.options.avoidRepeats ? supply.recent : []), ...past.map((p) => p.contentId)], memory: { drought: {} }, rng },
     live.filter((s) => isHostile(s.role)).map((s) => s.player.id),
   );
   return {
@@ -383,7 +412,15 @@ function nextRound(m: Match, rng: Rng, supply?: Supply): Match {
 
 export const writeGuess = (m: Match, text: string): Match => (expect(m, 'chance'), { ...m, guess: { ...m.guess!, text: text.trim() } });
 
-export const judgeGuess = (m: Match, right: boolean): Match => (expect(m, 'chance'), finish({ ...m, guess: { ...m.guess!, right } }));
+export const triesLeft = (m: Match) => m.options.guessTries - (m.guess?.missed?.length ?? 0);
+
+/** A roda diz se o palpite vale. Errado com tentativa sobrando, a pessoa tenta de novo. */
+export function judgeGuess(m: Match, right: boolean): Match {
+  expect(m, 'chance');
+  const g = m.guess!;
+  if (!right && triesLeft(m) > 1) return { ...m, guess: { ...g, text: '', missed: [...(g.missed ?? []), g.text] } };
+  return finish({ ...m, guess: { ...g, right } });
+}
 
 function finish(m: Match): Match {
   const side = standing(m) === 'grupo' && m.guess?.right !== true ? 'grupo' : 'impostores';

@@ -2,11 +2,11 @@ import { drawFresh } from '../draw';
 import { pick } from '../rng';
 import type { Id } from '../types';
 import type { Deal, DealContext, ModeDefinition } from './definition';
-import { drawImpostors, ELIMINATION_SCORE, ELIMINATION_WIN, seat, TABLE_OPTIONS, VOTE_OPTIONS } from './shared';
+import { COUNT_OPTIONS, drawImpostors, ELIMINATION_SCORE, ELIMINATION_WIN, seat, TABLE_OPTIONS, VOTE_OPTIONS } from './shared';
 
 /** Uma pergunta para o grupo e outra, de mesmo formato, para os impostores. */
 function ask(ctx: DealContext, impostors: readonly Id[]): Pick<Deal, 'seats' | 'content'> {
-  const q = drawFresh(ctx.rng, ctx.source.questions, ctx.recent);
+  const q = drawFresh(ctx.rng, ctx.source.questions.filter((x) => ctx.options.questionKinds.includes(x.kind)), ctx.recent);
   const name = pick(ctx.rng, ctx.players).name;
   const main = q.main.replaceAll('{jogador}', name);
   const alt = q.alt.replaceAll('{jogador}', name);
@@ -24,7 +24,6 @@ export const pergunta: ModeDefinition = {
   id: 'pergunta',
   name: 'Pergunta Diferente',
   tagline: 'Sua resposta faz sentido para qual pergunta?',
-  group: 'investigacao',
   paper: 'verde',
   min: 3,
   max: 24,
@@ -36,7 +35,8 @@ export const pergunta: ModeDefinition = {
   ],
   win: `${ELIMINATION_WIN} A cada rodada, todos recebem uma pergunta nova.`,
   score: ELIMINATION_SCORE,
-  options: ['impostors', 'secretCount', ...VOTE_OPTIONS, 'answerMode', 'timer', ...TABLE_OPTIONS],
+  options: [...COUNT_OPTIONS, ...VOTE_OPTIONS, 'questionKinds', 'answerMode', 'hideQuestion', 'timer', ...TABLE_OPTIONS],
+  quick: ['impostors', 'answerMode', 'format', 'voting'],
   defaults: {},
   forced: { finalGuess: false, guided: false },
   roles: ['comum', 'impostor'],
@@ -45,7 +45,7 @@ export const pergunta: ModeDefinition = {
   ballot: 'eliminacao',
   play: (o) => (o.answerMode === 'responsavel' ? 'registro' : 'mural'),
   turn: { title: 'explica a resposta', help: 'Convença a roda de que sua resposta faz sentido.' },
-  check: (s) => (s.questions.length ? null : 'Nenhuma pergunta disponível.'),
+  check: (s, o) => (s.questions.some((q) => o.questionKinds.includes(q.kind)) ? null : 'Nenhuma pergunta disponível.'),
   deal(ctx) {
     const impostors = drawImpostors(ctx);
     return { ...ask(ctx, impostors), special: impostors };

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { buzz, sfx } from '../../audio/sounds';
-import { judgeGuess, nextStep, proceed, writeGuess } from '../../engine/match';
+import { judgeGuess, nextStep, proceed, triesLeft, writeGuess } from '../../engine/match';
 import { BASE_MODES } from '../../engine/modes';
 import { alive, isHostile, roleName, seatOf } from '../../engine/outcome';
 import type { ContentKind, Match } from '../../engine/types';
@@ -129,6 +129,23 @@ export function Chance({ m }: { m: Match }) {
   // Quando a roda pega vários, um fala por todos.
   const partners = m.seats.filter((s) => isHostile(s.role) && !s.alive && s.player.id !== p.id).map((s) => s.player.name);
   const [question, reveal] = ASK[m.content.kind];
+  const left = triesLeft(m);
+  const missed = m.guess!.missed ?? [];
+
+  // Com outra tentativa pela frente, a resposta não pode aparecer: quem sabe a palavra diz se foi.
+  if (shown && left > 1)
+    return (
+      <Stage
+        m={m} title="Acertou?"
+        foot={<div className="row"><Btn paper="vermelho" onClick={() => { play((x) => judgeGuess(x, false)); setText(''); setShown(false); }}>Errou</Btn><Btn paper="verde" onClick={() => play((x) => judgeGuess(x, true))}>Acertou</Btn></div>}
+      >
+        <div className="stack lg">
+          {m.guess!.text && <div className="truth"><p className="muted">{p.name} disse</p><p className={`t ${m.guess!.text.length > 28 ? 'long' : ''}`}>{m.guess!.text}</p></div>}
+          <p className="big-q">Quem sabe a resposta diz se foi. Sem contar qual é.</p>
+          <p className="muted">Se errou, ainda {left === 2 ? 'tem mais uma tentativa' : `tem mais ${left - 1} tentativas`}.</p>
+        </div>
+      </Stage>
+    );
 
   if (shown)
     return (
@@ -144,12 +161,13 @@ export function Chance({ m }: { m: Match }) {
   return (
     <Stage
       m={m} title="Última chance"
-      foot={<Btn onClick={() => { play((x) => writeGuess(x, text)); sfx.roll(); setShown(true); }}>{text.trim() ? 'Confirmar palpite' : `Já disse. ${reveal}`}</Btn>}
+      foot={<Btn onClick={() => { play((x) => writeGuess(x, text)); sfx.roll(); setShown(true); }}>{text.trim() ? 'Confirmar palpite' : left > 1 ? 'Já disse em voz alta' : `Já disse. ${reveal}`}</Btn>}
     >
       <div className="stack">
         <div className="starter"><Face id={p.avatar} /><div><h2>{p.name}</h2><p>{partners.length ? `dá o palpite ${partners.length > 1 ? 'por todos' : 'pelos dois'}, e ainda dá para virar` : 'foi pego, mas ainda pode virar'}</p></div></div>
         <p className="big-q">{question}</p>
-        {partners.length > 0 && <p className="muted">Combine baixinho com {list(partners)}. Vale um palpite só.</p>}
+        {partners.length > 0 && <p className="muted">Combine baixinho com {list(partners)}. {left > 1 ? '' : 'Vale um palpite só.'}</p>}
+        {(m.options.guessTries > 1) && <p className="muted">{left === 1 ? 'Última tentativa.' : `${left} tentativas.`}{missed.some(Boolean) && ` Já errou: ${missed.filter(Boolean).join(', ')}.`}</p>}
         <input className="field" value={text} maxLength={80} autoComplete="off" enterKeyHint="done" placeholder="Escreva ou fale em voz alta" aria-label="Palpite" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
       </div>
     </Stage>

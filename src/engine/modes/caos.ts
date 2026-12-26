@@ -5,7 +5,6 @@ export const caos: ModeCard = {
   id: 'caos',
   name: 'Caos',
   tagline: 'As regras mudam. A desconfiança fica.',
-  group: 'experimentais',
   paper: 'laranja',
   min: 3,
   max: 24,
@@ -17,6 +16,7 @@ export const caos: ModeCard = {
   ],
   win: 'Vale a regra de vitória do modo sorteado.',
   score: 'Vale a pontuação do modo sorteado.',
-  options: ['chaosIntensity', 'chaosBases'],
+  options: ['chaosIntensity', 'chaosBases', 'chaosMods'],
+  quick: ['chaosIntensity', 'chaosBases'],
   defaults: {},
 };

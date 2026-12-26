@@ -1,6 +1,6 @@
 import type { Match } from '../../src/engine/types';
 import { make } from '../unit/helpers';
-import { checkLayout, expect, inject, main, match, openMatch, playThrough, resume, revealAll, seed, test } from './kit';
+import { checkLayout, expect, inject, main, match, openMatch, openSetup, playThrough, resume, revealAll, seed, test } from './kit';
 import type { Page } from '@playwright/test';
 
 const bad = (m: Match) => m.seats.filter((s) => s.role !== 'comum' && s.alive).map((s) => s.player.id);
@@ -99,7 +99,7 @@ test('voto secreto com três impostores: até três nomes por pessoa', async ({ 
 });
 
 test('quantidade secreta: marcar em ordem não conta quantos são', async ({ page, url }) => {
-  await toVote(page, url, make('classico', 9, { impostors: 3, secretCount: true, format: 'unica', voting: 'verbal' }).match);
+  await toVote(page, url, make('classico', 9, { impostors: 3, randomCount: true, secretCount: true, format: 'unica', voting: 'verbal' }).match);
   await expect(page.getByText('Marque até 3, começando por quem recebeu mais dedos.')).toBeVisible();
   await page.locator('.crowd button').nth(4).click();
   await page.locator('.crowd button').nth(1).click();
@@ -135,12 +135,9 @@ test('perguntas, um por rodada: pergunta nova a cada rodada e todas no resultado
 test('a opção de quem sai aparece nos modos com eliminação', async ({ page, url }) => {
   await seed(page, { players: 9 });
   for (const mode of ['Impostor Clássico', 'Impostor Invisível', 'Pergunta Diferente', 'Local Secreto', 'Sabe Demais', 'Mímica', 'Desenho Coletivo', 'História Sabotada']) {
-    await page.goto(url);
-    await page.getByRole('button', { name: 'Jogar', exact: true }).click();
-    const next = page.getByRole('button', { name: 'Escolher o jogo' });
-    await next.or(page.getByText('Escolha o jogo')).first().waitFor();
-    if (await next.isVisible()) await next.click();
-    await page.locator('.booklet').filter({ has: page.getByRole('heading', { name: mode, exact: true }) }).first().click();
+    await openSetup(page, url, mode);
+    const more = page.getByRole('button', { name: 'Mais regras' });
+    if (await more.isVisible()) await more.click();
     await expect(page.getByRole('radio', { name: 'De uma vez' }), mode).toBeVisible();
     await expect(page.getByRole('radio', { name: 'Um por rodada' }), mode).toBeVisible();
     await expect(page.getByRole('radio', { name: 'No app' }), mode).toBeVisible();

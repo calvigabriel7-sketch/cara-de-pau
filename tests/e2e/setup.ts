@@ -7,6 +7,8 @@ const build = (env: Record<string, string>) => execFileSync(process.execPath, [v
 
 /** Build atual e um "anterior", que serve de ponto de partida para o teste de atualização. */
 export default function setup() {
+  // Para repetir um teste sem refazer um build que não mudou.
+  if (process.env.SEM_BUILD && existsSync('dist/index.html') && existsSync('dist-anterior/index.html')) return;
   if (!process.env.CI || !existsSync('dist/index.html')) build({ OUT_DIR: 'dist' });
   build({ OUT_DIR: 'dist-anterior', APP_VERSION: '0.9.0' });
 }

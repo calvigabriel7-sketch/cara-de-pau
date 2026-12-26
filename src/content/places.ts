@@ -87,6 +87,22 @@ Aquário gigante|d|Mergulhadora;Bióloga;Criança grudada no vidro;Tratador de t
 Observatório astronômico|d|Astrônoma;Guia;Quem acredita em ETs;Estudante;Vigia noturno;Fotógrafo do céu;Criança curiosa
 Convento|d|Madre superiora;Noviça;Jardineira;Padre visitante;Cozinheira de doces;Turista;Sineira
 Plataforma de petróleo|d|Engenheiro;Mergulhadora;Cozinheiro;Piloto de helicóptero;Soldador;Médico;Quem conta os dias
+Pizzaria|f|Pizzaiolo;Garçom;Entregador;Família comemorando;Quem pede metade e metade;Caixa;Criança dormindo na cadeira
+Farmácia|f|Farmacêutico;Caixa;Cliente com tosse;Idoso com dez receitas;Entregador;Quem só veio se pesar;Segurança
+Praça da cidade|f|Pipoqueiro;Jogador de dominó;Casal no banco;Criança no balanço;Vendedor de balão;Guarda municipal;Aposentado com os pombos
+Clube com piscina|f|Salva-vidas;Professor de natação;Sócio antigo;Criança sem touca;Churrasqueiro;Porteiro;Quem só toma sol
+Karaokê|f|Cantor desafinado;Dono do bar;Quem escolhe a música;Jurado exigente;Aniversariante;Quem tem vergonha;Garçom
+Restaurante japonês|m|Sushiman;Garçonete;Quem nunca usou hashi;Casal calado;Crítico de comida;Entregador;Cliente que só come frito
+Reunião de condomínio|m|Síndico;Morador do último andar;Vizinho que reclama de tudo;Zelador;Quem nunca paga;Advogado;Moradora com cachorro
+Autoescola|m|Instrutor;Aluno nervoso;Examinador;Quem reprovou cinco vezes;Recepcionista;Pedestre assustado;Mecânico
+Estação de metrô|m|Maquinista;Passageiro atrasado;Músico;Segurança;Vendedor ambulante;Turista perdido;Bilheteira
+Estúdio de tatuagem|m|Tatuador;Cliente arrependido;Acompanhante corajoso;Quem coloca piercing;Recepcionista;Quem desmaiou;Aprendiz
+Quadra de escola de samba|m|Mestre de bateria;Passista;Porta-bandeira;Intérprete;Carnavalesco;Costureira;Turista encantado
+Fábrica de brinquedos|m|Projetista;Operária;Testador;Inspetor de qualidade;Motorista do caminhão;Gerente;Criança em visita
+Feira de adoção de animais|m|Veterinária;Voluntário;Família indecisa;Criança que quer todos;Fotógrafo;Doador de ração;Tosador
+Mina de ouro|d|Garimpeiro;Engenheira;Dono da mina;Comprador;Geólogo;Cozinheiro;Fiscal
+Leilão de arte|d|Leiloeiro;Colecionador;Pintor desconhecido;Segurança;Falsificador;Jornalista;Quem levantou a mão sem querer
+Base na Antártida|d|Cientista;Cozinheiro;Piloto de helicóptero;Médica;Mecânico;Operador de rádio;Fotógrafo de pinguins
 `;
 
 export const PLACES: PlaceEntry[] = DATA.split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {

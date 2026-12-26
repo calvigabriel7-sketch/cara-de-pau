@@ -1,6 +1,7 @@
 import { BASE_MODES } from './modes';
 import { isHostile } from './outcome';
-import type { Id, Match, ModeId } from './types';
+import type { GameState, PlayId } from '../games/types';
+import type { Id, Match, Player } from './types';
 
 export interface PlayerStats {
   id: Id;
@@ -18,6 +19,8 @@ export interface PlayerStats {
   wronglyAccused: number;
   streak: number;
   bestStreak: number;
+  /** Partidas e vitórias em cada jogo. Falta em quem só jogou antes da 2.0.0. */
+  by?: Partial<Record<PlayId, { played: number; won: number }>>;
 }
 
 export type StatsBook = Record<Id, PlayerStats>;
@@ -25,15 +28,48 @@ export type StatsBook = Record<Id, PlayerStats>;
 export interface HistoryEntry {
   id: string;
   at: number;
-  mode: ModeId;
+  mode: PlayId;
   title: string;
   truth: string;
   winners: string[];
   players: number;
+  /** Nome do grupo salvo que estava na roda. */
+  crew?: string;
 }
 
 const blank = (id: Id): PlayerStats => ({
   id, name: '', avatar: 0, matches: 0, wins: 0, points: 0, asImpostor: 0, impostorWins: 0, caught: 0, wronglyAccused: 0, streak: 0, bestStreak: 0,
+});
+
+/** O que vale em qualquer jogo: presença, vitória, pontos e sequência. */
+function tally(book: StatsBook, p: Player, id: PlayId, won: boolean, contest: boolean, points: number): PlayerStats {
+  const old = book[p.id] ?? blank(p.id);
+  const streak = !contest ? old.streak : won ? old.streak + 1 : 0;
+  const by = old.by?.[id] ?? { played: 0, won: 0 };
+  return {
+    ...old, name: p.name, avatar: p.avatar, matches: old.matches + 1, wins: old.wins + (won ? 1 : 0), points: old.points + points,
+    streak, bestStreak: Math.max(old.bestStreak, streak), by: { ...old.by, [id]: { played: by.played + 1, won: by.won + (won ? 1 : 0) } },
+  };
+}
+
+/** Pontos de placar para jogos com escala própria: o pódio vale 3, 2 e 1. Todos empatados, ninguém pontua. */
+export function podium(ranking: readonly Id[][]): Record<Id, number> {
+  if (ranking.length < 2) return {};
+  return Object.fromEntries(ranking.slice(0, 3).flatMap((ids, i) => (i === ranking.length - 1 ? [] : ids.map((id) => [id, 3 - i]))));
+}
+
+/** Soma um jogo que não é de impostor. Sem disputa, conta só a presença. */
+export function recordGame(book: StatsBook, g: GameState, gains: Record<Id, number>): StatsBook {
+  const next = { ...book };
+  const { winners, bench = [] } = g.outcome!;
+  for (const p of g.players.filter((x) => !bench.includes(x.id))) next[p.id] = tally(book, p, g.game, winners.includes(p.id), winners.length > 0, gains[p.id] ?? 0);
+  return next;
+}
+
+export const gameHistory = (g: GameState, at: number): HistoryEntry => ({
+  id: g.id, at, mode: g.game, title: g.outcome!.title, truth: g.outcome!.truth,
+  winners: g.players.filter((p) => g.outcome!.winners.includes(p.id)).map((p) => p.name),
+  players: g.players.length,
 });
 
 /** Soma uma partida encerrada às estatísticas. */
@@ -45,16 +81,9 @@ export function recordMatch(book: StatsBook, m: Match): StatsBook {
   // Com todos impostores não há mérito nem culpa individual no papel.
   const roleCounts = m.scenario !== 'todos';
   for (const { player, role } of m.seats) {
-    const s = { ...(next[player.id] ?? blank(player.id)), name: player.name, avatar: player.avatar };
     const won = m.outcome.winners.includes(player.id);
+    const s = tally(next, player, m.modeId, won, true, m.outcome.points[player.id] ?? 0);
     const hostile = isHostile(role) && roleCounts;
-    s.matches++;
-    s.points += m.outcome.points[player.id] ?? 0;
-    if (won) {
-      s.wins++;
-      s.streak++;
-      s.bestStreak = Math.max(s.bestStreak, s.streak);
-    } else s.streak = 0;
     if (hostile) {
       s.asImpostor++;
       if (won) s.impostorWins++;

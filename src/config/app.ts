@@ -5,8 +5,8 @@
 export const APP = {
   name: 'Cara de Pau',
   shortName: 'Cara de Pau',
-  tagline: 'Quem mente melhor, ganha.',
-  description: 'Jogos de blefe para a roda inteira com um celular só. Funciona sem internet.',
+  tagline: 'Jogos para a roda inteira, com um celular só.',
+  description: 'Coleção de jogos para amigos: impostor, blefe, dedução e festa, com um celular só. Grátis e sem internet.',
   themeColorDark: '#10262b',
   themeColorLight: '#ffffff',
   /**
@@ -16,5 +16,6 @@ export const APP = {
   storagePrefix: 'cdp',
 } as const;
 
-export const MIN_PLAYERS = 3;
+/** Menor roda que algum jogo aceita. Cada jogo diz o próprio mínimo. */
+export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 24;
