@@ -97,6 +97,9 @@ export const sfx = {
   start: () => [0, 0.12, 0.24, 0.42].forEach((t, i) => (i === 3 ? bell(880, t) : wood(560 + i * 120, t))),
   tick: () => wood(1250, 0, 0.18),
   timeUp: () => [0, 0.18, 0.36].forEach((t) => bell(660, t, 0.22)),
+  /** Acertou e próximo, para quem joga com o celular na testa: um sobe, o outro desce. */
+  hit: () => { bell(784, 0, 0.26); bell(1175, 0.09, 0.26); },
+  next: () => { wood(520, 0, 0.32); wood(340, 0.09, 0.32); },
   spin: () => wood(700 + Math.random() * 500, 0, 0.2),
   /** Alguém duvidou: pancada seca e metal. */
   doubt: () => {

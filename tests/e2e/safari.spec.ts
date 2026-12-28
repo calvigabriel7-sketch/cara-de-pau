@@ -32,12 +32,14 @@ const GAME_CASES: [GameId, number, object][] = [
   ['telefone', 4, { style: 'desenho' }],
   ['verdade', 3, { rounds: 1 }],
   ['amigos', 3, {}],
+  ['quemsou', 3, { time: 30 }],
 ];
 
 GAME_CASES.forEach(([id, players, options], i) => {
   const [width, height] = PHONES[i % 2]!;
   test(`${GAMES[id].name} no WebKit em ${width}x${height}`, async ({ page, url }) => {
     patience(120_000);
+    if (id === 'quemsou') await page.clock.install();
     await page.setViewportSize({ width, height });
     await seed(page, { players, perMode: { [id]: options }, theme: i % 2 ? 'sol' : 'noite', motion: true });
     await openMatch(page, url, GAMES[id].name);

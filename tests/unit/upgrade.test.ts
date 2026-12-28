@@ -10,9 +10,13 @@ import { recordMatch } from '../../src/engine/stats';
 import type { Match } from '../../src/engine/types';
 import { allowedTargets, nextVoter } from '../../src/engine/voting';
 import { runMigrations } from '../../src/store/storage';
-import { MATCH_MIGRATIONS, SETTINGS_MIGRATIONS } from '../../src/store/upgrade';
+import * as quemsou from '../../src/games/quemsou/engine';
+import { card as quemsouCard } from '../../src/games/quemsou/card';
+import { GAME_MIGRATIONS, MATCH_MIGRATIONS, SETTINGS_MIGRATIONS } from '../../src/store/upgrade';
 import device from './fixtures/aparelho-1.1.0.json';
 import old from './fixtures/partidas-1.0.1.json';
+import who from './fixtures/quemsou-2.0.0.json';
+import { checkEnd } from './games-kit';
 import { SOURCE } from './helpers';
 
 const open = (m: unknown) => runMigrations({ match: m }, 1, 3, MATCH_MIGRATIONS).match as Match;
@@ -101,4 +105,32 @@ it('configurações: "Verbal" vira votos no app, e o resto fica como estava', ()
   expect(move({ voting: 'verbal', timer: 60 })).toEqual({ theme: 'sol', shared: { voting: 'contagem', timer: 60 }, perMode: { classico: { format: 'eliminacao' } } });
   expect(move({ voting: 'digital' }).shared).toEqual({ voting: 'digital' });
   expect(runMigrations({ match: null }, 1, 2, MATCH_MIGRATIONS)).toEqual({ match: null });
+});
+
+for (const [name, saved] of Object.entries(who))
+  it(`Quem Sou Eu? da 2.0.0 (${name}) abre sem perder pontos e termina`, () => {
+    let g = runMigrations({ game: saved }, 1, 2, GAME_MIGRATIONS).game as quemsou.QuemSouState;
+    expect(Object.keys(g.options).sort()).toEqual(Object.keys(quemsouCard.defaults).sort());
+    expect(g).toMatchObject({ id: saved.id, order: saved.order, turn: saved.turn, points: saved.points, used: saved.used });
+    if (name === 'relogioJogo') expect(g).toMatchObject({ stage: 'jogo', clock: saved.clock, seen: 3 });
+    if (name === 'perguntasJogo') {
+      // Quem já tinha descoberto não joga de novo.
+      const done = g.order.filter((id) => g.quests[id]!.done);
+      expect(done).toHaveLength(1);
+      expect(g.quests[done[0]!]!.ms).toBeGreaterThan(0);
+      expect(g).toMatchObject({ stage: 'vez', clock: null });
+    }
+    for (let i = 0; g.stage !== 'resultado'; i++) {
+      if (i > 60) throw new Error(`parou em ${g.stage}`);
+      if (g.stage === 'vez') g = quemsou.go(g, 0);
+      else if (g.stage === 'fimVez') g = quemsou.nextUp(g) ? quemsou.go(g, 0) : quemsou.close(g);
+      else g = quemsou.isRace(g) ? quemsou.timeUp(quemsou.hit(g), 0) : quemsou.settle(g, true, 40_000);
+    }
+    checkEnd(g);
+  });
+
+it('os outros jogos abertos na 2.0.0 passam sem mudança', () => {
+  const game = { game: 'duvido', stage: 'apostas', lives: { a: 1 } };
+  expect(runMigrations({ game }, 1, 2, GAME_MIGRATIONS)).toEqual({ game });
+  expect(runMigrations({ game: null }, 1, 2, GAME_MIGRATIONS)).toEqual({ game: null });
 });

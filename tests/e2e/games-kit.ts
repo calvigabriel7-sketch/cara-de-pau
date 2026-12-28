@@ -8,7 +8,7 @@ import { voter as chooser, type EscolhaState } from '../../src/games/escolha/eng
 import type { EuNuncaState } from '../../src/games/eununca/engine';
 import { alive, preyOf, secretOf as wordCard, type ProibidaState } from '../../src/games/proibida/engine';
 import { voter as famer, type ProvavelState } from '../../src/games/provavel/engine';
-import type { QuemSouState } from '../../src/games/quemsou/engine';
+import { isRace, type QuemSouState } from '../../src/games/quemsou/engine';
 import { drawing, holder, phrase, received, type TelefoneState } from '../../src/games/telefone/engine';
 import type { GameState } from '../../src/games/types';
 import type { VerdadeState } from '../../src/games/verdade/engine';
@@ -19,10 +19,10 @@ export const game = async (page: Page) => (await stored<{ game: GameState | null
 export const resumeGame = (page: Page) => page.getByRole('button', { name: 'Continuar', exact: true }).click();
 
 /** Coloca no aparelho um jogo pronto, criado pelo motor. */
-export async function injectGame(page: Page, g: object) {
+export async function injectGame(page: Page, g: object, version = 2) {
   await page.addInitScript((data) => {
     if (!localStorage.getItem('cdp:jogo')) localStorage.setItem('cdp:jogo', data);
-  }, JSON.stringify({ state: { game: g }, version: 1 }));
+  }, JSON.stringify({ state: { game: g }, version }));
 }
 
 const name = (g: GameState, id: string) => g.players.find((p) => p.id === id)!.name;
@@ -115,16 +115,19 @@ const amigos: Driver<AmigosState> = async (page, g, look) => {
   return main(page).click();
 };
 
+/** Leitura do sensor de movimento: 90 é em pé, 0 é a tela para o teto, 180 é para o chão. */
+export const lean = (page: Page, beta: number, gamma = 0) =>
+  page.evaluate(([b, g]) => void window.dispatchEvent(Object.assign(new Event('deviceorientation'), { beta: b, gamma: g })), [beta, gamma]);
+
 const quemsou: Driver<QuemSouState> = async (page, g) => {
   if (g.stage !== 'jogo') return main(page).click();
-  if (g.options.style === 'testa') {
-    if (g.hits.length + g.skipped.length >= 3) return page.clock.fastForward(g.options.time * 1000);
-    return say(page, g.hits.length === 1 && !g.skipped.length ? 'Pular' : 'Acertou').click();
-  }
-  const q = g.quests[g.order[g.turn]!]!;
-  if (q.asked < 2) return say(page, g.log.length % 2 || q.asked ? 'Não' : 'Sim').click();
-  await say(page, 'Deu um palpite').click();
-  return say(page, q.wrong ? 'É isso!' : 'Errou').click();
+  if (!isRace(g)) return say(page, g.turn % 2 ? 'Desistiu' : 'Acertou').click();
+  if (g.seen >= 3) return page.clock.fastForward(g.options.time * 1000);
+  const ok = g.seen !== 1 || g.options.skips < 0;
+  // A primeira pessoa usa os botões; as outras, só o movimento. Com o celular parado, todas tocam.
+  if (g.turn === 0 || g.options.hold === 'parado') return say(page, ok ? 'Acertou' : 'Próximo').click();
+  await lean(page, 90);
+  await lean(page, ok ? 20 : 160);
 };
 
 const proibida: Driver<ProibidaState> = async (page, g, look) => {

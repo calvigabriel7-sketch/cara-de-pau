@@ -2,6 +2,14 @@
 
 Cada versão tem uma lista curta, escrita para quem joga. O próprio app mostra estas linhas depois de atualizar.
 
+## [2.1.0] - 2026-12-28
+
+- Quem Sou Eu? ficou muito mais rápido: com o celular na testa, incline a tela para cima quando acertar e para baixo para ir ao próximo. Ninguém precisa tocar.
+- Uma por pessoa: só o nome na tela, sem marcar sim ou não. Vence quem descobrir mais rápido.
+- Cansou de passar o celular? Deixe ele parado, e quem joga vira de costas.
+- Entre uma pessoa e outra agora é uma tela e um toque só, e dá para corrigir o que foi marcado errado.
+- O nome ocupa a tela toda, inclusive com o celular deitado.
+
 ## [2.0.0] - 2026-12-26
 
 - O Cara de Pau virou uma coleção: são 24 jogos, e dá para ver todos e ler as regras antes de chamar a turma.

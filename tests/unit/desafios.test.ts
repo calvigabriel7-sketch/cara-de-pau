@@ -94,7 +94,7 @@ describe('Palavra Proibida', () => {
 describe('Quem Sou Eu?', () => {
   const make = (n: number, o: Partial<QuemSouOptions> = {}, seed = 1) => quemsou.create(setup<QuemSouOptions>('quemsou', n, o, seed));
 
-  it('contra o relógio: soma acertos, limita os pulos e passa por todos', () => {
+  it('contra o relógio: soma acertos, limita os pulos e emenda uma vez na outra', () => {
     let g = quemsou.go(make(2, { skips: 1, time: 60 }), NOW);
     const seen = [quemsou.shown(g).text];
     g = quemsou.hit(g);
@@ -104,39 +104,68 @@ describe('Quem Sou Eu?', () => {
     expect(quemsou.skip(g)).toBe(g);
     seen.push(quemsou.shown(g).text);
     expect(new Set(seen).size).toBe(3);
-    g = quemsou.nextPlayer(quemsou.timeUp(g));
-    expect(g).toMatchObject({ stage: 'vez', turn: 1 });
-    g = quemsou.nextPlayer(quemsou.timeUp(quemsou.go(g, NOW)));
-    expect(g.outcome!.winners).toEqual([g.order[0]]);
-    expect(make(3, { skips: -1 }).options.skips).toBe(-1);
+    g = quemsou.timeUp(g, NOW);
+    expect(quemsou.thisTurn(g).map((l) => l.text)).toEqual(seen);
+    expect(quemsou.nextUp(g)).toBe(g.order[1]);
+    expect(() => quemsou.close(g)).toThrow(/falta/);
+    // Da tela de fim de vez direto para a próxima pessoa, com o relógio cheio.
+    g = quemsou.go(g, NOW + 5);
+    expect(g).toMatchObject({ stage: 'jogo', turn: 1, seen: 0, clock: { endsAt: NOW + 5 + 60_000 } });
+    expect(quemsou.canSkip(g)).toBe(true);
+    g = quemsou.timeUp(g, NOW);
+    expect(quemsou.nextUp(g)).toBeNull();
+    expect(() => quemsou.go(g, NOW)).toThrow();
+    expect(quemsou.close(g).outcome!.winners).toEqual([g.order[0]]);
     expect(quemsou.canSkip(quemsou.go(make(3, { skips: -1 }), NOW))).toBe(false);
   });
 
-  it('só perguntas: a vez passa conforme a regra, e menos perguntas valem mais', () => {
-    const at = (o: Partial<QuemSouOptions>) => quemsou.go(make(3, { style: 'perguntas', ...o }), NOW);
-    expect(quemsou.asked(at({ pass: 'nao' }), true).stage).toBe('jogo');
-    expect(quemsou.asked(at({ pass: 'nao' }), false)).toMatchObject({ stage: 'vez', turn: 1 });
-    expect(quemsou.asked(at({ pass: 'sempre' }), true).turn).toBe(1);
-    expect(quemsou.asked(at({ pass: 'fim' }), false).stage).toBe('jogo');
-    let g = at({ pass: 'fim' });
-    for (let i = 0; i < 4; i++) g = quemsou.asked(g, true);
+  it('fim da vez: dá para corrigir o que foi marcado e aceitar a do apito, só na própria vez', () => {
+    let g = quemsou.timeUp(quemsou.skip(quemsou.hit(quemsou.go(make(2), NOW))), NOW);
     const who = quemsou.current(g);
-    g = quemsou.tried(g, true);
-    expect(g.points[who]).toBe(17);
-    expect(quemsou.current(g)).not.toBe(who);
+    expect([quemsou.hits(g), g.points[who]]).toEqual([1, 1]);
+    g = quemsou.fix(quemsou.fix(g, 1), 2);
+    expect([quemsou.hits(g), g.points[who]]).toEqual([3, 3]);
+    g = quemsou.fix(g, 0);
+    expect([quemsou.hits(g), g.points[who]]).toEqual([2, 2]);
+    expect(() => quemsou.fix(g, 3)).toThrow();
+    expect(() => quemsou.fix(g, -1)).toThrow();
+    g = quemsou.go(g, NOW);
+    expect(() => quemsou.fix(g, 0)).toThrow(/etapa/);
+    g = quemsou.fix(quemsou.timeUp(g, NOW), 0);
+    expect(g.log.map((l) => l.ok)).toEqual([false, true, true, true]);
+    expect(g.points).toEqual({ [who]: 2, [quemsou.current(g)]: 1 });
   });
 
-  it('limite de perguntas e de palpites', () => {
-    let g = quemsou.go(make(2, { style: 'perguntas', pass: 'fim', limit: 10, tries: 1 }), NOW);
-    for (let i = 0; i < 10; i++) g = quemsou.asked(g, false);
-    expect(quemsou.left(g)).toBe(0);
-    expect(g.stage).toBe('jogo');
-    expect(() => quemsou.asked(g, true)).toThrow();
+  it('uma por pessoa: cada um joga uma vez só, e quem descobre antes ganha mais', () => {
+    let g = make(4, { style: 'perguntas', cap: 180 });
+    const spent: [number, boolean][] = [[50_000, true], [20_000, true], [400_000, true], [30_000, false]];
+    const order: Id[] = [];
+    for (const [ms, ok] of spent) {
+      g = quemsou.go(g, NOW);
+      order.push(quemsou.current(g));
+      g = quemsou.settle(g, ok, NOW + ms);
+    }
+    expect(order).toEqual(g.order);
+    // O celular pode ter ficado bloqueado: o tempo nunca passa do limite.
+    expect(order.map((id) => g.quests[id]!.ms)).toEqual([50_000, 20_000, 180_000, 30_000]);
+    g = quemsou.close(g);
+    expect(order.map((id) => g.points[id])).toEqual([2, 3, 1, 0]);
+    expect(g.outcome).toMatchObject({ winners: [order[1]], truth: '3 de 4 se descobriram' });
+    expect(g.outcome!.reason).toMatch(/descobriu em 20 segundos\.$/);
+    expect(quemsou.howLong(72_400)).toBe('1 min 12 s');
+    expect(quemsou.howLong(120_000)).toBe('2 min');
+    expect(quemsou.howLong(1000)).toBe('1 segundo');
+  });
+
+  it('uma por pessoa: tempo esgotado conta como não descobriu, e a roda pode corrigir', () => {
+    let g = quemsou.timeUp(quemsou.go(make(2, { style: 'perguntas', cap: 60 }), NOW), NOW + 60_000);
     const who = quemsou.current(g);
-    g = quemsou.tried(g, false);
-    expect(g.quests[who]!.done).toBe('desistiu');
-    g = quemsou.surrender(quemsou.go(g, NOW));
+    expect(g.quests[who]).toMatchObject({ done: 'desistiu', ms: 60_000 });
+    g = quemsou.fix(g);
+    expect(g.quests[who]!.done).toBe('acertou');
+    g = quemsou.close(quemsou.settle(quemsou.go(quemsou.fix(g), NOW), false, NOW + 9000));
     expect(g.outcome).toMatchObject({ winners: [], title: 'Crise de identidade' });
+    expect(quemsou.go(make(2, { style: 'perguntas', cap: 0 }), NOW).clock).toBeNull();
   });
 
   it('com gente da roda, ninguém recebe a si mesmo', () => {
@@ -289,10 +318,11 @@ describe('partidas inteiras com regras sorteadas', () => {
         must(i < 20_000, 'sem fim');
         const stage = g.stage;
         if (g.stage === 'vez') g = quemsou.go(g, NOW);
-        else if (g.stage === 'fimVez') g = quemsou.nextPlayer(g);
-        else if (g.options.style === 'testa') g = r() < 0.1 ? quemsou.timeUp(g) : r() < 0.3 ? quemsou.skip(g) : quemsou.hit(g);
-        else if (quemsou.left(g) === 0 || r() < 0.12) g = quemsou.tried(g, r() < 0.5);
-        else g = r() < 0.02 ? quemsou.surrender(g) : quemsou.asked(g, r() < 0.5);
+        else if (g.stage === 'fimVez') {
+          if (r() < 0.2) g = quemsou.fix(g, 0);
+          g = quemsou.nextUp(g) ? quemsou.go(g, NOW) : quemsou.close(g);
+        } else if (quemsou.isRace(g)) g = r() < 0.1 ? quemsou.timeUp(g, NOW) : r() < 0.3 ? quemsou.skip(g) : quemsou.hit(g);
+        else g = r() < 0.1 ? quemsou.timeUp(g, NOW + 600_000) : quemsou.settle(g, r() < 0.7, NOW + Math.floor(r() * 300_000));
         if (g.stage !== stage) g = resaved(g);
       }
       checkEnd(g);

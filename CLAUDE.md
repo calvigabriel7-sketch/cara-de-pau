@@ -90,6 +90,8 @@ Etapas dos modos de impostor (`Stage`): `regras`, `revelacao`, `registro`, `mura
 
 **Cidade Dorme.** Proteção vale antes do ataque. A cidade vence sem infiltrados; os infiltrados, ao igualar o resto. Papel que já saiu continua sendo chamado pelo narrador, para ninguém deduzir. As combinações de papéis possíveis saem de `roles.ts`.
 
+**Quem Sou Eu?** O que a roda responde em voz alta não passa pela tela: nada de contar perguntas. Contra o relógio, inclinar a tela para cima vale acerto e para baixo, próximo (`ui/game/tilt.ts`); os botões continuam sempre ali, porque o sensor pode faltar ou ser negado. No iPhone o acesso é pedido no toque em "Valendo", e só funciona se `allowTilt()` for a primeira coisa que o toque chama. Entre uma vez e outra é uma tela só. O nome cresce até o limite do cartão, em pé ou deitado.
+
 **Festa sem pressão.** Beber nunca é regra, e toda pergunta ou desafio pode ser pulado sem castigo. Nada perigoso, humilhante ou que envolva alguém sem que a pessoa tope. Há teste procurando esses termos.
 
 **Sem rede.** Nenhuma fonte, imagem, script ou medição externa. Há teste para isso.
@@ -98,7 +100,7 @@ Etapas dos modos de impostor (`Stage`): `regras`, `revelacao`, `registro`, `mura
 
 Chaves `cdp:partida` (modos de impostor), `cdp:jogo` (outros jogos), `cdp:historico` (sessão, estatísticas, campeonatos, turmas), `cdp:turma`, `cdp:ajustes`, `cdp:categorias` e `cdp:proprios` (o que a turma escreveu para os jogos). O prefixo `cdp` **nunca** muda, nem se o jogo trocar de nome.
 
-As migrações da partida e dos ajustes ficam em `src/store/upgrade.ts`; `tests/unit/upgrade.test.ts` abre dados reais da 1.0.1 e da 1.1.0 (`fixtures/`) e joga até o fim.
+As migrações da partida, dos outros jogos e dos ajustes ficam em `src/store/upgrade.ts`; `tests/unit/upgrade.test.ts` abre dados reais das versões anteriores (`fixtures/`) e joga até o fim. Mudou o estado de um jogo já publicado? Guarde partidas da versão antiga em `fixtures/` antes de mexer no motor.
 
 Cada jogo guarda as próprias escolhas em `perMode[id]`, só com o que foi mudado. Voltar ao padrão apaga essa entrada e mais nada.
 
@@ -178,5 +180,6 @@ O build já é relativo e sem servidor. Com Capacitor: `npx cap init`, `webDir: 
 ## Limites conhecidos
 
 - iPhone não vibra em páginas web.
+- O gesto de inclinar foi testado com o sensor simulado, não em aparelho.
 - O Safari pode apagar os dados de um site não instalado depois de cerca de 7 dias de uso sem visitá-lo. Instalado na tela de início, não.
 - Testes de iPhone aqui usam o WebKit do Playwright, não um aparelho.

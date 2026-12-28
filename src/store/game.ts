@@ -8,6 +8,7 @@ import { useRecords } from './records';
 import { currentCrew, useRoster } from './roster';
 import { gameOptions, useSettings } from './settings';
 import { persisted } from './storage';
+import { GAME_MIGRATIONS } from './upgrade';
 
 interface GameData {
   game: GameState | null;
@@ -62,6 +63,6 @@ export const useGame = create<GameStore>()(
       },
       quit: () => set({ game: null }),
     }),
-    persisted<GameStore, GameData>('jogo', 1, {}, (s) => ({ game: s.game })),
+    persisted<GameStore, GameData>('jogo', 2, GAME_MIGRATIONS, (s) => ({ game: s.game })),
   ),
 );

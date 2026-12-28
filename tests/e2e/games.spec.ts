@@ -30,7 +30,8 @@ const CASES: Case[] = [
   { id: 'amigos', players: 4, size: COMMON },
   { id: 'amigos', players: 5, size: SMALL, theme: 'sol', options: { answers: 'voz' }, tag: 'voz' },
   { id: 'quemsou', players: 3, size: COMMON },
-  { id: 'quemsou', players: 4, size: SMALL, theme: 'sol', options: { style: 'perguntas' }, tag: 'perguntas' },
+  { id: 'quemsou', players: 4, size: SMALL, theme: 'sol', options: { style: 'perguntas' }, tag: 'uma-por-pessoa' },
+  { id: 'quemsou', players: 12, size: SMALL, options: { hold: 'parado', time: 30, skips: -1 }, tag: 'parado' },
   { id: 'proibida', players: 4, size: COMMON },
   { id: 'proibida', players: 5, size: SMALL, theme: 'sol', options: { style: 'propria', words: 2 }, tag: 'propria' },
   { id: 'telefone', players: 4, size: COMMON },
@@ -47,8 +48,8 @@ for (const c of CASES) {
     await expect.poll(async () => (await game(page))?.game).toBe(c.id);
     let n = 0;
     const end = await playGame(page, async (where) => {
-      // Com o relógio de teste, a entrada da tela só anda quando ele anda.
-      if (c.id === 'quemsou') await page.clock.runFor(700);
+      // O relógio de teste corre à frente do das animações, que ficariam paradas no começo.
+      if (c.id === 'quemsou') await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
       await page.screenshot({ path: `${SHOTS}/jogo-${c.id}${c.tag ? `-${c.tag}` : ''}-${String(n++).padStart(2, '0')}-${where}.png` });
     });
 

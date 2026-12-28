@@ -2,20 +2,20 @@ import { difficulty, packs, type Level } from '../common-options';
 import { OWN_PACK, type GameCard } from '../types';
 
 export interface QuemSouOptions {
-  /** testa: contra o relógio, acertando várias. perguntas: uma identidade por pessoa, só sim ou não. */
+  /** testa: contra o relógio, acertando várias. perguntas: uma identidade por pessoa, até descobrir. */
   style: 'testa' | 'perguntas';
+  /** testa: o celular vai com quem joga. parado: fica num lugar só, e quem joga vira de costas. */
+  hold: 'testa' | 'parado';
+  /** Inclinar a tela para cima vale acerto; para baixo, próximo. */
+  tilt: boolean;
   packs: string[];
   difficulty: Level;
   time: number;
   laps: number;
   /** Quantas dá para pular por vez; 0 = quantas quiser. */
   skips: number;
-  /** Perguntas por pessoa; 0 = sem limite. */
-  limit: number;
-  /** Palpites errados permitidos; 0 = sem limite. */
-  tries: number;
-  /** Quando a vez passa para o próximo. */
-  pass: 'nao' | 'sempre' | 'fim';
+  /** Tempo para descobrir a única identidade, em segundos; 0 = sem limite. */
+  cap: number;
   shuffleOrder: boolean;
 }
 
@@ -31,29 +31,29 @@ export const card: GameCard<QuemSouOptions> = {
   paper: 'amarelo',
   min: 2,
   max: 24,
-  minutes: [10, 25],
+  minutes: [5, 20],
   steps: [
-    'Encoste o celular na testa, com a tela virada para a roda.',
-    'A roda vê quem você é. Você, não.',
-    'Contra o relógio: a roda dá dicas e você tenta acertar o máximo que der.',
-    'Só perguntas: você pergunta, a roda responde sim ou não, até você descobrir.',
+    'Celular na testa, com a tela para a roda. Todos veem quem você é, menos você.',
+    'Contra o relógio: a roda dá dicas. Acertou, incline a tela para cima. Para trocar, para baixo.',
+    'Uma por pessoa: pergunte em voz alta até descobrir. A roda só diz sim ou não.',
+    'Sem querer passar o celular? Deixem ele parado, e quem joga vira de costas.',
   ],
-  win: 'Contra o relógio, vence quem acertar mais. Só com perguntas, vence quem descobrir com menos.',
-  score: 'Contra o relógio, 1 ponto por acerto. Só com perguntas, quanto menos perguntas, mais pontos.',
+  win: 'Contra o relógio, vence quem acertar mais. Com uma por pessoa, vence quem descobrir mais rápido.',
+  score: 'Contra o relógio, 1 ponto por acerto. Com uma por pessoa, quanto antes descobrir, mais pontos.',
   options: {
-    style: { group: 'especiais', label: 'Como jogar', control: { type: 'choice', choices: [['testa', 'Contra o relógio'], ['perguntas', 'Só perguntas']] } },
+    style: { group: 'especiais', label: 'Como jogar', control: { type: 'choice', choices: [['testa', 'Contra o relógio'], ['perguntas', 'Uma por pessoa']] } },
+    hold: { group: 'especiais', label: 'Onde fica o celular', help: 'Parado, ninguém passa: quem joga vira de costas e a roda toca na tela.', control: { type: 'choice', choices: [['testa', 'Na testa'], ['parado', 'Parado']] } },
+    tilt: { group: 'especiais', label: 'Inclinar para responder', help: 'Tela para cima, acertou. Tela para baixo, próximo.', control: { type: 'toggle' }, when: (o) => o.style === 'testa' && o.hold === 'testa' },
     packs: packs(),
     difficulty: difficulty(),
     time: { group: 'tempo', label: 'Tempo por pessoa', control: { type: 'duration', presets: [30, 60, 90, 120], max: 300 }, when: (o) => o.style === 'testa' },
     laps: { group: 'tempo', label: 'Voltas na roda', control: { type: 'stepper', min: 1, max: 5 }, when: (o) => o.style === 'testa' },
     skips: { group: 'especiais', label: 'Pular identidade', control: { type: 'choice', choices: [[0, 'À vontade'], [1, '1 por vez'], [3, '3 por vez'], [-1, 'Não pode']] }, when: (o) => o.style === 'testa' },
-    pass: { group: 'tempo', label: 'A vez passa', control: { type: 'choice', choices: [['nao', 'Quando ouvir um não'], ['sempre', 'A cada pergunta'], ['fim', 'Só quando descobrir']] }, when: (o) => o.style === 'perguntas' },
-    limit: { group: 'especiais', label: 'Limite de perguntas', control: { type: 'choice', choices: [[0, 'Sem limite'], [10, '10'], [20, '20'], [30, '30']] }, when: (o) => o.style === 'perguntas' },
-    tries: { group: 'especiais', label: 'Palpites errados', control: { type: 'choice', choices: [[0, 'À vontade'], [1, '1'], [3, '3'], [5, '5']] }, when: (o) => o.style === 'perguntas' },
+    cap: { group: 'tempo', label: 'Tempo para descobrir', control: { type: 'duration', presets: [0, 60, 120, 180], max: 600 }, when: (o) => o.style === 'perguntas' },
     shuffleOrder: { group: 'tempo', label: 'Ordem sorteada', help: 'Desligado, a vez segue a ordem da roda.', control: { type: 'toggle' } },
   },
-  quick: ['style', 'packs', 'time', 'pass', 'difficulty'],
-  defaults: { style: 'testa', packs: ['celebridades', 'personagens', 'animais', 'profissoes', 'objetos', 'memes', 'brasil', OWN_PACK], difficulty: 'misturado', time: 60, laps: 1, skips: 0, limit: 20, tries: 3, pass: 'nao', shuffleOrder: false },
+  quick: ['style', 'hold', 'time', 'cap', 'packs', 'difficulty'],
+  defaults: { style: 'testa', hold: 'testa', tilt: true, packs: ['celebridades', 'personagens', 'animais', 'profissoes', 'objetos', 'memes', 'brasil', OWN_PACK], difficulty: 'misturado', time: 60, laps: 1, skips: 0, cap: 180, shuffleOrder: false },
   presets: [],
   packs: PACKS,
   custom: [{ id: 'identidade', name: 'Identidades', placeholder: 'o vizinho do 302', help: 'Uma por linha: gente, bicho, coisa ou personagem que a turma conheça.' }],

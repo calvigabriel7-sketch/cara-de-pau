@@ -97,9 +97,12 @@ export const Lives = ({ left, total }: { left: number; total: number }) => (
   <span className="lives" role="img" aria-label={`${left} de ${total} vidas`}>{Array.from({ length: total }, (_, i) => <i key={i} className={i < left ? 'on' : ''} />)}</span>
 );
 
-/** Contagem de entrada: três, dois, um. Com animações desligadas, um instante só. */
-export function Countdown({ from = 3, text, onDone }: { from?: number; text: string; onDone: () => void }) {
-  const calm = !useSettings((s) => s.motion);
+/**
+ * Contagem de entrada: três, dois, um. Com animações desligadas, um instante só, a não ser que a
+ * pessoa precise desse tempo para se ajeitar (`needed`).
+ */
+export function Countdown({ from = 3, text, needed = false, onDone }: { from?: number; text: string; needed?: boolean; onDone: () => void }) {
+  const calm = !useSettings((s) => s.motion) && !needed;
   const [n, setN] = useState(calm ? 1 : from);
   useEffect(() => {
     sfx.tick();

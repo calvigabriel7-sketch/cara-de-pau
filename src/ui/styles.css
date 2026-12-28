@@ -712,12 +712,17 @@ textarea.field { min-height: 120px; resize: none; line-height: 1.4; }
 
 /* Quem Sou Eu? */
 .badge { flex: 1; min-height: 0; display: grid; place-items: center; padding: 18px; background: var(--paper); color: var(--ink); clip-path: var(--cut-1); text-align: center; }
-.badge b { font: 900 3rem/0.88 var(--display); text-wrap: balance; overflow-wrap: anywhere; }
-.badge b.xl { font-size: clamp(4rem, 24vw, 8rem); }
-.badge b.lg { font-size: clamp(3rem, 16.5vw, 5.6rem); }
-.badge b.md { font-size: clamp(2.2rem, 11.5vw, 4rem); }
+.badge b { display: block; justify-self: stretch; font: 900 3rem/0.92 var(--display); text-wrap: balance; }
 .body.fit:has(.badge) { gap: 12px; }
 .race .btn { min-height: 104px; }
+.answered { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: var(--verde); color: var(--ink); pointer-events: none; }
+.answered.baixo { background: var(--laranja); }
+.answered b { font: 900 clamp(3.4rem, 19vw, 6.5rem)/0.9 var(--display); }
+.next-up { font-size: 1.15rem; }
+.next-up b { font: 900 1.5rem/1 var(--display); }
+.ticks.words button { grid-template-columns: 22px 1fr; min-height: 52px; padding: 8px 12px; }
+.ticks.words .icon { width: 22px; height: 22px; }
+.ticks.words b { font-size: 1.12rem; }
 
 /* Conhece Teus Amigos? */
 .answers-grid { display: grid; gap: 9px; }
@@ -812,3 +817,18 @@ textarea.field { min-height: 120px; resize: none; line-height: 1.4; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 [data-calm] .cover { transition: none; }
+
+/* Celular deitado na testa: o nome ocupa a altura toda, e os botões vão para o lado. */
+@media (orientation: landscape) and (max-height: 460px) {
+  .app:has(.foot .race) { max-width: none; }
+  .screen:has(> .foot .race) { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(156px, 24vw, 210px); overflow: hidden; }
+  .screen:has(> .foot .race) > .foot { grid-area: 1 / 2 / 3 / 3; padding: 12px calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) 0; }
+  .screen:has(> .foot .race) > .body { padding-bottom: calc(12px + var(--safe-b)); overflow: hidden; }
+  .row.race { grid-auto-flow: row; grid-auto-columns: 1fr; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 100%; }
+  .row.race .btn { min-height: 0; height: 100%; min-width: 0; padding-inline: 8px; }
+  .badge { padding: 8px 14px; }
+  .body.fit:has(.badge) { gap: 8px; }
+  .body.fit:has(.badge) .big-clock { grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+  .body.fit:has(.badge) .big-clock .num { font-size: 2.4rem; min-width: 2ch; }
+  .body.fit:has(.badge) > .muted { display: none; }
+}

@@ -67,3 +67,27 @@ export const SETTINGS_MIGRATIONS: Migrations = {
     return { ...old, ...(categories && { categories }), perMode: next };
   },
 };
+
+interface OldQuest { who: unknown; asked: number; done: null | 'acertou' | 'desistiu' }
+
+/**
+ * Quem Sou Eu? até a 2.0.0: contava perguntas, e a vez rodava a cada resposta. Quem já descobriu
+ * mantém a colocação, com uns 15 segundos por pergunta; quem não descobriu recomeça a vez.
+ */
+function upgradeQuemSou({ hits = [], skipped = [], quests = {}, ...g }: Data): Data {
+  const { limit: _, tries: __, pass: ___, ...options } = g.options as Data;
+  const race = options.style === 'testa';
+  return {
+    ...g, startedAt: null, seen: (hits as string[]).length + (skipped as string[]).length,
+    options: { ...options, hold: 'testa', tilt: true, cap: 0 },
+    quests: Object.fromEntries(Object.entries(quests as Record<Id, OldQuest>).map(([id, q]) => [id, { who: q.who, ms: q.done ? Math.max(1, q.asked) * 15_000 : 0, done: q.done }])),
+    ...(!race && g.stage === 'jogo' && { stage: 'vez' }),
+  };
+}
+
+export const GAME_MIGRATIONS: Migrations = {
+  2: (old) => {
+    const g = old.game as Data | null;
+    return g?.game === 'quemsou' && 'hits' in g ? { ...old, game: upgradeQuemSou(g) } : old;
+  },
+};
