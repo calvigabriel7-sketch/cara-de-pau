@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { sfx } from '../../audio/sounds';
 import { OPTION_GROUPS, type OptionMeta, type OptionValue, type Preset } from '../../engine/option-types';
-import type { PackInfo } from '../../games/types';
-import { Btn, Choice, Stepper, Switch } from './basics';
+import { OWN_PACK, type PackInfo } from '../../games/types';
+import { Btn, Choice, Sheet, Stepper, Switch } from './basics';
 import { Icon } from './Icon';
 
 const seconds = (s: number) => (s === 0 ? 'Sem tempo' : s < 60 ? `${s} s` : s % 60 === 0 ? `${s / 60} min` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
@@ -21,7 +21,7 @@ export interface OptionsProps {
   defaults: Values;
   players: number;
   presets: Preset<Loose>[];
-  packs?: { list: PackInfo[]; own: number; onOwn: () => void };
+  packs?: { list: PackInfo[]; own: number; onOwn: () => void; /** Categorias que a turma criou, quando o jogo as separa. */ mine?: { id: string; name: string; count: number }[] };
   onChange: (key: string, v: OptionValue) => void;
   /** Aplica um conjunto pronto, sem mexer no que ele não menciona. */
   onPreset: (patch: Values) => void;
@@ -97,6 +97,8 @@ function Option({ k, metas, value: options, players, packs, onChange }: OptionsP
 
   if (c.type === 'choice') return <div className="opt">{label}<Choice value={options[k] as string | number | boolean} choices={c.choices} label={meta.label} onChange={set} /></div>;
 
+  if (c.type === 'packs' && packs && packs.list.length > MANY) return <PackRow label={meta.label} packs={packs} value={options[k] as string[]} onChange={set} />;
+
   const value = options[k] as string[];
   const items: [string, string][] = c.type === 'multi' ? c.choices : (packs?.list ?? []).map((x) => [x.id, x.name]);
   const known = c.type === 'packs' && packs ? [...items.map(([v]) => v), ...(packs.own ? ['proprios'] : [])] : items.map(([v]) => v);
@@ -119,6 +121,56 @@ function Option({ k, metas, value: options, players, packs, onChange }: OptionsP
         {c.type === 'packs' && packs && packs.own > 0 && <button type="button" className="pick" aria-pressed={value.includes('proprios')} onClick={() => toggle('proprios')}>Da turma<span className="n">{packs.own}</span></button>}
       </div>
       {c.type === 'packs' && packs && <button type="button" className="link left" onClick={() => (sfx.tap(), packs.onOwn())}>{packs.own ? 'Editar as da turma' : 'Escrever as suas'}</button>}
+    </div>
+  );
+}
+
+/** Com mais categorias do que isso, a lista vai para uma folha à parte. */
+const MANY = 12;
+
+/** Muitas categorias: uma linha com o resumo, que abre a lista inteira. */
+function PackRow({ label, packs, value, onChange }: { label: string; packs: NonNullable<OptionsProps['packs']>; value: string[]; onChange: (v: string[]) => void }) {
+  const [open, setOpen] = useState(false);
+  // Na folha dá para desmarcar tudo e escolher do zero; só vale quando sobra alguma.
+  const [draft, setDraft] = useState<string[]>([]);
+  const mine = packs.mine ?? [];
+  const list = [...packs.list, ...mine];
+  const has = (v: string[], id: string) => v.includes(id) || (v.includes(OWN_PACK) && mine.some((m) => m.id === id));
+  const on = (v: string[]) => list.filter((p) => has(v, p.id));
+  const now = on(value);
+  const mark = (next: string[]) => {
+    // Todas as da turma marcadas viram uma marca só: as que forem criadas depois entram junto.
+    const all = mine.every((m) => next.includes(m.id));
+    const kept = [...next.filter((id) => !mine.some((m) => m.id === id)), ...(all ? [OWN_PACK] : mine.filter((m) => next.includes(m.id)).map((m) => m.id))];
+    setDraft(kept);
+    if (on(kept).length) onChange(kept);
+  };
+  const ids = (v: string[]) => on(v).map((p) => p.id);
+  const toggle = (id: string) => { const was = ids(draft); sfx.toggle(!was.includes(id)); mark(was.includes(id) ? was.filter((x) => x !== id) : [...was, id]); };
+  const chosen = ids(draft);
+  const chips = (items: { id: string; name: string; count?: number }[], title: string) => (
+    <div className="choice" role="group" aria-label={title}>
+      {items.map((p) => <button key={p.id} type="button" className="pick" aria-pressed={chosen.includes(p.id)} onClick={() => toggle(p.id)}>{p.name}{p.count !== undefined && <span className="n">{p.count}</span>}</button>)}
+    </div>
+  );
+  return (
+    <div className="opt">
+      <button type="button" className="item" style={{ borderBottom: 0, minHeight: 48 }} onClick={() => (sfx.tap(), setDraft(value), setOpen(true))}>
+        <span><b className="lbl">{label}</b><span className="s">{now.length === list.length ? `Todas as ${list.length}` : now.length <= 3 ? now.map((p) => p.name).join(', ') : `${now.length} de ${list.length}`}</span></span>
+        <Icon name="seta" className="chev" />
+      </button>
+      {open && (
+        <Sheet title={label} onClose={() => setOpen(false)}>
+          <div className="row">
+            <Btn kind="line" size="slim" quiet disabled={chosen.length === list.length} onClick={() => (sfx.toggle(true), mark(list.map((p) => p.id)))}>Marcar todas</Btn>
+            <Btn kind="line" size="slim" quiet disabled={chosen.length === 0} onClick={() => (sfx.toggle(false), mark([]))}>Limpar</Btn>
+          </div>
+          {chips(packs.list, label)}
+          {mine.length > 0 && <><h3>Da turma</h3>{chips(mine, 'Da turma')}</>}
+          <button type="button" className="link left" onClick={() => (sfx.tap(), packs.onOwn())}>{packs.own ? 'Editar as da turma' : 'Escrever as suas'}</button>
+          <Btn disabled={chosen.length === 0} onClick={() => setOpen(false)}>{chosen.length === 0 ? 'Marque pelo menos uma' : 'Pronto'}</Btn>
+        </Sheet>
+      )}
     </div>
   );
 }

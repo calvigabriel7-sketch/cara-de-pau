@@ -1,8 +1,8 @@
 import { listing } from '../../games/catalog';
 import type { PlayId } from '../../games/types';
 
-export function Rules({ id }: { id: PlayId }) {
-  const m = listing(id);
+export function Rules({ id, variant }: { id: PlayId; variant?: string | undefined }) {
+  const m = listing(id, variant);
   return (
     <>
       <ol className="steps">{m.steps.map((s) => <li key={s}>{s}</li>)}</ol>

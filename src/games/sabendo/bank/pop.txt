@@ -1,0 +1,84 @@
+> pop
+f|Que super-herói foi picado por uma aranha?|Homem-Aranha|Batman|Superman|Hulk|O nome dele é Peter Parker.
+f|De que cor o Hulk fica quando está com raiva?|Verde|Vermelho|Azul|Roxo|Existe também um Hulk vermelho nos quadrinhos.
+f|Que mineral enfraquece o Superman?|Kriptonita|Vibranium|Adamantium|Diamante|Ela vem do planeta natal dele, Krypton.
+f|Que heroína usa um laço mágico e braceletes?|Mulher-Maravilha|Viúva Negra|Supergirl|Tempestade|O laço obriga a dizer a verdade.
+f|Que martelo o Thor usa?|Mjolnir|Excalibur|Stormbreaker|Gungnir|Só quem é digno consegue levantá-lo.
+f|Quem é o parceiro clássico do Batman?|Robin|Flash|Ciborgue|Arqueiro Verde|O primeiro foi Dick Grayson.
+f|Qual boneca tem um namorado chamado Ken?|Barbie|Susi|Polly|Monster High|O nome completo dela é Barbara Millicent Roberts.
+m|Em "Star Trek", que povo diz "vida longa e próspera"?|Vulcanos|Klingons|Romulanos|Ferengis|O gesto de mão foi criado por Leonard Nimoy.
+f|Qual é o nome da escola de magia de Harry Potter?|Hogwarts|Nárnia|Beauxbatons|Durmstrang|As outras duas escolas aparecem no quarto livro.
+f|Que mestre verde e pequeno fala com as palavras trocadas de ordem?|Yoda|Chewbacca|Jabba|Grogu|Ele treina Luke Skywalker.
+f|Que arma os Jedi usam?|Sabre de luz|Arco e flecha|Pistola de água|Martelo|A cor vem do cristal dentro dele.
+f|Que banda tem como símbolo uma boca vermelha com a língua para fora?|Rolling Stones|Kiss|Ramones|Metallica|O desenho é de John Pasche.
+f|Qual é a cor do Smurf?|Azul|Verde|Amarelo|Vermelho|O vilão deles é o Gargamel.
+f|Que gato laranja e preguiçoso ama lasanha?|Garfield|Frajola|Tom|Félix|O dono se chama Jon.
+f|Qual é o nome do cachorro do Charlie Brown?|Snoopy|Pluto|Bidu|Ideiafix|Bidu é o cachorro do Franjinha.
+f|Que marinheiro fica forte comendo espinafre?|Popeye|Brutus|Capitão Haddock|Gancho|A namorada dele é a Olívia Palito.
+f|Em que cor Marilyn usou o vestido famoso que voa sobre a grade do metrô?|Branco|Vermelho|Preto|Azul|A cena é de "O Pecado Mora ao Lado".
+f|Que personagem da Turma da Mônica não gosta de tomar banho?|Cascão|Cebolinha|Magali|Chico Bento|A Magali é a que mais come.
+f|Que cor é o cabelo de Goku quando vira Super Sayajin?|Loiro|Azul|Vermelho|Branco|O azul aparece em uma transformação posterior.
+f|Que casa de Hogwarts tem um leão como símbolo?|Grifinória|Sonserina|Corvinal|Lufa-Lufa|A Sonserina tem uma serpente.
+f|Que carro dos super-heróis fica guardado em uma caverna?|Batmóvel|Aranhamóvel|Máquina do Mistério|Mach 5|O Mach 5 é do Speed Racer.
+f|Quem é o arqui-inimigo de cabelo verde do Batman?|Coringa|Pinguim|Charada|Duas-Caras|Ele estreou nos quadrinhos em 1940.
+f|O que é cosplay?|Vestir-se como um personagem|Colecionar selos|Jogar on-line|Dublar filmes|A palavra junta "costume" e "play".
+m|De que país fictício é o Pantera Negra?|Wakanda|Genosha|Latvéria|Zamunda|Latvéria é a terra do Doutor Destino.
+m|Quantas Joias do Infinito existem nos filmes da Marvel?|6|5|7|8|Thanos usa uma manopla para reuni-las.
+m|Qual é o nome civil do Superman?|Clark Kent|Bruce Wayne|Barry Allen|Hal Jordan|Barry Allen é o Flash.
+m|Em que jornal Clark Kent trabalha?|Planeta Diário|Clarim Diário|New York Times|Gazeta de Gotham|Peter Parker vende fotos ao Clarim Diário.
+m|Quem criou o Homem-Aranha com Steve Ditko?|Stan Lee|Bob Kane|Jerry Siegel|Will Eisner|Bob Kane e Bill Finger criaram o Batman.
+m|De que material são as garras do Wolverine?|Adamantium|Vibranium|Titânio|Mithril|O osso por baixo é natural dele.
+m|Qual é o nome do líder dos X-Men na cadeira de rodas?|Professor Xavier|Magneto|Ciclope|Fera|Ele lê mentes.
+m|Que grupo de k-pop lançou "Dynamite"?|BTS|EXO|Stray Kids|Seventeen|A música é de 2020, toda em inglês.
+m|Que grupo feminino de k-pop lançou "DDU-DU DDU-DU"?|Blackpink|Twice|Red Velvet|Itzy|As integrantes são Jisoo, Jennie, Rosé e Lisa.
+m|Em que cidade acontece a Comic-Con mais famosa do mundo?|San Diego|Nova York|Los Angeles|Chicago|Ela começou pequena, em 1970.
+m|Em "O Senhor dos Anéis", que criatura chama o anel de "meu precioso"?|Gollum|Sauron|Gimli|Saruman|O nome antigo dele era Sméagol.
+m|Quem escreveu "O Senhor dos Anéis"?|J. R. R. Tolkien|C. S. Lewis|George R. R. Martin|Terry Pratchett|C. S. Lewis escreveu "As Crônicas de Nárnia".
+m|Qual é o sobrenome de Katniss, de "Jogos Vorazes"?|Everdeen|Mellark|Hawthorne|Snow|Ela é do Distrito 12.
+m|Em "Crepúsculo", qual é o sobrenome da família de vampiros de Edward?|Cullen|Volturi|Black|Swan|Swan é o sobrenome de Bella.
+m|Que artista pop lançou a coreografia do "Moonwalk" na TV em 1983?|Michael Jackson|Prince|MC Hammer|Usher|Foi na apresentação de "Billie Jean".
+m|Em que evento esportivo há um famoso show do intervalo nos Estados Unidos?|Super Bowl|NBA Finals|World Series|US Open|É a final do futebol americano.
+m|De que filme é a música "Let It Go"?|Frozen|Moana|Valente|Enrolados|No Brasil, ela se chama "Livre Estou".
+m|Que cor de roupa muita gente usou no cinema para ver "Barbie", em 2023?|Rosa|Preta|Azul|Amarela|O filme estreou no mesmo dia de "Oppenheimer".
+m|Como foi apelidada a estreia dupla de "Barbie" e "Oppenheimer"?|Barbenheimer|Oppenbarbie Day|Pink Bomb|Doll War|Muita gente viu os dois no mesmo dia.
+m|Que cubo colorido virou febre nos anos 1980?|Cubo mágico|Tetris|Genius|Lego|Ele foi inventado pelo húngaro Ernő Rubik.
+m|Que bichinho virtual japonês precisava ser alimentado em um chaveiro?|Tamagotchi|Furby|Pokémon|Digimon|Ele foi lançado em 1996.
+m|Que brinquedo dos anos 1980 no Brasil repetia sequências de luzes e sons?|Genius|Aquaplay|Pense Bem|Ferrorama|Nos Estados Unidos ele se chama Simon.
+m|Que personagem da Hanna-Barbera rouba cestas de piquenique?|Zé Colmeia|Pepe Legal|Dom Pixote|Leão da Montanha|O amigo dele é o Catatau.
+m|Quem é o pato rico que nada em moedas?|Tio Patinhas|Pato Donald|Gastão|Professor Pardal|Os sobrinhos-netos são Huguinho, Zezinho e Luisinho.
+m|Que gaulês dos quadrinhos toma uma poção que dá força?|Asterix|Obelix|Tintim|Lucky Luke|Obelix caiu no caldeirão quando era bebê.
+m|Que repórter dos quadrinhos belgas tem um cachorro branco chamado Milu?|Tintim|Spirou|Gaston|Valerian|O autor assinava Hergé.
+m|Que menina argentina dos quadrinhos odeia sopa?|Mafalda|Susanita|Mônica|Luluzinha|O criador dela é Quino.
+m|Qual destes é um filme do Studio Ghibli com um grande bicho fofo cinza?|Meu Amigo Totoro|Akira|Your Name|Paprika|Totoro virou o símbolo do estúdio.
+m|Que cantora fez uma turnê dividida nas "eras" dos próprios discos?|Taylor Swift|Ariana Grande|Billie Eilish|Olivia Rodrigo|A Eras Tour foi de 2023 a 2024.
+d|Em que revista o Superman apareceu pela primeira vez, em 1938?|Action Comics nº 1|Detective Comics nº 27|Marvel Comics nº 1|Amazing Fantasy nº 15|Batman estreou na Detective Comics nº 27.
+d|Que autor criou "Sandman"?|Neil Gaiman|Alan Moore|Frank Miller|Grant Morrison|Alan Moore escreveu "Watchmen".
+d|Quem escreveu "Watchmen" e "V de Vingança"?|Alan Moore|Frank Miller|Neil Gaiman|Garth Ennis|A máscara de "V" virou símbolo de protestos.
+d|Quem escreveu e desenhou "O Cavaleiro das Trevas", em 1986?|Frank Miller|Jim Lee|Todd McFarlane|Dave Gibbons|A história mostra um Batman envelhecido.
+d|Quem criou "Dragon Ball"?|Akira Toriyama|Masashi Kishimoto|Eiichiro Oda|Naoko Takeuchi|Oda criou "One Piece" e Kishimoto, "Naruto".
+d|Quem criou "Sailor Moon"?|Naoko Takeuchi|Rumiko Takahashi|CLAMP|Akira Toriyama|Rumiko Takahashi criou "Inuyasha".
+d|Quem é o criador da saga "Star Wars"?|George Lucas|Steven Spielberg|Gene Roddenberry|Irvin Kershner|Roddenberry criou "Star Trek".
+d|Em "Duna", como se chama o planeta desértico?|Arrakis|Tatooine|Caladan|Dune IV|Tatooine é de "Star Wars".
+d|Em "O Guia do Mochileiro das Galáxias", qual é a resposta para tudo?|42|7|13|100|O problema é que ninguém sabe qual era a pergunta.
+d|Que objeto o guia do mochileiro das galáxias manda sempre levar?|Toalha|Lanterna|Mapa|Guarda-chuva|O Dia da Toalha é 25 de maio.
+d|Que ilha escondida é a terra da Mulher-Maravilha?|Themyscira|Atlântida|Krypton|Asgard|Ela também é chamada de Ilha Paraíso.
+d|Quem é o irmão adotivo de Thor?|Loki|Odin|Heimdall|Balder|Ele é o deus da trapaça.
+d|Que filme de terror de 1999 fez sucesso fingindo ser uma gravação real?|A Bruxa de Blair|Pânico|O Chamado|Atividade Paranormal|A divulgação pela internet foi inovadora.
+d|Que vilão usa luva com lâminas e aparece nos sonhos?|Freddy Krueger|Jason Voorhees|Michael Myers|Pinhead|Jason usa máscara de hóquei.
+d|De que filme é a frase "Que a Força esteja com você"?|Star Wars|Star Trek|Matrix|Duna|O 4 de maio virou o dia dos fãs.
+d|Que escritor criou o monstro cósmico Cthulhu?|H. P. Lovecraft|Edgar Allan Poe|Stephen King|Clive Barker|O conto "O Chamado de Cthulhu" é de 1928.
+d|Que escritor criou "It" e "O Iluminado"?|Stephen King|Dean Koontz|Anne Rice|Peter Straub|Muitas histórias dele se passam no Maine.
+d|Que banda virtual tem os personagens 2-D, Murdoc, Noodle e Russel?|Gorillaz|Daft Punk|Dethklok|Studio Killers|Ela foi criada por Damon Albarn e Jamie Hewlett.
+d|Que estilo de moda ficou marcado por Vivienne Westwood nos anos 1970?|Punk|Hippie|Disco|Grunge|Ela tinha uma loja em Londres com Malcolm McLaren.
+d|Em que estado americano fica a cidade do desenho "South Park"?|Colorado|Texas|Ohio|Nevada|Os criadores são Trey Parker e Matt Stone.
+e|Que quadrinho de Art Spiegelman ganhou um prêmio Pulitzer especial?|Maus|Persépolis|Palestina|Fun Home|Nele, judeus são ratos e nazistas, gatos.
+e|Quem é a autora de "Persépolis"?|Marjane Satrapi|Alison Bechdel|Lynda Barry|Julie Doucet|Ela conta a infância no Irã.
+e|Que cartunista criou "Os Fradinhos" e a "Graúna"?|Henfil|Ziraldo|Jaguar|Millôr Fernandes|Ele era irmão do sociólogo Betinho.
+e|Quem criou "O Amigo da Onça", da revista O Cruzeiro?|Péricles|Millôr Fernandes|Carlos Estêvão|Belmonte|O personagem estreou em 1943.
+e|Quem criou "Little Nemo in Slumberland", tirinha de 1905?|Winsor McCay|George Herriman|Richard Outcault|Rudolph Dirks|Herriman criou "Krazy Kat".
+e|Que autor criou o termo "ciberespaço" e escreveu "Neuromancer"?|William Gibson|Philip K. Dick|Isaac Asimov|Bruce Sterling|O livro é de 1984.
+e|Quem escreveu o livro que inspirou "Blade Runner"?|Philip K. Dick|Ray Bradbury|Arthur C. Clarke|Isaac Asimov|O título fala de androides e ovelhas elétricas.
+e|Que autor formulou as três leis da robótica?|Isaac Asimov|Arthur C. Clarke|Karel Čapek|Stanisław Lem|Čapek popularizou a palavra robô.
+e|De que língua veio a palavra "robô"?|Tcheco|Inglês|Alemão|Russo|"Robota" quer dizer trabalho forçado.
+e|Qual foi o primeiro filme do Universo Cinematográfico Marvel?|Homem de Ferro|O Incrível Hulk|Thor|Capitão América|Os dois primeiros saíram em 2008.
+e|Que músico criou o personagem Ziggy Stardust?|David Bowie|Marc Bolan|Iggy Pop|Lou Reed|O disco é de 1972.

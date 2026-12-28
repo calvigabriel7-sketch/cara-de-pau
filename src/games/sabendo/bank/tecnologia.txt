@@ -1,0 +1,80 @@
+> tecnologia
+f|Para que serve o mouse do computador?|Mover o cursor na tela|Imprimir|Ouvir música|Guardar arquivos|O nome vem da aparência com um rato.
+f|O que significa a sigla PC?|Computador pessoal|Placa central|Programa completo|Porta de conexão|Em inglês, personal computer.
+f|Que aparelho passa um arquivo da tela para o papel?|Impressora|Scanner|Monitor|Teclado|O scanner faz o caminho contrário.
+f|Qual destes é um sistema operacional de celular?|Android|Word|Chrome|Bluetooth|O iPhone usa o iOS.
+f|O que é preciso para entrar em uma conta protegida, além do usuário?|Senha|Impressora|Antena|Cabo|Senhas longas são mais seguras.
+f|Qual tecnologia conecta fones ao celular sem fio?|Bluetooth|HDMI|USB|VGA|O nome homenageia um rei viking.
+f|O que faz um antivírus?|Procura programas maliciosos|Limpa a tela|Aumenta o volume|Troca a bateria|Ele não protege contra vírus de gente.
+f|Que inventor é ligado à lâmpada elétrica comercial?|Thomas Edison|Santos Dumont|Albert Einstein|Bill Gates|A lâmpada dele durava muito mais que as anteriores.
+f|Que tecla apaga a letra à esquerda do cursor?|Backspace|Enter|Shift|Caps Lock|A tecla Delete apaga a da direita.
+f|Qual destes guarda mais dados?|Um terabyte|Um gigabyte|Um megabyte|Um quilobyte|Um terabyte tem cerca de mil gigabytes.
+f|O que quer dizer "fazer backup"?|Guardar uma cópia dos dados|Apagar tudo|Voltar uma página|Ligar para trás|A cópia protege contra perda e defeito.
+f|Que aparelho cria uma rede Wi-Fi em casa?|Roteador|Estabilizador|Pen drive|Webcam|Ele distribui a internet pelos aparelhos.
+f|Quem inventou o telefone, segundo a patente de 1876?|Alexander Graham Bell|Thomas Edison|Guglielmo Marconi|Samuel Morse|Antonio Meucci já tinha criado um aparelho parecido.
+f|O que o GPS informa?|A localização|A temperatura|O saldo do banco|A hora do almoço|Ele usa sinais de satélites.
+f|Qual destes programas serve para fazer planilhas?|Excel|Word|Paint|PowerPoint|O PowerPoint faz apresentações.
+f|O que é um drone?|Aeronave sem piloto a bordo|Tipo de celular|Jogo de cartas|Fone de ouvido|Ele pode ser controlado de longe.
+f|Que atalho costuma copiar um texto no Windows?|Ctrl + C|Ctrl + V|Ctrl + Z|Alt + F4|Ctrl + V cola e Ctrl + Z desfaz.
+f|Que parte do computador mostra as imagens?|Monitor|Teclado|Gabinete|Caixa de som|Nos notebooks ela já vem junto.
+f|O que é um QR code?|Um código lido pela câmera|Um tipo de senha falada|Um cabo|Um jogo|Ele foi criado no Japão, em 1994.
+f|O que é uma selfie?|Foto que a pessoa tira de si mesma|Foto antiga|Desenho no computador|Vídeo sem som|A palavra virou a do ano em inglês, em 2013.
+f|Que brasileiro ficou famoso pelo avião 14-Bis?|Santos Dumont|Bartolomeu de Gusmão|Augusto Severo|Carlos Chagas|O voo foi em Paris, em 1906.
+f|Qual destes objetos precisa de pilha ou energia para funcionar?|Controle remoto|Tesoura|Régua|Caderno|Ele envia sinais, em geral de luz infravermelha.
+f|Que tecnologia abre a tela do celular com o rosto?|Reconhecimento facial|GPS|Código de barras|Wi-Fi|Ela compara pontos do rosto com os guardados.
+f|Que símbolo aparece em todo endereço de e-mail?|@|#|&|%|No Brasil, ele se chama arroba.
+m|O que quer dizer a sigla CPU?|Unidade central de processamento|Computador para uso pessoal|Código de programa único|Cabo de porta universal|Ela é o "cérebro" do computador.
+m|O que a memória RAM faz?|Guarda dados em uso no momento|Guarda arquivos para sempre|Mostra as imagens|Esfria o processador|Ela se esvazia quando o aparelho desliga.
+m|Quem fundou a Microsoft com Paul Allen?|Bill Gates|Steve Jobs|Larry Page|Steve Wozniak|A empresa nasceu em 1975.
+m|Quem fundou a Apple com Steve Jobs e Ronald Wayne?|Steve Wozniak|Bill Gates|Tim Cook|Jony Ive|Ele projetou os primeiros computadores da marca.
+m|Quantos bits tem um byte?|8|4|16|10|Um bit vale zero ou um.
+m|O que significa a sigla HTML?|Linguagem de marcação de hipertexto|Envio rápido de mensagens|Ligação de alta tensão|Histórico total de links|Ela é a base das páginas da web.
+m|Quem criou a World Wide Web, em 1989?|Tim Berners-Lee|Vint Cerf|Mark Zuckerberg|Linus Torvalds|Ele trabalhava no CERN, na Suíça.
+m|Que sistema operacional tem um pinguim como mascote?|Linux|Windows|macOS|Android|O pinguim se chama Tux.
+m|O que define o "software livre"?|Poder usar, estudar e mudar o código|Funcionar sem internet|Nunca ter defeitos|Não precisar de senha|Livre se refere à liberdade, não só ao preço.
+m|Que tipo de impressora cria objetos camada por camada?|3D|Laser|Matricial|Térmica|Ela pode usar plástico, resina ou até metal.
+m|Quem inventou o rádio, segundo a versão mais conhecida, e ganhou o Nobel de Física em 1909?|Guglielmo Marconi|Heinrich Hertz|Nikola Tesla|Landell de Moura|O padre gaúcho Landell de Moura também fez testes pioneiros.
+m|O que faz um "firewall"?|Filtra conexões indesejadas|Apaga incêndios|Acelera a internet|Conserta o disco|O nome vem de parede corta-fogo.
+m|Qual formato é usado para músicas comprimidas?|MP3|JPG|PDF|ZIP|JPG é para fotos.
+m|O que é o código Morse?|Sinais curtos e longos que formam letras|Uma senha de banco|Um tipo de vírus|Uma linguagem de sites|O pedido SOS tem três curtos, três longos e três curtos.
+m|O que quer dizer a sigla USB?|Barramento serial universal|Unidade simples de bateria|Uso seguro do banco|Usuário sem bloqueio|O conector ficou comum a partir do fim dos anos 1990.
+m|Que robô da Nasa pousou em Marte em 2021?|Perseverance|Curiosity|Opportunity|Spirit|Ele levou junto o pequeno helicóptero Ingenuity.
+m|O que é a "nuvem" na informática?|Servidores acessados pela internet|Umidade no computador|Wi-Fi fraco|Tela azul|Os arquivos ficam em computadores de outra empresa.
+m|Que atalho costuma tirar uma captura de tela no Windows?|Print Screen|Caps Lock|Ctrl + P|F5|Ctrl + P abre a impressão e F5 recarrega.
+m|Como se chama o golpe que imita um site ou mensagem para roubar senhas?|Phishing|Streaming|Cookie|Spam|O nome lembra pescaria, fishing.
+m|Qual linguagem de programação tem nome de cobra?|Python|Java|Ruby|Swift|O nome veio do grupo de humor Monty Python.
+m|Que material é o mais usado para fazer chips de computador?|Silício|Ouro|Alumínio|Plástico|Ele dá nome ao Vale do Silício.
+m|O que é um pixel?|Um ponto da imagem digital|Um tipo de cabo|Uma placa de som|Um programa de fotos|Quanto mais pontos, mais detalhe.
+m|Que ano o "bug do milênio" ameaçava?|2000|1999|2012|1990|Muitos sistemas guardavam o ano só com dois números.
+m|O que quer dizer 5G?|Quinta geração da rede móvel|Cinco gigabytes|Cinco gigahertz|Cinco grupos de antenas|Cada geração trouxe mais velocidade.
+d|Quem é considerada a primeira programadora da história?|Ada Lovelace|Grace Hopper|Margaret Hamilton|Hedy Lamarr|Ela escreveu notas para a máquina de Charles Babbage.
+d|Que matemático ajudou a decifrar a máquina Enigma na Segunda Guerra?|Alan Turing|John von Neumann|Claude Shannon|Konrad Zuse|A história está no filme "O Jogo da Imitação".
+d|Como se chamava a rede que deu origem à internet?|Arpanet|Ethernet|Telnet|Usenet|Ela ligou as primeiras universidades em 1969.
+d|Quem criou o núcleo do Linux, em 1991?|Linus Torvalds|Richard Stallman|Dennis Ritchie|Ken Thompson|Ele era estudante na Finlândia.
+d|Qual foi um dos primeiros computadores eletrônicos, apresentado em 1946?|ENIAC|Macintosh|Altair 8800|Commodore 64|Ele ocupava uma sala inteira.
+d|Que componente substituiu as válvulas nos computadores?|Transistor|Resistor|Capacitor|Diodo a vácuo|Ele foi criado nos Laboratórios Bell, em 1947.
+d|Que linguagem é usada para consultar bancos de dados?|SQL|HTML|CSS|XML|CSS cuida da aparência das páginas.
+d|O que a sigla PDF quer dizer?|Formato de documento portátil|Página de dados fixos|Pasta digital fechada|Programa de fotos|Ele foi criado pela Adobe.
+d|Quem inventou o mouse, mostrado em 1968?|Douglas Engelbart|Steve Jobs|Alan Kay|Bill Gates|O primeiro era de madeira.
+d|Que lei diz que o número de transistores dobra a cada dois anos?|Lei de Moore|Lei de Murphy|Lei de Ohm|Lei de Godwin|Gordon Moore foi um dos fundadores da Intel.
+d|O que faz um compilador?|Transforma código em programa|Junta várias fotos em uma|Limpa os arquivos repetidos|Traduz textos para o inglês|Grace Hopper foi pioneira nessa área.
+d|Que computador da IBM venceu o campeão de xadrez Garry Kasparov em 1997?|Deep Blue|Watson|AlphaGo|HAL 9000|AlphaGo venceu no jogo Go, anos depois.
+d|Qual sistema numérico usa os símbolos de 0 a 9 e de A a F?|Hexadecimal|Binário|Octal|Decimal|Ele aparece nos códigos de cores da web.
+d|O que quer dizer a sigla LED?|Diodo emissor de luz|Luz elétrica digital|Lâmpada de energia dupla|Linha de efeito direto|Ele gasta muito menos que a lâmpada incandescente.
+d|Quem enviou a primeira mensagem de telégrafo entre Washington e Baltimore, em 1844?|Samuel Morse|Graham Bell|Guglielmo Marconi|Thomas Edison|A frase era tirada da Bíblia.
+d|Que telescópio espacial foi lançado em 1990?|Hubble|James Webb|Kepler|Spitzer|O James Webb foi lançado em dezembro de 2021.
+d|Que navegador dominava a web antes do Internet Explorer, nos anos 1990?|Netscape Navigator|Firefox|Opera|Safari|A "guerra dos navegadores" foi entre os dois.
+d|Qual foi a primeira cidade do mundo a ter metrô, em 1863?|Londres|Paris|Nova York|Berlim|Os primeiros trens eram a vapor.
+d|Quem inventou a dinamite?|Alfred Nobel|Henry Shrapnel|Antoine Lavoisier|Richard Gatling|A fortuna dele criou o Prêmio Nobel.
+d|Quem construiu o primeiro foguete com combustível líquido, em 1926?|Robert Goddard|Wernher von Braun|Serguei Korolev|Konstantin Tsiolkovski|O voo durou menos de três segundos.
+d|Em que ano foi feito o primeiro transplante de coração entre humanos?|1967|1954|1978|1982|Christiaan Barnard operou na Cidade do Cabo.
+e|Que atriz de Hollywood patenteou uma técnica de salto de frequência no rádio?|Hedy Lamarr|Greta Garbo|Ava Gardner|Rita Hayworth|A ideia é parente do que usam o Wi-Fi e o Bluetooth.
+e|Quem criou a linguagem C, nos anos 1970?|Dennis Ritchie|Bjarne Stroustrup|James Gosling|Guido van Rossum|Stroustrup criou o C++, e Gosling, o Java.
+e|Que programadora liderou o software de voo das missões Apollo?|Margaret Hamilton|Katherine Johnson|Grace Hopper|Mary Jackson|A foto dela ao lado da pilha de código ficou famosa.
+e|Que laboratório da Xerox criou a interface com janelas e ícones?|PARC|Bell Labs|MIT Media Lab|Skunk Works|O computador se chamava Alto.
+e|Qual foi o primeiro microprocessador comercial da Intel, de 1971?|4004|8086|386|Pentium|Ele foi feito para uma calculadora japonesa.
+e|Quantos bits tem um endereço IPv4?|32|64|128|16|O IPv6 tem 128 bits.
+e|Quem publicou a ideia do Bitcoin em 2008, com um nome misterioso?|Satoshi Nakamoto|Vitalik Buterin|Hal Finney|Nick Szabo|Até hoje a identidade não foi confirmada.
+e|Que inventor francês criou um tear programado por cartões perfurados?|Joseph Jacquard|Blaise Pascal|Louis Braille|Denis Papin|A ideia inspirou os primeiros computadores.
+e|O que o físico Percy Spencer inventou ao notar um chocolate derretido no bolso?|Forno de micro-ondas|Raio laser|Radar|Ar-condicionado|Ele trabalhava com radares.
+e|Que nome tem o programa dos anos 1970 lembrado como primeiro vírus de computador?|Creeper|Melissa|ILOVEYOU|Brain|Ele mostrava uma mensagem desafiando o usuário a pegá-lo.

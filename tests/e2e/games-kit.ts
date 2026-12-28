@@ -10,6 +10,8 @@ import { alive, preyOf, secretOf as wordCard, type ProibidaState } from '../../s
 import { voter as famer, type ProvavelState } from '../../src/games/provavel/engine';
 import { canPass, current, isRace, type QuemSouState } from '../../src/games/quemsou/engine';
 import { drawing, holder, phrase, received, type TelefoneState } from '../../src/games/telefone/engine';
+import { nowFight } from '../../src/games/sabendo/bracket';
+import type { SabendoState } from '../../src/games/sabendo/types';
 import type { GameState } from '../../src/games/types';
 import type { VerdadeState } from '../../src/games/verdade/engine';
 import type { Secret } from '../../src/engine/types';
@@ -255,7 +257,59 @@ const cidade: Driver<CidadeState> = async (page, g, look) => {
   }
 };
 
-const DRIVERS = { duvido, eununca, verdade, provavel, escolha, amigos, quemsou, proibida, telefone, cidade } as unknown as Record<GameState['game'], Driver<GameState>>;
+/** Toca na resposta e confirma, quando a partida pede. */
+export async function reply(page: Page, g: SabendoState, i: number) {
+  const box = page.locator('.options button').nth(i);
+  await expect(box).toContainText(g.q!.options[i]!);
+  await box.click();
+  if (!g.options.confirm || g.mode === 'relampago') return;
+  // Antes de confirmar, nada mostra se está certa.
+  await expect(box).toHaveAttribute('aria-checked', 'true');
+  expect(((await game(page)) as SabendoState).stage).toBe('pergunta');
+  await expect(page.locator('.options .yes, .options .no, .result')).toHaveCount(0);
+  await say(page, /^Confirmar/).click();
+}
+export const missOf = (g: SabendoState) => g.q!.options.findIndex((_, i) => i !== g.q!.right && !g.q!.gone.includes(i));
+
+const sabendo: Driver<SabendoState> = async (page, g, look) => {
+  const q = g.q;
+  if (g.stage === 'vez' && g.mode === 'relampago') {
+    await main(page).click();
+    return page.clock.runFor(3200);
+  }
+  if (g.stage === 'aposta') {
+    const bets = page.locator('.quick-bets button');
+    await (g.used.length % 3 === 1 ? bets.last() : bets.first()).click();
+    await look('aposta-feita');
+    return main(page).click();
+  }
+  if (g.stage !== 'pergunta' || !q) return main(page).click();
+  await expect(page.locator('.ask')).toHaveText(q.text);
+  if (g.mode === 'relampago') {
+    const t = g.tally[q.by]!;
+    if (t.asked >= 6) return page.clock.runFor(g.options.run * 1000);
+    // Dois toques colados valem um só.
+    await page.clock.runFor(300);
+    if (t.asked === 2 && g.options.skip && !t.skipped) return say(page, 'Pular').click();
+    return reply(page, g, t.asked % 3 ? q.right : missOf(g));
+  }
+  if (g.mode === 'passa' && g.used.length % 3 === 1) {
+    const giving = say(page, 'Ninguém sabe');
+    return ((await giving.isVisible()) ? giving : say(page, /^Passar para/)).click();
+  }
+  // Um sabe tudo; os outros erram sempre, ou acertam uma sim e uma não. Assim toda modalidade termina, com desempate e tudo.
+  const ace = g.mode === 'duelo' ? nowFight(g.bracket!)!.a : g.mode === 'equipes' ? g.sides[0]!.id : g.order[0];
+  const hit = q.by === ace || (!['sobrevivencia', 'duelo'].includes(g.mode) && !g.extra && g.used.length % 2 === 0);
+  const i = hit ? q.right : missOf(g);
+  await page.locator('.options button').nth(i).click();
+  if (g.options.confirm) {
+    await look('marcada');
+    await page.locator('.options button').nth(i).click();
+  }
+  if (g.options.confirm) await reply(page, g, i);
+};
+
+const DRIVERS = { sabendo, duvido, eununca, verdade, provavel, escolha, amigos, quemsou, proibida, telefone, cidade } as unknown as Record<GameState['game'], Driver<GameState>>;
 
 /** Joga até o resultado. `shot` recebe cada etapa nova, para foto. */
 export async function playGame(page: Page, shot?: (where: string) => Promise<void>, onStage?: (g: GameState) => Promise<void>): Promise<GameState> {

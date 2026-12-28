@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { sfx } from '../../audio/sounds';
 import { MAX_PLAYERS, MIN_PLAYERS } from '../../config/app';
 import type { Player } from '../../engine/types';
-import { listing } from '../../games/catalog';
+import { nowPlaying } from '../../store/settings';
 import type { PlayId } from '../../games/types';
 import { useNav } from '../../store/nav';
 import { FACE_COUNT, NAME_LIMIT, useRoster } from '../../store/roster';
@@ -20,7 +20,7 @@ export function Players({ next }: { next?: PlayId | undefined }) {
   const [sheet, setSheet] = useState<null | 'lote' | 'grupos' | 'salvar' | 'limpar'>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
-  const need = next ? listing(next).min : MIN_PLAYERS;
+  const need = next ? nowPlaying(next).min : MIN_PLAYERS;
   const missing = need - players.length;
   const onward = () => {
     if (!next) return home();
@@ -81,7 +81,7 @@ export function Players({ next }: { next?: PlayId | undefined }) {
         {players.length === 0 ? (
           <div className="empty">
             <div className="faces">{[2, 9, 15, 4].map((i) => <Face key={i} id={i} />)}</div>
-            <p>{next ? `${listing(next).name} pede pelo menos ${need} pessoas.` : `Até ${MAX_PLAYERS} pessoas, um celular só.`} Sentem em roda e digitem os nomes nessa ordem.</p>
+            <p>{next ? `${nowPlaying(next).name} pede pelo menos ${need} pessoas.` : `Até ${MAX_PLAYERS} pessoas, um celular só.`} Sentem em roda e digitem os nomes nessa ordem.</p>
             {groups.length > 0 && <GroupList title="Ou chame um grupo" />}
           </div>
         ) : (

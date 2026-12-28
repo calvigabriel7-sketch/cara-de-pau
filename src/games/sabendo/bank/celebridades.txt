@@ -1,0 +1,80 @@
+> celebridades
+f|Qual apresentador ficou famoso pelo bordão "Quem quer dinheiro?"|Silvio Santos|Faustão|Gugu Liberato|Raul Gil|Ele jogava aviõezinhos de cédulas para a plateia.
+f|Qual é o apelido de Edson Arantes do Nascimento?|Pelé|Zico|Garrincha|Didi|Ele nasceu em Três Corações, em Minas.
+f|Qual é o apelido do apresentador Fausto Silva?|Faustão|Ratinho|Bolinha|Gugu|Ele comandou o "Domingão" por mais de 30 anos.
+f|Que programa Gugu Liberato apresentou no SBT aos domingos?|Domingo Legal|Domingão|Domingo Espetacular|Topa Tudo por Dinheiro|A banheira do Gugu era um dos quadros.
+f|Quem é o apresentador de "Caldeirão" que assumiu os domingos da Globo em 2021?|Luciano Huck|Marcos Mion|Rodrigo Faro|Tiago Leifert|Mion ficou com o "Caldeirão".
+f|Qual cantora é casada com o rapper Jay-Z?|Beyoncé|Rihanna|Alicia Keys|Mariah Carey|Os dois se casaram em 2008.
+f|Que humorista brasileiro criou o personagem Didi Mocó?|Renato Aragão|Chico Anysio|Jô Soares|Tom Cavalcante|Ele era um dos Trapalhões.
+f|Quem eram os outros três Trapalhões, além de Didi?|Dedé, Mussum e Zacarias|Dedé, Costinha e Zacarias|Mussum, Tião e Jô|Zacarias, Bolinha e Mussum|Mussum também cantava samba.
+f|Que apresentadora tinha a companhia do papagaio Louro José?|Ana Maria Braga|Palmirinha|Hebe Camargo|Fátima Bernardes|O papagaio era feito por Tom Veiga.
+f|Que lutador e ator é conhecido como "The Rock"?|Dwayne Johnson|Vin Diesel|John Cena|Jason Statham|Ele foi campeão da luta livre WWE.
+f|Que ator é famoso por fazer as próprias cenas de ação em "Missão Impossível"?|Tom Cruise|Brad Pitt|Keanu Reeves|Matt Damon|O personagem se chama Ethan Hunt.
+f|Que apresentadora dava "selinhos" nos convidados no sofá?|Hebe Camargo|Marília Gabriela|Xuxa|Angélica|Ela era chamada de "rainha da televisão".
+f|Que apresentador tem apelido de um pequeno roedor?|Ratinho|Gugu|Datena|Bozo|O nome dele é Carlos Massa.
+f|Que ator fez o personagem Seu Madruga?|Ramón Valdés|Roberto Bolaños|Carlos Villagrán|Édgar Vivar|Vivar fazia o Seu Barriga.
+f|Qual é o apelido do humorista mexicano Roberto Gómez Bolaños?|Chespirito|Cantinflas|Quico|Ñoño|O apelido quer dizer "pequeno Shakespeare".
+f|Que ator ficou famoso como Mr. Bean?|Rowan Atkinson|Hugh Grant|John Cleese|Jim Carrey|O personagem tem um ursinho chamado Teddy.
+f|Que modelo brasileira foi casada com o jogador Tom Brady?|Gisele Bündchen|Adriana Lima|Izabel Goulart|Isabeli Fontana|Eles se casaram em 2009 e se separaram em 2022.
+f|Quem era chamada de princesa de Gales e morreu em Paris, em 1997?|Diana|Kate|Sarah|Camilla|Ela sofreu um acidente de carro.
+f|Quem foi o ator de "O Máskara" e "O Mentiroso"?|Jim Carrey|Adam Sandler|Robin Williams|Ben Stiller|Ele nasceu no Canadá.
+f|Que ator fez o professor de "Sociedade dos Poetas Mortos" e o Gênio de "Aladdin"?|Robin Williams|Tom Hanks|Steve Martin|Bill Murray|Ele foi a voz original do Gênio em 1992.
+f|Que cantora brasileira nasceu Larissa de Macedo Machado?|Anitta|Ludmilla|Luísa Sonza|Pabllo Vittar|Ela é de Honório Gurgel, no Rio.
+f|Que casal de apresentadores famosos é formado por Luciano Huck e quem?|Angélica|Eliana|Fernanda Lima|Sabrina Sato|Eles se casaram em 2004.
+m|Qual era o nome verdadeiro de Silvio Santos?|Senor Abravanel|José Abelardo|Manuel de Nóbrega|Carlos Massa|Ele começou como camelô no Rio.
+m|Quem era o "Velho Guerreiro" da TV brasileira?|Chacrinha|Flávio Cavalcanti|Bolinha|J. Silvestre|Ele jogava bacalhau na plateia.
+m|Que humorista criou mais de 200 personagens, como o Professor Raimundo?|Chico Anysio|Jô Soares|Renato Aragão|Agildo Ribeiro|O bordão era "E o salário, ó!".
+m|Que apresentador e humorista encerrava o programa com "Beijo do Gordo"?|Jô Soares|Chico Anysio|Faustão|Ary Toledo|Ele também escreveu "O Xangô de Baker Street".
+m|Que atriz de Hollywood nasceu Norma Jeane?|Marilyn Monroe|Rita Hayworth|Audrey Hepburn|Elizabeth Taylor|Ela morreu em 1962, aos 36 anos.
+m|Que atriz virou princesa de Mônaco em 1956?|Grace Kelly|Ingrid Bergman|Sophia Loren|Ava Gardner|Ela se casou com o príncipe Rainier III.
+m|Que ator virou governador da Califórnia em 2003?|Arnold Schwarzenegger|Clint Eastwood|Ronald Reagan|Sylvester Stallone|Reagan ocupou o cargo nos anos 1960 e 1970.
+m|Que ex-ator de Hollywood foi eleito presidente dos Estados Unidos em 1980?|Ronald Reagan|Charlton Heston|John Wayne|Kirk Douglas|Ele governou de 1981 a 1989.
+m|Que apresentadora americana dava carros para a plateia?|Oprah Winfrey|Ellen DeGeneres|Martha Stewart|Tyra Banks|Foi em um programa de 2004.
+m|Que lutador brasileiro do UFC é apelidado de "Minotauro"?|Rodrigo Nogueira|Rogério Nogueira|Wanderlei Silva|Maurício Rua|O irmão gêmeo, Rogério, é o Minotouro.
+m|Que jornalista apresentou o "Jornal Nacional" ao lado de William Bonner por 14 anos?|Fátima Bernardes|Patrícia Poeta|Renata Vasconcellos|Sandra Annenberg|Ela deixou a bancada em 2011.
+m|Que cantora lançou "...Baby One More Time" aos 16 anos?|Britney Spears|Christina Aguilera|Jessica Simpson|Mandy Moore|Ela começou no "Clube do Mickey".
+m|Que ator de "Pantera Negra" morreu em 2020?|Chadwick Boseman|Michael B. Jordan|Daniel Kaluuya|Winston Duke|Ele fazia o rei T'Challa.
+m|Que atriz interpretou Hermione nos filmes de Harry Potter?|Emma Watson|Emma Stone|Emma Roberts|Emma Thompson|Emma Thompson fazia a professora Trelawney.
+m|Que piloto brasileiro namorou Xuxa e Adriane Galisteu?|Ayrton Senna|Nelson Piquet|Rubens Barrichello|Emerson Fittipaldi|Ele morreu em 1994, em Ímola.
+m|Que família de socialites virou reality show em 2007?|Kardashian|Hilton|Osbourne|Trump|O programa durou 20 temporadas.
+m|Que chef brasileira comanda o "Cozinha Prática"?|Rita Lobo|Paola Carosella|Helena Rizzo|Bela Gil|Ela também criou o site Panelinha.
+m|Quais eram os três jurados da primeira temporada do "MasterChef Brasil"?|Fogaça, Jacquin e Paola|Atala, Jacquin e Rita|Fogaça, Olivier e Bel|Troisgros, Atala e Paola|A apresentadora era Ana Paula Padrão.
+m|Que príncipe britânico se casou com Meghan Markle em 2018?|Harry|William|Andrew|Edward|O casal se mudou para os Estados Unidos em 2020.
+m|Que ator interpretou o Superman no cinema em 1978?|Christopher Reeve|Henry Cavill|George Reeves|Dean Cain|Dean Cain fez o herói na TV.
+m|Que apresentador comandou o "Big Brother Brasil" por mais tempo, até 2016?|Pedro Bial|Tiago Leifert|Tadeu Schmidt|Zeca Camargo|Ele era famoso pelos discursos de eliminação.
+m|Quem venceu o "BBB 21"?|Juliette|Camilla de Lucas|Gil do Vigor|Fiuk|Ela é paraibana, de Campina Grande.
+m|Que ator e dançarino fez "Grease" e "Os Embalos de Sábado à Noite"?|John Travolta|Patrick Swayze|Kevin Bacon|Richard Gere|Swayze fez "Dirty Dancing".
+m|Que atriz fez "Uma Linda Mulher"?|Julia Roberts|Demi Moore|Meg Ryan|Sandra Bullock|O par dela era Richard Gere.
+m|Qual destas personalidades fundou a rede SBT?|Silvio Santos|Roberto Marinho|Edir Macedo|João Saad|Roberto Marinho fundou a TV Globo.
+m|Que ator brasileiro fez Xerxes em "300"?|Rodrigo Santoro|Wagner Moura|Cauã Reymond|Lázaro Ramos|Ele usou efeitos para parecer gigante.
+d|Qual era o nome verdadeiro do trapalhão Mussum?|Antônio Carlos Bernardes Gomes|Mauro Faccio Gonçalves|Manfried Sant'Anna|Antônio Renato Aragão|Mauro era o Zacarias e Manfried é o Dedé.
+d|Que atriz ganhou quatro Oscars de melhor atriz entre 1934 e 1982?|Katharine Hepburn|Meryl Streep|Ingrid Bergman|Bette Davis|Ela quase nunca ia buscar os prêmios.
+d|Que ator de "Star Wars" também foi Indiana Jones?|Harrison Ford|Mark Hamill|Alec Guinness|Billy Dee Williams|Antes da fama, ele trabalhou como carpinteiro.
+d|Que estilista mineira denunciou com bordados a morte do filho, Stuart, na ditadura?|Zuzu Angel|Glória Coelho|Lenny Niemeyer|Gilda Midani|A vida dela virou filme, com Patrícia Pillar.
+d|Que atriz brasileira ganhou o Globo de Ouro em 2025?|Fernanda Torres|Fernanda Montenegro|Sônia Braga|Alice Braga|O prêmio veio por "Ainda Estou Aqui".
+d|Que modelo inglesa dos anos 1960 ficou famosa pelo corpo fino e pelos cílios?|Twiggy|Jean Shrimpton|Veruschka|Kate Moss|O apelido vem de twig, graveto.
+d|Que ator francês fez "Cyrano" e "Obelix"?|Gérard Depardieu|Alain Delon|Jean Reno|Vincent Cassel|Ele também atuou em "Green Card".
+d|Que apresentador criou o quadro "Show do Milhão" no Brasil?|Silvio Santos|Celso Portiolli|Luciano Huck|Raul Gil|O programa de perguntas estreou em 1999.
+d|Qual atriz foi casada duas vezes com Richard Burton?|Elizabeth Taylor|Vivien Leigh|Sophia Loren|Natalie Wood|Eles se conheceram nas filmagens de "Cleópatra".
+d|Que ex-jogador de futebol americano foi absolvido no "julgamento do século", em 1995?|O. J. Simpson|Joe Montana|Michael Vick|Joe Namath|A luva que não servia virou símbolo do caso.
+d|Que ex-Beatle foi morto em Nova York, em 1980?|John Lennon|George Harrison|Ringo Starr|Paul McCartney|Ele morava no edifício Dakota.
+d|Que comediante mexicano era conhecido como Cantinflas?|Mario Moreno|Germán Valdés|Roberto Bolaños|Pedro Infante|Ele atuou em "A Volta ao Mundo em 80 Dias".
+d|Que apresentador francês radicado no Brasil é chef e fez "Que Marravilha!"?|Claude Troisgros|Olivier Anquier|Érick Jacquin|Laurent Suaudeau|Ele nasceu em Roanne.
+d|Que dupla de mágicos era famosa pelos tigres brancos em Las Vegas?|Siegfried e Roy|Penn e Teller|Abbott e Costello|Laurel e Hardy|Roy foi atacado por um tigre em 2003.
+d|Qual ilusionista fez a Estátua da Liberdade "desaparecer" em 1983?|David Copperfield|David Blaine|Harry Houdini|Criss Angel|O truque foi mostrado ao vivo na TV.
+d|Que mágico ficou famoso por fugir de algemas e caixas trancadas no começo do século 20?|Harry Houdini|David Copperfield|Georges Méliès|Uri Geller|O nome dele era Erik Weisz.
+d|Que jornalista comandou o "Roda Viva" e o talk show "De Frente com Gabi"?|Marília Gabriela|Hebe Camargo|Glória Maria|Leda Nagle|O apelido Gabi vem do sobrenome dela.
+d|Qual repórter brasileira foi pioneira nas viagens do "Globo Repórter"?|Glória Maria|Sandra Passarinho|Fátima Bernardes|Ilze Scamparini|Ela foi a primeira repórter negra da TV brasileira.
+d|Que atriz e bailarina francesa lançou Búzios para o mundo em 1964?|Brigitte Bardot|Catherine Deneuve|Jane Birkin|Anouk Aimée|Há uma estátua dela na orla da cidade.
+d|Que ator de "Velozes e Furiosos" morreu em 2013?|Paul Walker|Vin Diesel|Tyrese Gibson|Sung Kang|A música "See You Again" foi feita em homenagem a ele.
+d|Que artista nasceu Farrokh Bulsara, em Zanzibar?|Freddie Mercury|Cat Stevens|George Michael|Elton John|Elton John nasceu Reginald Dwight.
+e|Que atriz ganhou o apelido de "namoradinha da América" no cinema mudo?|Mary Pickford|Lillian Gish|Clara Bow|Greta Garbo|Ela ajudou a fundar o estúdio United Artists.
+e|Que atriz sueca ficou ligada à frase "quero ficar sozinha" e largou o cinema em 1941?|Greta Garbo|Ingrid Bergman|Marlene Dietrich|Anita Ekberg|A frase é do filme "Grande Hotel", de 1932.|fonte
+e|Que atriz tomou banho na Fontana di Trevi em "A Doce Vida"?|Anita Ekberg|Sophia Loren|Claudia Cardinale|Gina Lollobrigida|O par dela era Marcello Mastroianni.
+e|Quem foi a primeira brasileira a vencer o Miss Universo, em 1963?|Ieda Maria Vargas|Martha Rocha|Martha Vasconcellos|Vera Fischer|Martha Vasconcellos venceu em 1968.
+e|Por que Martha Rocha ficou em segundo no Miss Universo 1954, segundo a lenda?|Duas polegadas a mais no quadril|Um atraso no voo|Um erro de tradução|Um vestido emprestado|A história é famosa, mas nunca foi confirmada.
+e|Por qual americana o rei Edward VIII deixou o trono britânico, em 1936?|Wallis Simpson|Consuelo Vanderbilt|Jennie Jerome|Nancy Astor|O irmão dele virou o rei George VI.
+e|Que ator interpretou o primeiro James Bond do cinema, em 1962?|Sean Connery|Roger Moore|George Lazenby|David Niven|O filme é "007 contra o Satânico Dr. No".
+e|Com que nome Carmen Miranda foi batizada?|Maria do Carmo|Maria das Graças|Carmen Lúcia|Maria Aparecida|O sobrenome completo era Miranda da Cunha.
+e|Que ator nasceu Archibald Leach, na Inglaterra?|Cary Grant|Clark Gable|Rock Hudson|Gregory Peck|Ele foi um dos preferidos de Hitchcock.
+e|Que nome artístico adotou Stefani Germanotta?|Lady Gaga|Lana Del Rey|Pink|Halsey|Lana Del Rey nasceu Elizabeth Grant.

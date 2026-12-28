@@ -1,0 +1,84 @@
+> musica
+f|Quantas notas musicais básicas existem, de dó a si?|7|5|8|12|Dó, ré, mi, fá, sol, lá e si.
+f|Quem era chamado de "Rei do Pop"?|Michael Jackson|Elvis Presley|Prince|Freddie Mercury|Elvis é o "Rei do Rock".
+f|Qual instrumento tem teclas brancas e pretas?|Piano|Violão|Flauta|Tambor|Um piano comum tem 88 teclas.
+f|Quem canta "Evidências" com Xororó?|Chitãozinho|Leonardo|Zezé Di Camargo|Bruno|A gravação deles é de 1990.
+f|Qual banda inglesa tinha John, Paul, George e Ringo?|The Beatles|Rolling Stones|Queen|Pink Floyd|Eles são de Liverpool.
+f|Qual cantora brasileira é conhecida como "Rainha dos Baixinhos"?|Xuxa|Angélica|Eliana|Ivete Sangalo|"Ilariê" é um dos sucessos dela.
+f|Quantas cordas tem um violão comum?|6|4|5|8|O cavaquinho tem quatro.
+f|Quem cantava "País Tropical"?|Jorge Ben Jor|Tim Maia|Roberto Carlos|Raul Seixas|Na época ele assinava só Jorge Ben.
+f|Que ritmo é tocado pelas escolas de samba?|Samba-enredo|Forró|Axé|Bossa nova|A bateria é o coração do desfile.
+f|Quem cantava no Queen?|Freddie Mercury|Mick Jagger|Bono|David Bowie|A banda gravou "Bohemian Rhapsody".
+f|Ivete Sangalo nasceu em qual estado?|Bahia|Pernambuco|Ceará|Rio de Janeiro|Ela é de Juazeiro.
+f|Quem é conhecido como "Rei" da música brasileira e canta "Emoções"?|Roberto Carlos|Erasmo Carlos|Caetano Veloso|Tim Maia|Ele faz um especial de fim de ano na TV.
+f|Que instrumento o sanfoneiro toca?|Sanfona|Violino|Trompete|Bateria|Ela também é chamada de acordeão.
+f|Qual cantora ficou famosa com "Show das Poderosas"?|Anitta|Ludmilla|Luísa Sonza|Iza|A música é de 2013.
+f|Quem é o "Rei do Baião"?|Luiz Gonzaga|Dominguinhos|Jackson do Pandeiro|Alceu Valença|"Asa Branca" é o maior clássico dele.
+f|Qual cantora gravou "Someone Like You"?|Adele|Beyoncé|Taylor Swift|Rihanna|A música é do disco "21".
+f|Qual destes é um instrumento de sopro?|Saxofone|Violino|Pandeiro|Harpa|Ele foi criado por Adolphe Sax.
+f|Qual banda brasileira tinha Renato Russo?|Legião Urbana|Capital Inicial|Titãs|Os Paralamas do Sucesso|"Tempo Perdido" é um dos sucessos.
+f|O que é um dueto?|Música cantada por duas pessoas|Música que não tem letra|Show com entrada de graça|Dança feita em roda|Um trio tem três.
+f|Qual cantora colombiana fez "Waka Waka"?|Shakira|Karol G|Anitta|Thalía|A música foi tema da Copa de 2010.
+f|Que grupo cantava "Pelados em Santos"?|Mamonas Assassinas|Skank|Raimundos|Jota Quest|A banda acabou em um acidente aéreo em 1996.
+f|Quem compôs a "Quinta Sinfonia", do "tchã tchã tchã tchããã"?|Beethoven|Mozart|Bach|Vivaldi|Ele já perdia a audição na época.
+f|Que baiana de voz grave cantou "Carcará" e é irmã de Caetano?|Maria Bethânia|Gal Costa|Daniela Mercury|Elba Ramalho|Os dois nasceram em Santo Amaro.
+f|Marília Mendonça ficou conhecida como rainha de qual estilo?|Sofrência|Axé|Pagode|Rock|O estilo é ligado ao sertanejo.
+m|Quem compôs "Garota de Ipanema" com Vinicius de Moraes?|Tom Jobim|João Gilberto|Chico Buarque|Baden Powell|A música é de 1962.
+m|Qual banda gravou "Smells Like Teen Spirit"?|Nirvana|Pearl Jam|Foo Fighters|Radiohead|O cantor era Kurt Cobain.
+m|Quem gravou o disco "Thriller"?|Michael Jackson|Prince|Madonna|Stevie Wonder|Ele saiu em 1982.
+m|Que cantor fez "Metamorfose Ambulante"?|Raul Seixas|Belchior|Zé Ramalho|Cazuza|Ele era baiano e fã de Elvis.
+m|Qual banda gravou "Hotel California"?|Eagles|Fleetwood Mac|The Doors|Bee Gees|A música é de 1976.
+m|Quem canta "Aquele Abraço"?|Gilberto Gil|Caetano Veloso|Jorge Ben Jor|Djavan|Ele compôs a música antes de ir para o exílio.
+m|Qual é o nome do vocalista do U2?|Bono|The Edge|Sting|Liam Gallagher|The Edge é o guitarrista.
+m|De que país é a banda ABBA?|Suécia|Noruega|Dinamarca|Holanda|Ela venceu o Eurovision de 1974 com "Waterloo".
+m|De que país é a banda AC/DC?|Austrália|Inglaterra|Estados Unidos|Canadá|Os irmãos Young, porém, nasceram na Escócia.
+m|Quem compôs "As Quatro Estações"?|Antonio Vivaldi|Johann Sebastian Bach|Frédéric Chopin|Franz Schubert|São quatro concertos para violino.
+m|Cazuza foi vocalista de qual banda antes da carreira solo?|Barão Vermelho|Kid Abelha|RPM|Blitz|Frejat assumiu os vocais depois.
+m|Quem cantava "Azul da Cor do Mar"?|Tim Maia|Cassiano|Hyldon|Wilson Simonal|Ele levou o soul para a música brasileira.
+m|Qual cantora é a "Rainha do Pop", de "Like a Virgin"?|Madonna|Cyndi Lauper|Whitney Houston|Cher|Cyndi Lauper canta "Girls Just Want to Have Fun".
+m|Quem escreveu "Construção" e "Cálice"?|Chico Buarque|Milton Nascimento|Ivan Lins|Edu Lobo|"Cálice" foi feita com Gilberto Gil.
+m|Bob Marley nasceu em que país?|Jamaica|Cuba|Haiti|Bahamas|Ele é o maior nome do reggae.
+m|Qual banda brasileira gravou "Vamos Fugir" e "Garota Nacional"?|Skank|Jota Quest|Cidade Negra|O Rappa|"Vamos Fugir" é de Gilberto Gil.
+m|Que instrumento Jimi Hendrix tocava?|Guitarra|Bateria|Baixo|Teclado|Ele era canhoto.
+m|Quem gravou "Rehab" e "Back to Black"?|Amy Winehouse|Duffy|Lily Allen|Joss Stone|Ela morreu em 2011, aos 27 anos.
+m|Como se chama a voz feminina mais aguda?|Soprano|Contralto|Mezzo-soprano|Tenor|O tenor é uma voz masculina aguda.
+m|Qual dupla sertaneja lançou "É o Amor"?|Zezé Di Camargo e Luciano|Leandro e Leonardo|Bruno e Marrone|João Paulo e Daniel|A história deles virou o filme "2 Filhos de Francisco".
+m|Qual grupo de rap paulista fez "Diário de um Detento"?|Racionais MC's|Facção Central|RZO|Planet Hemp|A música fala do massacre do Carandiru.
+m|Que festival nasceu no Rio de Janeiro em 1985?|Rock in Rio|Lollapalooza|Hollywood Rock|Planeta Atlântida|O Queen tocou na primeira edição.
+m|Quem fez "Bad Romance" e "Poker Face"?|Lady Gaga|Katy Perry|Kesha|Britney Spears|O nome artístico lembra "Radio Ga Ga", do Queen.
+m|Quem compôs "Apenas um Rapaz Latino-Americano"?|Belchior|Fagner|Zé Ramalho|Ednardo|Ele também escreveu "Como Nossos Pais".
+m|Que banda tinha Ney Matogrosso no vocal nos anos 1970?|Secos & Molhados|Os Mutantes|Novos Baianos|Casa das Máquinas|Eles usavam o rosto pintado.
+m|Que grupo tinha Rita Lee e os irmãos Baptista?|Os Mutantes|Novos Baianos|Doces Bárbaros|A Cor do Som|O grupo participou da Tropicália.
+m|O que é uma música "a cappella"?|Cantada sem instrumentos|Tocada só no piano|Sem letra|Gravada ao vivo|O termo é italiano: "à moda da capela".
+d|Quem compôs "O Trenzinho do Caipira"?|Heitor Villa-Lobos|Carlos Gomes|Camargo Guarnieri|Ernesto Nazareth|Faz parte das "Bachianas Brasileiras nº 2".
+d|Quem compôs a ópera "Carmen"?|Georges Bizet|Giuseppe Verdi|Giacomo Puccini|Gioachino Rossini|Ela se passa em Sevilha.
+d|Qual compositor escreveu "O Lago dos Cisnes"?|Tchaikovsky|Stravinsky|Rachmaninoff|Prokofiev|Ele também fez "O Quebra-Nozes".
+d|Que disco dos Beatles tem os quatro atravessando uma faixa de pedestres?|Abbey Road|Let It Be|Revolver|Help!|A foto é de 1969.
+d|Quem é o autor de "Carinhoso", com letra de João de Barro?|Pixinguinha|Noel Rosa|Ary Barroso|Cartola|João de Barro era o Braguinha.
+d|Quem compôs "Aquarela do Brasil"?|Ary Barroso|Dorival Caymmi|Lamartine Babo|Assis Valente|A música é de 1939.
+d|Quem compôs "As Rosas Não Falam"?|Cartola|Nelson Cavaquinho|Adoniran Barbosa|Candeia|Ele foi um dos fundadores da Mangueira.
+d|Qual disco do Pink Floyd tem um prisma na capa?|The Dark Side of the Moon|The Wall|Wish You Were Here|Animals|Ele saiu em 1973.
+d|Que guitarrista brasileiro inventou, com Osmar, o trio elétrico?|Dodô|Pepeu Gomes|Armandinho|Moraes Moreira|A estreia foi no carnaval de Salvador de 1950.
+d|Quem canta "Blowin' in the Wind" e ganhou o Nobel de Literatura?|Bob Dylan|Leonard Cohen|Neil Young|Paul Simon|O prêmio foi em 2016.
+d|Qual disco coletivo de 1968 lançou a Tropicália?|Tropicália ou Panis et Circencis|Os Afro-Sambas|Chega de Saudade|Clube da Esquina|Participam Caetano, Gil, Gal, Tom Zé, Nara Leão e Os Mutantes.
+d|Quem foi o baterista do Led Zeppelin?|John Bonham|Keith Moon|Ginger Baker|Ian Paice|A banda acabou depois da morte dele.
+d|Quantas teclas tem um piano comum?|88|76|61|96|São 52 brancas e 36 pretas.
+d|Que cantora de jazz gravou "Strange Fruit"?|Billie Holiday|Ella Fitzgerald|Sarah Vaughan|Nina Simone|A música denuncia o racismo no sul dos Estados Unidos.
+d|Que trompetista era apelidado de "Satchmo"?|Louis Armstrong|Miles Davis|Dizzy Gillespie|Chet Baker|Ele gravou "What a Wonderful World".
+d|Quem compôs a "Marcha Nupcial" mais tocada na saída dos noivos?|Felix Mendelssohn|Richard Wagner|Johann Strauss|Joseph Haydn|A da entrada da noiva costuma ser a de Wagner.
+d|Que banda inglesa gravou "Paranoid" e "Iron Man"?|Black Sabbath|Deep Purple|Judas Priest|Iron Maiden|O vocalista era Ozzy Osbourne.
+d|Quem canta "O Bêbado e a Equilibrista", hino da anistia?|Elis Regina|Clara Nunes|Beth Carvalho|Simone|A música é de João Bosco e Aldir Blanc.
+d|O que indica o termo "allegro" em uma partitura?|Andamento rápido|Som fraco|Pausa longa|Repetição|Som fraco é indicado por "piano".
+d|Que país é a terra da banda de k-pop BTS?|Coreia do Sul|Japão|China|Tailândia|O grupo estreou em 2013.
+d|Quem gravou o álbum "Clube da Esquina" com Lô Borges?|Milton Nascimento|Beto Guedes|Toninho Horta|Flávio Venturini|O disco duplo saiu em 1972.
+e|Qual compositor morreu deixando um "Réquiem" inacabado, em 1791?|Mozart|Verdi|Brahms|Fauré|A obra foi terminada por Süssmayr.
+e|Que compositor escreveu "A Sagração da Primavera", que causou tumulto na estreia?|Igor Stravinsky|Claude Debussy|Maurice Ravel|Erik Satie|A estreia foi em Paris, em 1913.
+e|Quem compôs o "Bolero", com o mesmo ritmo de caixa do começo ao fim?|Maurice Ravel|Manuel de Falla|Claude Debussy|Isaac Albéniz|Ele é de 1928.
+e|Qual foi o primeiro samba gravado a fazer sucesso, em 1917?|Pelo Telefone|Jura|Com que Roupa?|Se Você Jurar|O registro é de Donga e Mauro de Almeida.
+e|Que compositora fez a marchinha "Ó Abre Alas"?|Chiquinha Gonzaga|Dolores Duran|Dona Ivone Lara|Carmen Miranda|Ela é de 1899, feita para um cordão carnavalesco.
+e|Que músico gravou o disco "Kind of Blue"?|Miles Davis|John Coltrane|Charlie Parker|Thelonious Monk|Coltrane participa do disco.
+e|Que compositor ficou famoso pela obra silenciosa "4'33''"?|John Cage|Philip Glass|Steve Reich|Karlheinz Stockhausen|O músico fica sem tocar durante todo o tempo.
+e|Quantas sinfonias Beethoven completou?|9|5|7|12|A nona tem a "Ode à Alegria".
+e|Como se toca o teremim, um dos primeiros instrumentos eletrônicos?|Sem encostar nele|Com os pés|Soprando|Com um arco|As mãos mudam o campo em volta das antenas.
+e|Que sambista entrou para a ala de compositores do Império Serrano em 1965?|Dona Ivone Lara|Clementina de Jesus|Jovelina Pérola Negra|Leci Brandão|Ela abriu caminho para as mulheres no samba-enredo.|fonte
+e|Qual banda gravou "Bela Lugosi's Dead", marco do rock gótico?|Bauhaus|The Cure|Siouxsie and the Banshees|Joy Division|A música tem mais de nove minutos.

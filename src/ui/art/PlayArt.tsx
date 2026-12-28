@@ -97,6 +97,17 @@ const ART: Record<GameId, ReactNode> = {
       <path className="ink" d="M92 62 C92 50 110 50 110 62 C110 70 103 70 103 77 L98 77 C98 68 105 68 105 62 C105 57 97 57 97 63Z M98 80 h6 v6 h-6Z" />
     </>
   ),
+  // Botão de auditório disparando, com a dúvida estampada.
+  sabendo: (
+    <>
+      <path className="ink" d="M57 2 L64 2 L62 26 L59 26Z M30 8 L37 5 L46 27 L43 29Z M84 5 L91 8 L78 29 L75 27Z M8 26 L13 20 L32 36 L30 39Z M108 20 L113 26 L91 39 L89 36Z M2 52 L4 45 L24 52 L23 55Z M117 45 L119 52 L98 55 L97 52Z" />
+      <path className="ink" d="M8 100 L16 90 L104 90 L112 100 L116 120 L4 120Z" />
+      <path className="cut" d="M14 104 h92 v3.500 h-92Z M12 112 h12 v3 h-12Z M30 112 h12 v3 h-12Z M48 112 h12 v3 h-12Z M66 112 h12 v3 h-12Z M84 112 h12 v3 h-12Z" />
+      <path className="wood" d="M22 90 C20 58 36 38 60 38 C84 38 100 58 98 90Z" />
+      <path className="ink" d="M46 60 C46 44 75 44 74 60 C73 70 64 69 64 77 L56 77 C55 65 65 66 65 60 C65 54 55 54 55 61Z M56 80 h8.500 v7 h-8.500Z" />
+      <path className="ink" d="M31 78 C31 65 36 56 43 51 L45 54 C39 59 36 67 36 78Z M89 78 C89 70 87 64 84 59 L81 61 C83 66 84 71 84 78Z" />
+    </>
+  ),
   // Duas cabeças, um balão com coração no meio.
   amigos: (
     <>
@@ -112,6 +123,25 @@ const ART: Record<GameId, ReactNode> = {
 export const PlayArt = ({ id, className = '' }: { id: PlayId; className?: string }) =>
   isGame(id) ? <svg className={`mode-art ${className}`} viewBox="0 0 120 122" aria-hidden="true">{ART[id]}</svg> : <ModeArt mode={id} className={className} />;
 
+/** Marca de cada modalidade do Tá Sabendo?. */
+const WAYS: Record<string, string> = {
+  // Estrela no palco.
+  classico: 'M24 1 L28 12 L40 12 L31 19 L34 31 L24 24 L14 31 L17 19 L8 12 L20 12Z M3 35 L45 34 L47 46 L1 46Z M8 39 V42 H40 V39Z',
+  // A pergunta sai de um e vai para outro.
+  passa: 'M2 31 C5 12 21 5 32 12 L35 3 L47 19 L27 26 L30 18 C20 14 12 20 11 32Z M3 37 L45 36 L44 43 L4 44Z',
+  // Espadas cruzadas.
+  duelo: 'M4 2 L12 5 L24 19 L36 5 L44 2 L42 10 L29 25 L34 31 L38 27 L41 31 L36 35 L45 43 L42 46 L33 38 L29 43 L25 40 L29 36 L24 30 L19 36 L23 40 L19 43 L15 38 L6 46 L3 43 L12 35 L7 31 L10 27 L14 31 L19 25 L6 10Z',
+  // Pilha de fichas.
+  tudo: 'M24 2 C36 2 45 6 45 11 C45 16 36 20 24 20 C12 20 3 16 3 11 C3 6 12 2 24 2Z M24 7 C18 7 13 9 13 11 C13 13 18 15 24 15 C30 15 35 13 35 11 C35 9 30 7 24 7Z M3 17 C8 25 40 25 45 17 V23 C45 28 36 32 24 32 C12 32 3 28 3 23Z M3 29 C8 37 40 37 45 29 V36 C45 41 36 45 24 45 C12 45 3 41 3 36Z',
+  // Raio.
+  relampago: 'M31 0 L7 27 L21 27 L14 48 L42 18 L28 18 L37 1Z',
+  // Coração rachado.
+  sobrevivencia: 'M24 46 C4 32 0 19 5 11 C10 3 20 4 24 13 C28 4 38 3 43 11 C48 19 44 32 24 46Z M25 13 L18 24 L25 28 L19 39 L33 26 L25 22 L30 12Z',
+  // Bandeiras de dois times.
+  equipes: 'M4 2 L9 2 L9 5 L25 8 L20 14 L25 21 L9 23 L9 46 L4 46Z M39 18 L44 18 L44 46 L39 46 L39 40 L23 37 L28 31 L23 25 L39 22Z',
+};
+export const WayArt = ({ id }: { id: string }) => <svg className="way-art" viewBox="0 0 48 48" aria-hidden="true"><path fillRule="evenodd" d={WAYS[id]} /></svg>;
+
 /** Selo de cada família, no cabeçalho da fileira. */
 const SEALS: Record<FamilyId, string> = {
   // Máscara de meio rosto.
@@ -122,6 +152,8 @@ const SEALS: Record<FamilyId, string> = {
   desafios: 'M30 1 L8 27 L21 27 L15 47 L41 18 L28 18 L36 2Z',
   // Balão de São João.
   festa: 'M24 2 L42 18 L34 34 L14 34 L6 18Z M24 9 L14 18 L24 28 L34 18Z M19 37 h10 l-2 9 h-6Z',
+  // Lâmpada acesa.
+  saber: 'M24 9 C33 9 39 15 39 23 C39 29 34 32 32 37 L16 37 C14 32 9 29 9 23 C9 15 15 9 24 9Z M17 39 H31 V43 L28 47 H20 L17 43Z M22 0 H26 V6 H22Z M3 6 L6 3 L11 8 L8 11Z M45 6 L42 3 L37 8 L40 11Z M0 22 H6 V26 H0Z M42 22 H48 V26 H42Z M19 17 C15 19 14 22 14 25 L18 25 C18 22 19 21 21 20Z',
   // Mãos dadas em coração.
   amigos: 'M24 44 C4 30 0 18 5 10 C11 2 21 5 24 14 C27 5 37 2 43 10 C48 18 44 30 24 44Z M12 13 C9 17 10 22 13 26 L16 24 C13 21 13 17 15 14Z',
 };

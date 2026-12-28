@@ -1,7 +1,7 @@
 /** Formato das configurações, comum aos modos de impostor e aos outros jogos. */
 export type OptionValue = string | number | boolean | string[];
 
-export type OptionGroup = 'papeis' | 'conteudo' | 'tempo' | 'votacao' | 'eliminacao' | 'pontos' | 'especiais';
+export type OptionGroup = 'papeis' | 'conteudo' | 'tempo' | 'votacao' | 'eliminacao' | 'pontos' | 'especiais' | 'ajudas';
 
 /** Títulos das regras avançadas, na ordem em que aparecem. */
 export const OPTION_GROUPS: [OptionGroup, string][] = [
@@ -11,6 +11,7 @@ export const OPTION_GROUPS: [OptionGroup, string][] = [
   ['votacao', 'Votação'],
   ['eliminacao', 'Eliminação'],
   ['especiais', 'Regras especiais'],
+  ['ajudas', 'Ajudas'],
   ['pontos', 'Sorteio e pontos'],
 ];
 

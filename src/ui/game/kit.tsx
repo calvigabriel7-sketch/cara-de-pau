@@ -23,6 +23,7 @@ export const now = () => Date.now();
 export function Stage({ g, title, foot, fit, children }: { g: GameState; title: ReactNode; foot?: ReactNode; fit?: boolean; children: ReactNode }) {
   const exit = useExit();
   const [rules, setRules] = useState(false);
+  const variant = (g.options as { mode?: string }).mode;
   return (
     <>
       <div className={`fam fam-${familyOf(g.game).id} screen`}>
@@ -33,7 +34,7 @@ export function Stage({ g, title, foot, fit, children }: { g: GameState; title: 
           {children}
         </Screen>
       </div>
-      {rules && <Sheet title={listing(g.game).name} onClose={() => setRules(false)}><Rules id={g.game} /></Sheet>}
+      {rules && <Sheet title={listing(g.game, variant).name} onClose={() => setRules(false)}><Rules id={g.game} variant={variant} /></Sheet>}
     </>
   );
 }

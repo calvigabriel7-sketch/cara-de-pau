@@ -4,12 +4,14 @@ import type { GameId, PlayId } from '../games/types';
 export type Route =
   | { name: 'inicio' }
   /** Ficha de um jogo: regras, antes de qualquer cadastro. */
-  | { name: 'modo'; mode: PlayId }
+  | { name: 'modo'; mode: PlayId; variant?: string }
   /** Quem joga. Com `next`, o botão segue para a preparação desse jogo. */
   | { name: 'jogadores'; next?: PlayId }
   /** Turma e configurações, logo antes de começar. */
   | { name: 'preparar'; mode: PlayId }
   | { name: 'proprios'; game: GameId }
+  /** Escrever ou corrigir uma pergunta. Sem `id`, uma nova. */
+  | { name: 'pergunta'; id?: string }
   | { name: 'categorias' }
   | { name: 'categoria'; id: string }
   | { name: 'placar' }

@@ -1,0 +1,83 @@
+> automoveis
+f|Quantas rodas tem um carro de passeio, sem contar o estepe?|4|3|5|6|O estepe é a roda reserva.
+f|Qual pedal faz o carro parar?|Freio|Acelerador|Embreagem|Buzina|Em carros automáticos há só dois pedais.
+f|Qual item de segurança prende o corpo ao banco?|Cinto de segurança|Airbag|Encosto|Capacete|O uso é obrigatório para todos os ocupantes.
+f|O que limpa a água da chuva no vidro da frente do carro?|Palheta|Retrovisor|Radiador|Escapamento|O conjunto todo se chama limpador de para-brisa.
+f|Que cor de luz manda o carro parar no semáforo?|Vermelha|Verde|Amarela|Branca|O amarelo avisa que vai fechar.
+f|Que carro da Volkswagen tem o apelido de um inseto redondo?|Fusca|Gol|Brasília|Kombi|Em inglês ele se chama Beetle, besouro.
+f|Qual combustível brasileiro é feito da cana-de-açúcar?|Etanol|Diesel|Gasolina|GNV|Também se faz etanol de milho.
+f|O que o velocímetro mostra?|A velocidade|A temperatura|O combustível|A hora|No Brasil, em quilômetros por hora.
+f|Para que serve o retrovisor?|Ver o que está atrás|Iluminar a estrada|Medir a velocidade|Esfriar o motor|O carro tem um interno e dois externos.
+f|O que se usa para levantar o carro na troca do pneu?|Macaco|Chave de fenda|Martelo|Guincho|Ele só deve ser usado em piso firme e plano.
+f|Qual destes veículos leva muitos passageiros?|Ônibus|Moto|Triciclo|Trator|Um ônibus urbano leva dezenas de pessoas.
+f|Onde fica o estepe na maioria dos carros de passeio?|No porta-malas|No motor|No teto|No painel|Muitas vezes ele fica embaixo do assoalho.
+f|Que peça produz a faísca que queima a gasolina no motor?|Vela|Farol|Bateria|Correia|Cada cilindro costuma ter pelo menos uma.
+f|O que é um carro conversível?|O que tem teto que abre ou sai|O que anda na água|O que troca de cor|O que só anda de ré|Também é chamado de cabriolet.
+f|Qual destes carros é uma caminhonete com caçamba?|Fiat Strada|Fiat Uno|Honda Civic|Chevrolet Onix|A Strada é uma picape compacta.
+f|O que faz a buzina?|Emite um aviso sonoro|Limpa o vidro|Liga o farol|Abre a porta|O uso à noite em área urbana tem restrições.
+f|Que bolsa infla em uma batida para proteger os ocupantes?|Airbag|Estepe|Câmara de ar|Encosto|Ela enche em milésimos de segundo.
+f|A marca Ferrari é de que país?|Itália|França|Alemanha|Inglaterra|A sede fica em Maranello.
+f|Como se chama a luz que mostra para que lado o carro vai virar?|Seta|Farol alto|Luz de ré|Neblina|O nome oficial é luz indicadora de direção.
+f|O que mostra o ponteiro que vai de "E" a "F" em muitos painéis?|O nível do combustível|A velocidade|A marcha|A temperatura do óleo|E é de empty, vazio, e F, de full, cheio.
+f|Quantas portas laterais tem um carro chamado de "duas portas"?|2|3|4|1|A tampa do porta-malas não entra nessa conta.
+f|Qual veículo é usado para puxar carros quebrados?|Guincho|Trator|Ambulância|Betoneira|Também é chamado de reboque.
+f|Qual parte do carro o motorista gira para fazer curvas?|Volante|Câmbio|Pedal|Capô|Em carros antigos, era bem mais pesado de girar.
+f|Quem dirige um táxi é chamado de quê?|Taxista|Maquinista|Piloto|Cobrador|Maquinista conduz trem.
+m|Qual marca fabrica o Mustang?|Ford|Chevrolet|Dodge|Pontiac|Ele foi lançado em 1964.
+m|Qual marca fabrica o Corolla?|Toyota|Honda|Nissan|Hyundai|Ele existe desde 1966.
+m|O que significa a sigla ABS, ligada aos freios?|Sistema antitravamento|Freio automático de subida|Sistema de bolsas de ar|Freio a tambor|Ele impede que as rodas travem na freada.
+m|Qual foi o carro que popularizou a linha de montagem, no começo do século 20?|Ford T|Fusca|Cadillac V8|Citroën 2CV|Ele foi lançado em 1908.
+m|De que país é a marca Volvo?|Suécia|Alemanha|Dinamarca|Finlândia|A Volvo criou o cinto de três pontos, em 1959.
+m|Qual marca tem uma estrela de três pontas como símbolo?|Mercedes-Benz|Subaru|Mitsubishi|Audi|As pontas representam terra, água e ar.
+m|Qual marca usa quatro argolas entrelaçadas no logotipo?|Audi|Opel|Toyota|Volkswagen|Elas lembram a união de quatro empresas alemãs.
+m|Para que serve a embreagem?|Soltar o motor do câmbio na troca de marcha|Segurar o carro parado em descidas|Baixar a temperatura do motor|Aumentar a força dos faróis|Sem ela, as marchas arranhariam.
+m|Qual carro da Fiat, lançado em 1984 no Brasil, virou sinônimo de carro popular?|Uno|Palio|147|Tipo|Ele ganhou o apelido carinhoso de "botinha ortopédica".
+m|Qual fluido circula no radiador para controlar a temperatura do motor?|Líquido de arrefecimento|Óleo de freio|Gasolina|Fluido de direção|É água com aditivo.
+m|Qual foi o primeiro carro nacional da Fiat, feito em Betim a partir de 1976?|147|Uno|Tipo|Tempra|Ele também foi o primeiro carro a álcool feito em série.
+m|Qual marca faz o modelo 911?|Porsche|BMW|Ferrari|Jaguar|Ele estreou nos anos 1960, com motor atrás.
+m|De que país é a marca Hyundai?|Coreia do Sul|Japão|China|Índia|O nome quer dizer modernidade.
+m|O que é um motor "flex" no Brasil?|Funciona com etanol e gasolina|Funciona com diesel e gás|Tem peças que dobram|Só anda na cidade|Os dois podem ser misturados em qualquer proporção.
+m|Qual foi o utilitário da Volkswagen que virou símbolo hippie?|Kombi|Fusca|Variant|Saveiro|No Brasil, ela foi feita até 2013.
+m|O que mede o conta-giros?|As rotações do motor|A distância rodada|As voltas da roda|O consumo|A unidade é rpm, rotações por minuto.
+m|Que peça transforma os gases tóxicos do escapamento em menos nocivos?|Catalisador|Carburador|Alternador|Radiador|Ele usa metais como platina e ródio.
+m|O que faz o alternador?|Recarrega a bateria|Troca as marchas|Filtra o ar do motor|Alterna os faróis|Ele transforma o movimento do motor em energia elétrica.
+m|Qual marca francesa tem um leão no logotipo?|Peugeot|Renault|Citroën|Bugatti|O leão já aparecia nas serras feitas pela família Peugeot.
+m|Qual fabricante japonesa também é a maior produtora de motos do mundo?|Honda|Suzuki|Yamaha|Mazda|A Honda começou com motores para bicicletas.
+m|O que quer dizer tração 4x4?|A força vai para as quatro rodas|O carro tem quatro marchas|São quatro lugares|O motor tem quatro cilindros|Ajuda em terrenos com lama ou areia.
+m|Qual destes é um sedã?|Volkswagen Voyage|Volkswagen Gol|Volkswagen Saveiro|Volkswagen Kombi|O Voyage é a versão de três volumes do Gol.
+m|Qual marca produz o esportivo Corvette?|Chevrolet|Ford|Dodge|Chrysler|Ele foi lançado em 1953.
+m|Em um carro com câmbio automático, o que quer dizer a letra P?|Estacionar|Potência|Piloto|Partida rápida|Vem do inglês park.
+m|Qual é a marca de luxo do grupo Toyota?|Lexus|Acura|Infiniti|Genesis|Acura é da Honda e Infiniti, da Nissan.
+m|Qual filme tem o DeLorean como máquina do tempo?|De Volta para o Futuro|Velozes e Furiosos|Se Meu Fusca Falasse|Mad Max|O carro precisava chegar a 88 milhas por hora.
+m|Qual combustível se usa na maioria dos caminhões no Brasil?|Diesel|Gasolina comum|Etanol|Querosene|O motor a diesel queima por compressão, sem vela.
+m|O que é aquaplanagem?|O pneu perder contato com a pista molhada|O carro ser lavado sem água|O motor funcionar embaixo d'água|A suspensão subir na chuva|Pneu gasto e velocidade alta aumentam o risco.
+m|Qual montadora fez os modelos Opala, Chevette e Monza?|Chevrolet|Ford|Fiat|Volkswagen|O Opala foi o primeiro carro de passeio da marca no Brasil.
+d|Quem é considerado o criador do automóvel com motor a gasolina, patenteado em 1886?|Karl Benz|Henry Ford|Rudolf Diesel|Ferdinand Porsche|O veículo dele tinha três rodas.
+d|Quem foi a primeira pessoa a fazer uma longa viagem de carro, em 1888?|Bertha Benz|Louise Sarazin|Emile Levassor|Gottlieb Daimler|Ela dirigiu cerca de 100 km com os dois filhos.
+d|Qual engenheiro projetou o Fusca original?|Ferdinand Porsche|Wilhelm Maybach|Enzo Ferrari|Nikolaus Otto|O projeto é dos anos 1930.
+d|Que marca brasileira de carros fez o BR-800, nos anos 1980?|Gurgel|Puma|Troller|Miura|O fundador era o engenheiro João Gurgel.
+d|Qual ciclo de motor tem os tempos admissão, compressão, combustão e escape?|Otto|Stirling|Rankine|Carnot|É o ciclo dos motores a gasolina de quatro tempos.
+d|Qual marca é conhecida pelo motor rotativo Wankel no RX-7?|Mazda|Nissan|Subaru|Mitsubishi|No lugar de pistões, há um rotor triangular.
+d|Qual peça transforma o sobe e desce dos pistões em rotação?|Virabrequim|Comando de válvulas|Diferencial|Cabeçote|A biela liga cada pistão ao virabrequim.
+d|Para que serve o diferencial?|Deixar uma roda girar mais que a outra|Dividir o combustível nos cilindros|Mudar a relação das marchas|Equilibrar a luz dos faróis|Na curva, a roda de fora percorre um caminho maior.
+d|O que inspirou o touro do logotipo da Lamborghini?|O signo do fundador|Uma tourada de Madri|O brasão de Bolonha|Um time de futebol|Ferruccio Lamborghini era do signo de Touro.
+d|O que Ferruccio Lamborghini fabricava antes dos carros esportivos?|Tratores|Aviões|Barcos|Bicicletas|A fábrica de tratores deu origem à fortuna dele.
+d|Qual montadora lançou o Prius, primeiro híbrido produzido em grande escala?|Toyota|Honda|Tesla|Ford|Ele chegou ao mercado japonês em 1997.
+d|O que quer dizer a sigla BMW?|Fábrica de Motores da Baviera|Marca de Berlim e Munique|Bom Motor do Mundo|Motores Bosch e Wagner|Em alemão, Bayerische Motoren Werke.
+d|Qual marca somava mais vitórias nas 24 Horas de Le Mans até 2023?|Porsche|Ferrari|Audi|Jaguar|A Porsche tinha 19 vitórias gerais, contra 13 da Audi.|data|fonte
+d|Que carro James Bond dirige em "Goldfinger", com assento ejetor?|Aston Martin DB5|Lotus Esprit|BMW Z3|Jaguar E-Type|O filme é de 1964.
+d|O que mede a octanagem da gasolina?|A resistência à detonação|A pureza da água|O peso|A cor|Motores com alta compressão pedem octanagem maior.
+d|Qual destas marcas é tcheca?|Skoda|Seat|Lancia|Saab|Seat é espanhola, Lancia, italiana, e Saab, sueca.
+d|Qual destes carros foi feito no Brasil pela Willys-Overland nos anos 1960?|Aero Willys|DKW Belcar|Simca Chambord|FNM 2000|Os outros eram da Vemag, da Simca e da FNM.
+d|Qual é considerado o primeiro carro produzido em série no Brasil, em 1956?|Romi-Isetta|Fusca|Simca Chambord|Ford Galaxie|Ele tinha uma única porta, na frente.|fonte
+d|O que é o "chassi" de um veículo?|A estrutura que sustenta o conjunto|O painel com os mostradores|O sistema de fios e fusíveis|A forração dos bancos e portas|O número do chassi identifica cada veículo.
+e|Qual carro foi o primeiro de produção a passar de 400 km/h, em 2005?|Bugatti Veyron|McLaren F1|Ferrari Enzo|Koenigsegg CCR|O motor tem 16 cilindros e quatro turbos.|fonte
+e|Que nome tem o Fusca no filme da Disney, com o número 53?|Herbie|Kitt|Bumblebee|Christine|A primeira aventura dele é de 1968.
+e|Quem inventou o limpador de para-brisa manual, patenteado em 1903?|Mary Anderson|Florence Lawrence|Bertha Benz|Alice Ramsey|Ela teve a ideia ao ver bondes parando na neve em Nova York.
+e|Qual engenheiro da Volvo criou o cinto de três pontos?|Nils Bohlin|Béla Barényi|Ralph Teetor|André Citroën|A Volvo liberou a patente para todas as marcas.
+e|Qual montadora fez o Trabant, símbolo da Alemanha Oriental?|VEB Sachsenring|Wartburg|Auto Union|Borgward|A carroceria usava um plástico reforçado chamado Duroplast.
+e|O que indicava o número no nome do Fusca 1300?|A cilindrada do motor|O peso em quilos|O ano do projeto|O preço em dólares|Eram cerca de 1.300 centímetros cúbicos.
+e|Qual carro ganhou o título de Carro do Século, em 1999?|Ford T|Fusca|Mini|Citroën DS|O Mini ficou em segundo lugar.
+e|Quem desenhou o Miura, da Lamborghini, pela Bertone?|Marcello Gandini|Giorgetto Giugiaro|Battista Pininfarina|Flaminio Bertoni|Gandini também desenhou o Countach.
+e|Qual carro francês de 1955 ficou famoso pela suspensão hidropneumática?|Citroën DS|Renault 4CV|Peugeot 403|Simca Aronde|Ele subia e descia sozinho ao ligar.
+e|Qual foi o circuito brasileiro que recebeu a Fórmula 1 antes de voltar a Interlagos em 1990?|Jacarepaguá|Goiânia|Tarumã|Curitiba|O autódromo do Rio foi demolido em 2012.

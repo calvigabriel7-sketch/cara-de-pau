@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { SabendoState } from '../../src/games/sabendo/types';
 
 class MemoryStorage {
   data = new Map<string, string>();
@@ -11,7 +12,7 @@ vi.stubGlobal('localStorage', storage);
 
 const { runMigrations } = await import('../../src/store/storage');
 const { useRoster, splitNames } = await import('../../src/store/roster');
-const { useSettings, modeOptions, gameOptions } = await import('../../src/store/settings');
+const { useSettings, modeOptions, gameOptions, chosenVariant, saveKey, nowPlaying } = await import('../../src/store/settings');
 const { useWords } = await import('../../src/store/words');
 const { useRecords } = await import('../../src/store/records');
 const { useMatch, startProblem, supply } = await import('../../src/store/match');
@@ -23,6 +24,8 @@ const { startPlay, playProblem, clearTable } = await import('../../src/store/tab
 const eununca = await import('../../src/games/eununca/engine');
 const duvido = await import('../../src/games/duvido/engine');
 const provavel = await import('../../src/games/provavel/engine');
+const sabendo = await import('../../src/games/sabendo/engine');
+const { quizRate } = await import('../../src/engine/stats');
 const { parseChangelog } = await import('../../src/pwa/changelog');
 
 const saved = (name: string) => JSON.parse(storage.getItem(`cdp:${name}`)!) as { state: Record<string, unknown>; version: number };
@@ -297,6 +300,97 @@ describe('jogos novos na mesa', () => {
     await duel();
     expect(useRecords.getState().crews[beach]!.matches).toBe(2);
     expect(useRecords.getState().history[0]!.crew).toBeUndefined();
+  });
+});
+
+describe('Tá Sabendo?', () => {
+  const g = () => useGame.getState();
+  const crew = (names: string) => { clearTable(); useRoster.setState({ players: [], groupId: null }); useRoster.getState().add(names); };
+  /** Joga até o fim: o primeiro da ordem acerta tudo, os outros erram. */
+  const finish = () => {
+    let now = 1000;
+    for (let i = 0; i < 500 && !g().game!.outcome; i++) {
+      now += 2000;
+      g().play((x) => {
+        const s = x as SabendoState;
+        if (s.stage === 'vez' || s.stage === 'chave') return sabendo.begin(s, now);
+        if (s.stage === 'pergunta') return sabendo.answer(s, s.q!.by === s.order[0] ? s.q!.right : (s.q!.right + 1) % 4, now);
+        return sabendo.moveOn(s);
+      });
+    }
+    return g().game!;
+  };
+
+  it('cada modalidade guarda as próprias escolhas, e trocar não perde nada', () => {
+    const s = useSettings.getState();
+    s.setOptions('sabendo', {});
+    expect(chosenVariant('sabendo')!.id).toBe('classico');
+    expect(chosenVariant('duvido')).toBeNull();
+    expect(saveKey('duvido')).toBe('duvido');
+    s.setOption(saveKey('sabendo'), 'rounds', 12);
+    s.setOption('sabendo', 'mode', 'tudo');
+    expect(saveKey('sabendo')).toBe('sabendo:tudo');
+    expect(nowPlaying('sabendo')).toMatchObject({ id: 'sabendo', name: 'Tudo ou Nada', max: 16 });
+    // O padrão é o da modalidade, não o do jogo nem o da outra.
+    expect(gameOptions('sabendo')).toMatchObject({ mode: 'tudo', rounds: 6, finale: true });
+    s.setOption(saveKey('sabendo'), 'rounds', 3);
+    s.setOption('sabendo', 'mode', 'classico');
+    expect(gameOptions('sabendo')).toMatchObject({ mode: 'classico', rounds: 12, finale: false });
+    s.setOptions(saveKey('sabendo'), {});
+    s.setOption('sabendo', 'mode', 'tudo');
+    expect(gameOptions('sabendo')).toMatchObject({ rounds: 3 });
+    // Modalidade que não existe mais não derruba o app.
+    s.setOption('sabendo', 'mode', 'extinta');
+    expect(chosenVariant('sabendo')!.id).toBe('classico');
+    s.setOption('sabendo', 'mode', 'classico');
+  });
+
+  it('o mínimo de gente é o da modalidade', () => {
+    crew('Ana, Beto, Caio');
+    useSettings.getState().setOption('sabendo', 'mode', 'equipes');
+    expect(playProblem('sabendo')).toMatch(/Quiz em Equipes.*4 pessoas/);
+    useSettings.getState().setOption('sabendo', 'mode', 'classico');
+    expect(playProblem('sabendo')).toBeNull();
+  });
+
+  it('acertos entram nas estatísticas de cada um, e o histórico diz a modalidade', async () => {
+    useRecords.getState().resetStats();
+    useRecords.getState().clearRecent();
+    crew('Ana, Beto, Caio');
+    useSettings.getState().setOptions('sabendo:classico', { rounds: 6 });
+    await startPlay('sabendo');
+    const end = finish();
+    expect(end.outcome).toMatchObject({ variant: 'Quiz Clássico' });
+    const r = useRecords.getState();
+    expect(r.history).toHaveLength(1);
+    expect(r.history[0]).toMatchObject({ mode: 'sabendo', variant: 'Quiz Clássico', players: 3 });
+    const [ace, other] = [end.outcome!.winners[0]!, end.players.find((p) => p.id !== end.outcome!.winners[0])!.id];
+    expect(r.stats[ace]!.quiz).toMatchObject({ asked: 6, right: 6 });
+    expect(quizRate(r.stats[ace]!)).toBe(100);
+    expect(quizRate(r.stats[other]!)).toBe(0);
+    expect(Object.values(r.stats[ace]!.quiz!.cats).reduce((n, [asked]) => n + asked, 0)).toBe(6);
+    // Todas as perguntas que apareceram ficam na lista das que demoram a voltar.
+    expect(r.seen.sabendo).toHaveLength(end.used.length);
+
+    // A partida seguinte soma e não repete pergunta.
+    await startPlay('sabendo');
+    const again = finish();
+    for (const id of again.used) expect(end.used).not.toContain(id);
+    expect(useRecords.getState().stats[ace]!.quiz!.asked).toBe(12);
+    // Partida de outro jogo não mexe no aproveitamento.
+    expect(useRecords.getState().stats[ace]!.by!.duvido).toBeUndefined();
+  });
+
+  it('as da turma entram inteiras, sem o limite de tamanho das outras, e respeitam o total', () => {
+    const o = useOwn.getState();
+    const long = 'x'.repeat(400);
+    expect(o.put('sabendo', 'pergunta', [long, long, 'b'])).toBe(2);
+    const id = ownItems('sabendo').find((x) => x.text === long)!.id;
+    expect(o.put('sabendo', 'pergunta', ['corrigida'], id)).toBe(1);
+    expect(ownItems('sabendo').map((x) => x.text).sort()).toEqual(['b', 'corrigida']);
+    expect(o.put('sabendo', 'pergunta', Array.from({ length: 700 }, (_, i) => `p${i}`))).toBe(498);
+    expect(ownItems('sabendo')).toHaveLength(500);
+    for (const x of [...ownItems('sabendo')]) o.remove('sabendo', x.id);
   });
 });
 

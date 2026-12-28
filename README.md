@@ -4,12 +4,14 @@ Uma coleção de jogos para a roda inteira com um celular só: impostor, deduç�
 
 **Jogar:** https://calvigabriel7-sketch.github.io/cara-de-pau/
 
-- 24 jogos, de 2 a 24 pessoas:
+- 25 jogos, de 2 a 24 pessoas:
   - **Impostor:** Clássico, com Pista, Invisível, Identidades Misturadas, Mímica, Desenho Coletivo, História Sabotada, Misterioso, Caos e Roleta.
+  - **Perguntas e respostas:** Tá Sabendo?, com sete modalidades (Quiz Clássico, Passa a Vez, Duelo, Tudo ou Nada, Relâmpago, Sobrevivência e Quiz em Equipes).
   - **Dedução social:** Cidade Dorme, Local Secreto, Pergunta Diferente, Sabe Demais e Duas Facções.
   - **Desafios e blefe:** Duvido!, Palavra Proibida, Quem Sou Eu? e Telefone Sem Fio.
   - **Festa:** Eu Nunca, Verdade ou Desafio, Quem É Mais Provável? e Escolha Impossível.
   - **Entre amigos:** Conhece Teus Amigos?
+- Mais de 2.000 perguntas de conhecimento em 24 categorias, com quatro níveis e explicação.
 - Mais de 1.300 palavras e milhares de perguntas, desafios, frases e identidades em português.
 - Regras ajustáveis em cada jogo, com conjuntos prontos (Casual, Rápido, Competitivo) e as últimas escolhas guardadas.
 - Conteúdo da turma, grupos salvos, campeonatos, placar e estatísticas.

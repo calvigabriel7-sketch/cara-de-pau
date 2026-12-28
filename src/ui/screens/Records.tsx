@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ranking, trophies } from '../../engine/stats';
-import { listing } from '../../games/catalog';
+import { quizRate, ranking, trophies, type PlayerStats } from '../../engine/stats';
+import { GAMES, listing } from '../../games/catalog';
 import type { PlayId } from '../../games/types';
 import { useRecords, type Session } from '../../store/records';
 import { Face } from '../art/Face';
@@ -14,6 +14,17 @@ const day = (at: number) => new Date(at).toLocaleDateString('pt-BR', { day: '2-d
 function best(by: Partial<Record<PlayId, { played: number; won: number }>> | undefined): string {
   const top = Object.entries(by ?? {}).sort((a, b) => b[1].won - a[1].won || b[1].played - a[1].played)[0];
   return top ? ` ${top[1].won ? 'Melhor em' : 'Joga mais'} ${listing(top[0] as PlayId).name}.` : '';
+}
+
+/** Como a pessoa vai nas perguntas: acerto geral e a categoria em que mais acerta. */
+function knows(s: PlayerStats): string {
+  const rate = quizRate(s);
+  if (rate === null) return '';
+  const top = Object.entries(s.quiz!.cats).flatMap(([id, [asked, right]]) => {
+    const name = GAMES.sabendo.packs!.find((p) => p.id === id)?.name;
+    return name && asked >= 3 && right * 2 > asked ? [{ name, share: right / asked, right }] : [];
+  }).sort((a, b) => b.share - a.share || b.right - a.right)[0];
+  return ` Acerta ${rate}% das perguntas${top ? `, mais em ${top.name}` : ''}.`;
 }
 
 export function Records() {
@@ -77,7 +88,7 @@ export function Records() {
               {people.map((p, i) => (
                 <li key={p.id}>
                   <span className="pl num">{i + 1}</span><Face id={p.avatar} />
-                  <span className="nm" style={{ whiteSpace: 'normal' }}>{p.name}<span className="sub" style={{ display: 'block' }}>{p.wins} de {p.matches} vencidas.{p.asImpostor > 0 && ` Em segredo ${p.asImpostor}, venceu ${p.impostorWins}.`}{best(p.by)}</span></span>
+                  <span className="nm" style={{ whiteSpace: 'normal' }}>{p.name}<span className="sub" style={{ display: 'block' }}>{p.wins} de {p.matches} vencidas.{p.asImpostor > 0 && ` Em segredo ${p.asImpostor}, venceu ${p.impostorWins}.`}{best(p.by)}{knows(p)}</span></span>
                   <span className="pt num">{p.points}</span>
                 </li>
               ))}
@@ -102,7 +113,7 @@ export function Records() {
             {history.map((h) => (
               <li key={h.id} className="item">
                 <span>
-                  <b>{listing(h.mode).name}{h.truth && `: ${h.truth}`}</b>
+                  <b>{h.variant ? `${listing(h.mode).name} ${h.variant}` : listing(h.mode).name}{h.truth && `: ${h.truth}`}</b>
                   <span className="s">{h.crew && `${h.crew}. `}{h.winners.length ? `Venceu: ${h.winners.length > 5 ? `${h.winners.slice(0, 5).join(', ')} e mais ${h.winners.length - 5}` : h.winners.join(', ')}` : 'Sem vencedor'}</span>
                 </span>
                 <span className="s">{day(h.at)}</span>

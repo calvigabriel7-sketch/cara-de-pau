@@ -2,6 +2,15 @@
 
 Cada versão tem uma lista curta, escrita para quem joga. O próprio app mostra estas linhas depois de atualizar.
 
+## [2.3.0] - 2026-12-28
+
+- Jogo novo: Tá Sabendo? São mais de 2.000 perguntas em 24 categorias, de futebol a Rio Grande do Sul, em quatro níveis.
+- Sete jeitos de jogar: Quiz Clássico, Passa a Vez, Duelo, Tudo ou Nada, Relâmpago, Sobrevivência e Quiz em Equipes. Cada um guarda as próprias regras.
+- Ajudas para apertos: tirar duas respostas, perguntar a alguém, trocar a pergunta, valer o dobro, mais tempo, escolher a categoria e recuperar uma vida.
+- Duelos com chave de mata-mata ou todos contra todos, times com nome e cor, e pódio no fim.
+- Escrevam as perguntas da turma, com categorias próprias, e passem a lista para outro celular.
+- O placar geral mostra quanto cada um acerta e em que assunto manda melhor.
+
 ## [2.2.0] - 2026-12-28
 
 - Quem Sou Eu?, uma por pessoa: ouviu um não? Toque na metade de baixo da tela e passe o celular. Seu nome é o mesmo quando ele voltar.

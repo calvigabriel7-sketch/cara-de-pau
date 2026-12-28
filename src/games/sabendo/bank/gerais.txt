@@ -1,0 +1,86 @@
+> gerais
+f|Quantos dias tem um ano bissexto?|366|365|364|360|O dia a mais é 29 de fevereiro.
+f|Quantas horas há em dois dias?|48|24|36|72|São 24 horas em cada dia.
+f|Qual cor se forma ao misturar tinta azul com amarela?|Verde|Roxo|Laranja|Marrom|Azul e amarelo são primárias; juntas dão verde.
+f|Quantos lados tem um hexágono?|6|5|7|8|Hexa vem do grego e quer dizer seis.
+f|Quantas letras tem o alfabeto da língua portuguesa?|26|23|24|27|K, W e Y entraram oficialmente com o Acordo Ortográfico.
+f|Em que mês se comemora o Natal?|Dezembro|Novembro|Janeiro|Junho|O Natal é celebrado em 25 de dezembro.
+f|Qual objeto se usa para medir a temperatura do corpo?|Termômetro|Barômetro|Cronômetro|Velocímetro|Barômetro mede pressão do ar, e cronômetro, tempo.
+f|Quantos minutos tem uma hora e meia?|90|60|75|120|São 60 minutos mais 30.
+f|Quantos anos tem um século?|100|10|50|1000|Dez anos são uma década, e mil, um milênio.
+f|Qual destes meses tem 31 dias?|Julho|Junho|Setembro|Novembro|Julho e agosto são vizinhos e os dois têm 31 dias.
+f|Quantos zeros tem o número um milhão?|6|5|7|9|1.000.000: seis zeros.
+f|Qual é o antônimo de "generoso"?|Avarento|Bondoso|Corajoso|Nervoso|Avarento é quem não gosta de dividir nem de gastar.
+f|Qual profissional cuida dos dentes?|Dentista|Oculista|Pediatra|Ortopedista|O nome técnico é cirurgião-dentista.
+f|Quantos jogadores há em uma dupla?|2|3|4|1|Dupla é um conjunto de dois.
+f|Qual é a cor da caixa que, na coleta seletiva brasileira, recebe papel?|Azul|Vermelha|Verde|Amarela|Vermelha é para plástico, verde para vidro e amarela para metal.
+f|Que instrumento aponta sempre para o norte magnético?|Bússola|Luneta|Âncora|Régua|A agulha imantada se alinha ao campo magnético da Terra.
+f|Quantos centavos formam um real?|100|10|50|1000|Cem centavos fazem um real.
+f|Em qual estação do ano as folhas de muitas árvores caem?|Outono|Primavera|Verão|Inverno|As plantas economizam água e energia antes do frio.
+f|Quanto é a metade de 50?|25|20|30|15|25 mais 25 dá 50.
+f|O que um vegetariano não come?|Carne|Arroz|Fruta|Legume|A dieta vegetariana exclui carnes.
+f|Qual destes é um número ímpar?|17|24|38|40|Ímpares não são divisíveis por 2.
+f|Que nome se dá ao conjunto de estrelas que forma uma figura no céu?|Constelação|Galáxia|Eclipse|Cometa|O Cruzeiro do Sul é uma constelação.
+f|Quantos quartos de hora há em uma hora?|4|2|3|6|Cada quarto de hora tem 15 minutos.
+f|Qual é o plural de "cidadão"?|Cidadãos|Cidadões|Cidadães|Cidadãoses|Cidadão faz o plural só com o acréscimo do s.
+f|Qual sentido usamos com o nariz?|Olfato|Tato|Paladar|Audição|O olfato percebe os cheiros.
+m|Qual destes algarismos romanos vale 50?|L|C|D|M|C vale 100, D vale 500 e M vale 1000.
+m|Quantos graus tem um ângulo reto?|90|45|60|180|É o canto de um quadrado.
+m|Quantas cordas tem um violino?|4|5|6|8|São afinadas em sol, ré, lá e mi.
+m|Quem estuda fósseis é chamado de quê?|Paleontólogo|Arqueólogo|Geógrafo|Astrólogo|O arqueólogo estuda vestígios de povos humanos.
+m|Qual idioma tem mais falantes nativos no mundo?|Mandarim|Inglês|Espanhol|Hindi|O inglês lidera quando se somam os que aprenderam depois.
+m|O que quer dizer a sigla ONU?|Organização das Nações Unidas|Ordem Nacional Unificada|Organização dos Negócios Unidos|Oficina das Nações do Universo|Foi criada em 1945, depois da Segunda Guerra.
+m|Quantas casas tem um tabuleiro de xadrez?|64|48|72|100|São oito linhas por oito colunas.
+m|Qual destes é o maior número primo menor que 20?|19|17|15|13|19 só se divide por 1 e por ele mesmo.
+m|O que mede a escala Richter?|A força dos terremotos|A velocidade do vento|O som|A acidez|Ela mede a energia liberada pelo tremor.
+m|Qual é a moeda oficial do Japão?|Iene|Yuan|Won|Baht|Yuan é da China, won da Coreia do Sul e baht da Tailândia.
+m|Que nome se dá ao medo intenso de lugares fechados?|Claustrofobia|Aracnofobia|Acrofobia|Agorafobia|Acrofobia é medo de altura.
+m|Qual pedra preciosa é conhecida pela cor vermelha?|Rubi|Safira|Esmeralda|Ametista|A esmeralda é verde e a ametista, roxa.
+m|Quanto é 15% de 200?|30|15|20|45|10% são 20, mais 5%, que são 10.
+m|Qual destas palavras está escrita corretamente?|Exceção|Excessão|Exeção|Esceção|Vem de excetuar, com xc e ç.
+m|Quem escreveu "Dom Quixote"?|Miguel de Cervantes|William Shakespeare|Luís de Camões|Dante Alighieri|A primeira parte saiu em 1605, na Espanha.
+m|Quantos anos duram as bodas de prata?|25|20|30|50|As de ouro são de 50 anos.
+m|O que faz um apicultor?|Cria abelhas|Cria peixes|Planta uvas|Cuida de pássaros|Apis é abelha em latim.
+m|Em qual país nasceu o papel, segundo a tradição histórica?|China|Egito|Grécia|Índia|O invento é atribuído a Cai Lun, por volta do ano 105.
+m|Que planeta tem os anéis mais visíveis do Sistema Solar?|Saturno|Marte|Vênus|Mercúrio|Eles são feitos de gelo e rocha.
+m|Qual é o nome do pó usado para fazer pão crescer?|Fermento|Amido|Gelatina|Corante|O fermento libera gás carbônico na massa.
+m|Qual é o feminino de "cavaleiro"?|Amazona|Cavalheira|Égua|Dama|Dama é o feminino de cavalheiro.
+m|Quantos milímetros há em um metro?|1.000|100|10|10.000|Cada centímetro tem dez milímetros.
+m|Que nome recebe o conjunto de lobos?|Alcateia|Matilha|Manada|Cardume|Matilha é de cães, e cardume, de peixes.
+m|Qual destes meses fica exatamente entre março e maio?|Abril|Fevereiro|Junho|Julho|É o quarto mês do ano.
+m|O que significa o verbo "procrastinar"?|Deixar para depois|Falar demais|Dormir cedo|Pedir perdão|Vem do latim cras, que quer dizer amanhã.
+m|Qual figura geométrica tem três lados de medidas iguais?|Triângulo equilátero|Triângulo escaleno|Losango|Trapézio|No escaleno, os três lados são diferentes.
+m|Que gás os refrigerantes têm para formar bolhas?|Gás carbônico|Oxigênio|Hélio|Hidrogênio|Ele é dissolvido sob pressão na bebida.
+m|Qual destes países NÃO tem uma moeda chamada dólar?|México|Austrália|Canadá|Nova Zelândia|O México usa o peso.
+d|Qual é a raiz quadrada de 169?|13|12|14|17|13 vezes 13 dá 169.
+d|Em que cidade fica a sede principal da ONU?|Nova York|Genebra|Paris|Washington|Genebra abriga outro grande escritório da organização.
+d|O que um numismata coleciona?|Moedas|Selos|Borboletas|Cartões-postais|Quem coleciona selos é filatelista.
+d|Quantos algarismos diferentes usa o sistema binário?|2|8|10|16|Só zero e um.
+d|Qual destes livros foi escrito por George Orwell?|1984|Admirável Mundo Novo|Fahrenheit 451|Laranja Mecânica|Orwell publicou 1984 em 1949.
+d|Que nome se dá à figura de linguagem que exagera de propósito?|Hipérbole|Eufemismo|Metonímia|Antítese|"Morri de rir" é uma hipérbole.
+d|Qual é a soma dos ângulos internos de um triângulo?|180 graus|90 graus|270 graus|360 graus|360 graus é a soma dos ângulos de um quadrilátero.
+d|Quem pintou o teto da Capela Sistina?|Michelangelo|Rafael|Leonardo da Vinci|Botticelli|O trabalho foi feito entre 1508 e 1512.
+d|Quantas peças tem um jogo de dominó comum?|28|24|32|36|É o dominó que vai do duplo branco ao duplo seis.
+d|O que é um palíndromo?|Palavra igual de trás para frente|Palavra sem vogal|Verso sem rima|Frase de duplo sentido|"Arara" e "osso" são palíndromos.
+d|Qual unidade mede a intensidade da corrente elétrica?|Ampere|Volt|Watt|Ohm|Volt mede a tensão, e watt, a potência.
+d|Em que país se originou o tango, junto com o Uruguai?|Argentina|Espanha|Cuba|México|O tango nasceu na região do Rio da Prata.
+d|Que nome se dá ao triângulo que tem dois lados iguais?|Isósceles|Equilátero|Escaleno|Obtuso|No equilátero os três são iguais.
+d|Qual língua antiga deu origem ao português, ao francês e ao italiano?|Latim|Grego|Sânscrito|Aramaico|Por isso são chamadas de línguas neolatinas.
+d|O que significa a expressão latina "carpe diem"?|Aproveite o dia|Penso, logo existo|Vim, vi e venci|Até a morte|A frase é do poeta romano Horácio.
+d|Quantos litros há em um metro cúbico?|1.000|100|500|10.000|Um litro é um cubo de 10 centímetros de lado.
+d|Qual é o próximo número da sequência 1, 1, 2, 3, 5, 8?|13|11|12|15|Na sequência de Fibonacci, cada um é a soma dos dois anteriores.
+d|Que instituição entrega o Nobel da Paz?|O Comitê Norueguês do Nobel|A ONU|A Academia Sueca|O Vaticano|Os outros prêmios são entregues na Suécia.
+d|Quem escreveu "A Metamorfose", em que um homem acorda virado em inseto?|Franz Kafka|Albert Camus|Hermann Hesse|Thomas Mann|O personagem se chama Gregor Samsa.
+d|O que estuda a etimologia?|A origem das palavras|Os insetos|Os costumes dos povos|Os sonhos|Quem estuda insetos é o entomologista.
+d|Que século começou em 1º de janeiro de 1801?|Século 19|Século 18|Século 17|Século 20|O século 19 foi de 1801 a 1900.
+e|Quantas sílabas poéticas tem um verso alexandrino?|12|10|7|14|O verso de dez sílabas é o decassílabo.
+e|Que nome se dá ao estudo das bandeiras?|Vexilologia|Heráldica|Numismática|Toponímia|Heráldica é o estudo dos brasões.
+e|Qual é o nome do número 10 elevado a 100?|Googol|Fatorial|Decilhão|Infinito|A empresa Google tirou o nome daí, com outra grafia.
+e|Quem escreveu "O Nome da Rosa"?|Umberto Eco|Italo Calvino|José Saramago|Primo Levi|O romance policial se passa em um mosteiro medieval.
+e|Qual filósofo é associado à frase "Penso, logo existo"?|René Descartes|Immanuel Kant|Platão|Friedrich Nietzsche|Em latim, "cogito, ergo sum".
+e|O que é um hápax legômeno?|Palavra que só aparece uma vez em um texto|Verso que não segue nenhuma métrica|Erro cometido por um tradutor|Língua que nunca foi escrita|O termo vem do grego e quer dizer "dito uma só vez".
+e|Quantas faces tem um icosaedro?|20|12|10|24|O de 12 faces é o dodecaedro.
+e|Que arquiteto projetou a igreja da Sagrada Família, em Barcelona, na maior parte?|Antoni Gaudí|Le Corbusier|Santiago Calatrava|Frank Gehry|Gaudí trabalhou nela até morrer, em 1926.
+e|Qual destas línguas NÃO é da família indo-europeia?|Húngaro|Persa|Russo|Lituano|O húngaro é parente do finlandês, da família urálica.
+e|Que nome se dá à arte japonesa de consertar cerâmica com ouro?|Kintsugi|Ikebana|Origami|Bonsai|Ikebana é a arte dos arranjos de flores.
+e|Qual destes é um número perfeito, igual à soma dos seus divisores próprios?|28|25|30|36|1 + 2 + 4 + 7 + 14 = 28. O menor deles é o 6.

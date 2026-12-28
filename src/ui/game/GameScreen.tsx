@@ -98,6 +98,7 @@ function Result({ game, mod }: { game: GameState; mod: AnyModule }) {
   const players = useRoster((s) => s.players.length);
   const scored = Object.values(o.points).some((n) => n > 0);
   const party = o.tone !== 'queda';
+  const variant = (game.options as { mode?: string }).mode;
 
   useEffect(() => {
     (party ? sfx.win : sfx.lose)();
@@ -114,7 +115,7 @@ function Result({ game, mod }: { game: GameState; mod: AnyModule }) {
   return (
     <div className={`fam fam-${familyOf(game.game).id} screen`}>
       <Screen
-        title={listing(game.game).name} onBack={null}
+        title={listing(game.game, variant).name} onBack={null}
         side={<IconBtn icon="trofeu" label="Placar" onClick={() => useNav.getState().go({ name: 'placar' })} />}
         foot={<AfterFoot id={game.game} onAgain={again} />}
       >
@@ -126,8 +127,9 @@ function Result({ game, mod }: { game: GameState; mod: AnyModule }) {
             <h2>{o.title}</h2>
             <p>{o.reason}</p>
           </motion.section>
+          {o.ranking.length > 1 && mod.Podium && <mod.Podium game={game} />}
           {o.highlights.length > 0 && <ul className="facts">{o.highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
-          {o.ranking.length > 1 && (
+          {o.ranking.length > 1 && !mod.Podium && (
             <ul className="rank" aria-label="Colocação">
               {o.ranking.flatMap((ids, i) => ids.map((id) => {
                 const p = game.players.find((x) => x.id === id)!;

@@ -2,6 +2,7 @@ import type { ModeId, MatchOptions } from '../../src/engine/types';
 import { MODES } from '../../src/engine/modes';
 import { make } from '../unit/helpers';
 import { GAMES } from '../../src/games/catalog';
+import type { QuizMode } from '../../src/games/sabendo/card';
 import type { GameId } from '../../src/games/types';
 import { playGame } from './games-kit';
 import { booklet, checkLayout, expect, inject, main, openMatch, playThrough, resume, seed, stored, patience, test } from './kit';
@@ -45,6 +46,26 @@ GAME_CASES.forEach(([id, players, options], i) => {
     await openMatch(page, url, GAMES[id].name);
     await expect(page.locator('.logo, .bar h1')).toBeVisible();
     await playGame(page, async (where) => void (await page.screenshot({ path: `test-results/etapas/safari-${id}-${where}.png` })));
+  });
+});
+
+const WAYS: [QuizMode, number, object][] = [
+  ['classico', 3, { rounds: 2 }],
+  ['tudo', 3, { rounds: 2 }],
+  ['relampago', 2, { run: 30 }],
+  ['equipes', 4, { rounds: 2 }],
+];
+
+WAYS.forEach(([way, players, options], i) => {
+  const [width, height] = PHONES[i % 2]!;
+  const { name } = GAMES.sabendo.variants!.find((v) => v.id === way)!;
+  test(`Tá Sabendo?, ${name}, no WebKit em ${width}x${height}`, async ({ page, url }) => {
+    patience(120_000);
+    if (way === 'relampago') await page.clock.install();
+    await page.setViewportSize({ width, height });
+    await seed(page, { players, perMode: { [`sabendo:${way}`]: options }, theme: i % 2 ? 'sol' : 'noite', motion: way !== 'relampago' });
+    await openMatch(page, url, 'Tá Sabendo?', name);
+    await playGame(page, async (where) => void (await page.screenshot({ path: `test-results/etapas/safari-sabendo-${way}-${where}.png` })));
   });
 });
 

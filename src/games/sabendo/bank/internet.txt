@@ -1,0 +1,79 @@
+> internet
+f|O que quer dizer "kkkk" em uma conversa brasileira?|Risada|Choro|Raiva|Sono|Em espanhol, escrevem "jajaja".
+f|Qual aplicativo de mensagens tem um telefone verde no ícone?|WhatsApp|Telegram|Signal|Skype|Ele foi criado em 2009.
+f|O que é uma hashtag?|Palavra marcada com #|Foto editada|Mensagem apagada|Vídeo ao vivo|Ela ajuda a juntar posts do mesmo assunto.
+f|O que faz um youtuber?|Publica vídeos|Conserta celulares|Vende antenas|Escreve cartas|O nome vem do YouTube.
+f|O que é um meme?|Uma ideia engraçada que se espalha|Um código para trocar de senha|Um vírus que trava o computador|Um celular que saiu de linha|O termo apareceu antes da internet, em um livro de 1976.
+f|O que quer dizer "vc" em uma mensagem?|Você|Vocal|Vence|Vaca|É uma das abreviações mais usadas do português.
+f|Qual aplicativo é famoso por vídeos curtos com danças?|TikTok|LinkedIn|Outlook|Waze|A versão chinesa se chama Douyin.
+f|O que é uma live?|Transmissão ao vivo|Foto antiga|Mensagem de voz|Anúncio pago|No Brasil, elas explodiram em 2020.
+f|O que quer dizer "bloquear" alguém?|Impedir o contato da pessoa|Mandar um presente|Trocar de senha|Seguir de volta|A pessoa costuma não ser avisada.
+f|O que é um emoji?|Uma figurinha que expressa emoção|Uma senha feita de números|Um site de compras|Um cabo de carregador|A palavra é japonesa.
+f|Qual site é uma enciclopédia que qualquer um pode editar?|Wikipédia|Amazon|Netflix|OLX|Ela foi lançada em 2001.
+f|O que é um "print"?|Foto da tela|Mensagem de áudio|Vídeo longo|Apelido|Vem de "print screen".
+f|O que é spam?|Mensagem indesejada em massa|Foto de comida bonita|Curso dado pela internet|Rede sem fio de graça|O nome veio de uma carne enlatada e de um quadro do Monty Python.
+f|O que é "stalkear"?|Vasculhar o perfil de alguém|Vender coisas usadas|Trocar o próprio nome|Postar só de madrugada|Vem do inglês stalk, perseguir.
+f|Qual aplicativo ajuda motoristas a fugir do trânsito?|Waze|Tinder|Spotify|Canva|Ele nasceu em Israel.
+f|Qual serviço é usado para ouvir música por streaming?|Spotify|Photoshop|Zoom|Uber|Ele nasceu na Suécia.
+f|O que quer dizer "sextou"?|Chegou a sexta-feira|Seis curtidas|Sexto lugar|Acabou a bateria|A palavra virou comemoração de fim de semana.
+f|O que faz o "Ctrl + Z"?|Desfaz a última ação|Fecha tudo|Imprime|Salva|Na vida real, infelizmente, não funciona.
+f|O que é "dar match" em um aplicativo de namoro?|Os dois se curtirem|Terminar o namoro|Apagar a conta|Pagar a conta|O Tinder popularizou o termo.
+f|O que é um influenciador digital?|Quem tem público e influencia nas redes|Quem conserta computador|Quem vende chip|Quem cria senhas|Muitos trabalham com publicidade.
+f|O que é um podcast?|Programa de áudio pela internet|Foto que some em um dia|Jogo de tiro on-line|Navegador para celular|Hoje muitos também são gravados em vídeo.
+f|Em que lugar da internet se digita o endereço de um site?|Barra do navegador|Lixeira|Calculadora|Teclado numérico|Chrome, Firefox e Safari são navegadores.
+f|O que significa "deu ruim"?|Algo saiu errado|A comida estragou|O site é novo|A festa acabou cedo|A gíria se espalhou nas redes.
+m|O que quer dizer a sigla "LOL"?|Rindo alto|Muito amor|Até logo|Longe da linha|Em inglês, laughing out loud.
+m|O que quer dizer "TBT"?|Quinta da lembrança|Tudo bem tranquilo|Troca de bastidores|Todo mundo bate|Em inglês, throwback Thursday.
+m|O que é "dar unfollow"?|Deixar de seguir|Curtir de novo|Comentar|Denunciar|O contrário é dar follow.
+m|O que é "shippar"?|Torcer por um casal|Enviar encomenda|Editar foto|Falar mal|Vem de relationship, relacionamento.
+m|O que é dar "spoiler"?|Contar o que vai acontecer na história|Pular a abertura do episódio|Ver a temporada toda de uma vez|Assistir sem legenda|Vem do inglês spoil, estragar.
+m|Qual site de compras e vendas usados é famoso pelo "desapega"?|OLX|Shopee|Airbnb|Reddit|O bordão era "desapega, desapega".
+m|Qual rede social brasileira querida fechou em 2014?|Orkut|Fotolog|MSN|ICQ|Ela era do Google e tinha comunidades e depoimentos.
+m|No Orkut, como se chamavam os elogios escritos no perfil do amigo?|Depoimentos|Curtidas|Tuítes|Cutucadas|Precisavam ser aceitos para aparecer.
+m|Que programa de mensagens tinha o som de "chamar atenção" que tremia a janela?|MSN Messenger|ICQ|Skype|mIRC|Ele foi encerrado na maioria dos países em 2013.
+m|Qual era o limite original de caracteres de um tuíte?|140|280|100|160|O limite dobrou para 280 em 2017.
+m|Como passou a se chamar o Twitter em 2023?|X|Threads|T|Bluesky|O passarinho azul saiu da marca.
+m|O que quer dizer "trollar"?|Provocar ou pregar peça|Pescar com rede grande|Trocar a foto do perfil|Curtir tudo de alguém|Troll também é uma criatura do folclore nórdico.
+m|O que é um "hater"?|Quem ataca os outros na internet|Quem dá presentes|Quem edita vídeos|Quem não usa internet|Vem do inglês hate, ódio.
+m|O que é "FOMO"?|Medo de ficar de fora|Fome fora de hora|Foto sem filtro|Falta de sinal|Em inglês, fear of missing out.
+m|O que é "clickbait"?|Título exagerado para atrair cliques|Botão que não funciona|Anúncio de loja de pesca|Teclado que faz barulho|Vem de click e bait, isca.
+m|Qual é a origem do meme "Nazaré confusa"?|A novela Senhora do Destino|A novela Avenida Brasil|Um filme português|Um programa de culinária|A atriz é Renata Sorrah.
+m|Que dança com o cavalo invisível foi febre em 2012?|Gangnam Style|Harlem Shake|Macarena|Ragatanga|O cantor é o sul-coreano Psy.
+m|Qual foi o primeiro vídeo do YouTube a passar de um bilhão de visualizações?|Gangnam Style|Baby|Despacito|Charlie Bit My Finger|Foi em dezembro de 2012.
+m|O que fazia o "desafio do balde de gelo", em 2014?|Divulgava a doença ELA|Vendia sorvete|Economizava água|Promovia um filme|Muita gente famosa participou e doou.
+m|Que cantor aparece quando alguém cai no "rickroll"?|Rick Astley|Rick Martin|Rick Springfield|Rick James|O clipe é o de "Never Gonna Give You Up", de 1987.
+m|O que quer dizer "lacrar", na gíria da internet?|Arrasar|Fechar a conta|Mentir|Ir embora|Também virou crítica irônica.
+m|O que é um avatar?|Imagem que representa a pessoa on-line|Senha usada uma única vez|Programa que apaga vírus|Loja que só vende roupas virtuais|A palavra vem do sânscrito.
+m|O que é "ghosting"?|Sumir sem dar explicação|Usar fantasia|Postar de madrugada|Ver filme de terror|Vem de ghost, fantasma.
+m|Que site reúne comunidades chamadas de "subs"?|Reddit|Pinterest|Tumblr|LinkedIn|O mascote é um alienígena chamado Snoo.
+m|Qual rede é voltada a trabalho e currículo?|LinkedIn|Snapchat|Discord|TikTok|Ela foi comprada pela Microsoft em 2016.
+m|O que é um "crush"?|Alguém de quem se está a fim|Um refrigerante de limão|Um aplicativo travado|Um ex|A palavra em inglês também quer dizer esmagar.
+d|O que significa o "www" dos endereços?|World Wide Web|Web Word Window|World Web Works|Wide Web World|Quer dizer teia de alcance mundial.
+d|O que quer dizer a sigla URL?|Localizador uniforme de recursos|Usuário registrado na linha|Unidade rápida de leitura|Último registro logado|É o endereço completo de uma página.
+d|O que quer dizer o "s" no fim de "https"?|Seguro|Site|Servidor|Simples|Os dados trocados são criptografados.
+d|Quem criou o Facebook com colegas de Harvard?|Mark Zuckerberg|Jack Dorsey|Evan Spiegel|Kevin Systrom|Systrom criou o Instagram com o brasileiro Mike Krieger.
+d|Que brasileiro ajudou a fundar o Instagram?|Mike Krieger|Eduardo Saverin|Hugo Barra|Fábio Coelho|Eduardo Saverin ajudou a fundar o Facebook.
+d|Qual foi o primeiro vídeo publicado no YouTube, em 2005?|Me at the zoo|Evolution of Dance|Charlie Bit My Finger|Keyboard Cat|Ele mostra um dos fundadores em frente aos elefantes.
+d|Quem mandou o primeiro tuíte da história, em 2006?|Jack Dorsey|Biz Stone|Evan Williams|Elon Musk|O texto dizia "just setting up my twttr".
+d|Quem cunhou a palavra "meme", em 1976?|Richard Dawkins|Marshall McLuhan|Umberto Eco|Noam Chomsky|Ela está no livro "O Gene Egoísta".
+d|A que lugar pertence o domínio ".tv", muito usado por canais de vídeo?|Tuvalu|Turquia|Tunísia|Taiwan|O país insular do Pacífico ganha dinheiro com ele.
+d|De que país é o domínio ".pt"?|Portugal|Paraguai|Porto Rico|Polônia|O da Polônia é ".pl", e o do Paraguai, ".py".
+d|O que é um "cookie" em um site?|Pequeno arquivo guardado no navegador|Um tipo de vírus|Uma foto|Uma janela de propaganda|Ele lembra preferências e logins.
+d|O que é um CAPTCHA?|Teste para separar humanos de robôs|Senha de banco|Filtro de fotos|Aplicativo de jogos|Marcar semáforos nas fotos é um exemplo.
+d|O que é a "deep web"?|O que os buscadores não mostram|Os cabos no fundo do mar|Uma rede só para vídeos|Os sites escritos em inglês|Seu e-mail e a página do banco também estão nela.
+d|Sobre o que era o primeiro site da história?|O próprio projeto da web|Uma loja de livros|Notícias da Guerra Fria|Receitas de cozinha|Ele foi feito no CERN por Tim Berners-Lee.
+d|Que raça é o cachorro do meme "Doge"?|Shiba inu|Akita|Husky|Corgi|A cadela se chamava Kabosu.
+d|Que criptomoeda nasceu de uma piada com um cachorro?|Dogecoin|Litecoin|Ethereum|Monero|Ela foi criada em 2013.
+d|Que sigla em inglês avisa que o conteúdo é impróprio para ver no trabalho?|NSFW|ASAP|FAQ|DIY|Ela quer dizer "not safe for work".
+d|O que quer dizer "FAQ"?|Perguntas frequentes|Fatos e curiosidades|Fim da questão|Foto em alta qualidade|Em inglês, frequently asked questions.
+d|O que quer dizer "DIY"?|Faça você mesmo|Dia internacional do ioga|Dados na internet|Desligue e vá|Em inglês, do it yourself.
+d|Qual foi o navegador da Microsoft aposentado em 2022?|Internet Explorer|Edge|Netscape|Firefox|O Edge tomou o lugar dele.
+e|Em que ano foi enviado o primeiro e-mail entre computadores, por Ray Tomlinson?|1971|1983|1991|1965|Foi ele quem escolheu o símbolo @.
+e|Qual foi a primeira palavra (incompleta) enviada pela Arpanet, em 1969?|LO|HI|OK|HE|A ideia era escrever "login", mas o sistema caiu.
+e|Quem criou o primeiro conjunto de emojis da operadora NTT Docomo, em 1999?|Shigetaka Kurita|Scott Fahlman|Susan Kare|Hiroshi Yamauchi|Fahlman propôs o :-) em 1982.
+e|O que foi o primeiro item vendido no site que virou o eBay?|Um apontador laser quebrado|Um livro sem a capa|Um boneco de super-herói|Um carro sem motor|O comprador colecionava lasers com defeito.
+e|Que organização coordena os nomes de domínio no mundo?|ICANN|ITU|IEEE|NASA|A sigla vem de Internet Corporation for Assigned Names and Numbers.
+e|Segundo a "lei de Godwin", toda discussão longa na internet acaba em quê?|Comparação com o nazismo|Pedido de desculpas|Assunto de futebol|Erro de português|Mike Godwin a escreveu em 1990.
+e|Que organização cuida dos domínios ".br"?|NIC.br|Anatel|Serpro|Embratel|É o braço do Comitê Gestor da Internet no Brasil.
+e|O que Tim Berners-Lee usou como primeiro servidor da web?|Um computador NeXT|Um Macintosh|Um IBM PC|Um Commodore|Havia um aviso para ninguém desligar a máquina.
+e|Qual era o nome original do buscador Google na universidade?|BackRub|PageFind|Yahoo Labs|WebCrawler|O nome vinha dos links de volta, os backlinks.

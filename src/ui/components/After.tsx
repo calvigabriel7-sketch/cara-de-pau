@@ -1,6 +1,7 @@
 import { sfx } from '../../audio/sounds';
 import { ranking } from '../../engine/stats';
 import type { PlayId } from '../../games/types';
+import { chosenVariant } from '../../store/settings';
 import { useNav } from '../../store/nav';
 import { useRecords } from '../../store/records';
 import { Face } from '../art/Face';
@@ -12,8 +13,9 @@ export function AfterFoot({ id, onAgain }: { id: PlayId; onAgain: () => void }) 
   return (
     <>
       <Btn size="big" quiet onClick={() => (sfx.start(), onAgain())}>Jogar novamente</Btn>
-      <div className="row">
-        <Btn kind="line" size="slim" onClick={() => reset({ name: 'preparar', mode: id })}>Mudar regras</Btn>
+      <div className={chosenVariant(id) ? 'row three' : 'row'}>
+        {chosenVariant(id) && <Btn kind="line" size="slim" aria-label="Trocar modalidade" onClick={() => reset({ name: 'modo', mode: id })}>Modalidade</Btn>}
+        <Btn kind="line" size="slim" onClick={() => reset({ name: 'preparar', mode: id })}>{chosenVariant(id) ? 'Regras' : 'Mudar regras'}</Btn>
         <Btn kind="line" size="slim" onClick={home}>Outro jogo</Btn>
       </div>
     </>

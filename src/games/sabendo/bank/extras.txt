@@ -1,0 +1,108 @@
+# Segunda leva: completa as categorias com menos perguntas.
+> tecnologia
+f|Qual destes é um navegador de internet?|Firefox|Excel|Photoshop|Spotify|Chrome, Safari e Edge também são.
+f|Que peça do computador se usa para digitar?|Teclado|Mouse|Monitor|Gabinete|No Brasil, o teclado mais comum tem a tecla Ç.
+m|O que quer dizer a sigla VPN?|Rede privada virtual|Vídeo por navegador|Verificação de número|Volume padrão normal|Ela cria um caminho protegido pela internet.
+m|Que empresa comprou o Android em 2005 e o levou à maioria dos celulares?|Google|Apple|Nokia|BlackBerry|O primeiro celular com o sistema saiu em 2008.
+m|Que inventor brasileiro criou um balão de ar quente em 1709?|Bartolomeu de Gusmão|Santos Dumont|Augusto Severo|Landell de Moura|Ele era padre e ganhou o apelido de "Padre Voador".
+m|Que tipo de satélite fica sempre sobre o mesmo ponto da Terra?|Geoestacionário|Polar|Lunar|Suborbital|Ele dá uma volta no mesmo tempo em que a Terra gira.
+d|Que país lançou o primeiro trem-bala, em 1964?|Japão|França|Alemanha|China|O Shinkansen ligou Tóquio a Osaka.
+d|O que os raios X descobertos por Röntgen mostraram na primeira foto famosa?|A mão da esposa dele|Um crânio|Uma chave|Um cachorro|Dava para ver até o anel.
+> series
+f|Como se chama a esposa do Homer Simpson?|Marge|Lisa|Maggie|Selma|Ela tem o cabelo azul e bem alto.
+f|Em "Bob Esponja", onde ele trabalha?|Siri Cascudo|Balde de Lixo|Escola de barcos|Loja do Patrick|O dono é o Seu Sirigueijo.
+f|Qual é o nome da melhor amiga da Mônica, que come muito?|Magali|Marina|Denise|Milena|Ela adora melancia.
+m|Em "Grey's Anatomy", em que cidade fica o hospital?|Seattle|Boston|Chicago|Nova York|A protagonista é Meredith Grey.
+m|Em "Prison Break", o que Michael Scofield tem no corpo?|A planta da prisão tatuada|Um chip de localização|Um mapa do tesouro|Uma arma escondida|Ele quer salvar o irmão, Lincoln.
+d|Em "Fullmetal Alchemist", o que os irmãos Elric procuram?|A pedra filosofal|As esferas do dragão|O One Piece|O caderno da morte|Eles querem recuperar os próprios corpos.
+d|Em "Sherlock", da BBC, quem interpreta o detetive?|Benedict Cumberbatch|Martin Freeman|Andrew Scott|Mark Gatiss|Martin Freeman faz o Watson.
+e|Qual série britânica de comédia tem o hotel de Basil Fawlty?|Fawlty Towers|Dad's Army|Blackadder|Are You Being Served?|O criador e protagonista é John Cleese.
+> internet
+f|O que quer dizer "blz" em uma mensagem?|Beleza|Bolzinha|Belém|Balança|É um jeito rápido de dizer que está tudo certo.
+f|O que é um grupo da família no celular?|Conversa com vários parentes|Aplicativo de fotos antigas|Rede de lojas|Jogo de tabuleiro|É a origem de muito "bom dia" com flores.
+f|O que é Wi-Fi?|Conexão à internet sem fio|Um tipo de bateria|Um canal de TV|Uma marca de celular|O sinal usa ondas de rádio.
+m|O que quer dizer "IRL" em inglês nas redes?|Na vida real|Internet rápida e livre|Isso é relevante, leia|Imagem real em loop|Em inglês, in real life.
+m|O que é um "bot"?|Programa que age sozinho|Botão de curtir|Foto borrada|Usuário novo|O nome vem de robot, robô.
+m|Qual destes é um serviço de vídeo por assinatura?|Netflix|Wikipédia|Gmail|Dropbox|Ela começou alugando DVDs pelo correio.
+d|Que site de vídeos ao vivo de jogos foi comprado pela Amazon em 2014?|Twitch|Vimeo|Dailymotion|Mixer|Ele nasceu de um projeto chamado Justin.tv.
+e|O que quer dizer a sigla "GIF"?|Formato de intercâmbio de gráficos|Galeria de imagens de festa|Filme gerado pela internet|Grupo de imagens fixas|Em inglês, graphics interchange format, de 1987.
+e|Que universidade recebeu a primeira mensagem da Arpanet, enviada da UCLA?|Stanford|Harvard|MIT|Berkeley|Na verdade, ela foi recebida no Instituto de Pesquisa de Stanford.
+> celebridades
+f|Que atriz brasileira fez a personagem Bebel e é filha de Antonio Pitanga?|Camila Pitanga|Taís Araújo|Juliana Paes|Deborah Secco|A novela era "Paraíso Tropical".
+f|Que ator brasileiro fez o Félix em "Amor à Vida"?|Mateus Solano|Cauã Reymond|Bruno Gagliasso|Malvino Salvador|O bordão falava em "salgar a Santa Ceia".
+f|Que dupla de irmãs gêmeas americanas fez "Três É Demais" ainda bebês?|Mary-Kate e Ashley Olsen|Tia e Tamera Mowry|Paris e Nicky Hilton|Kim e Kourtney Kardashian|As duas dividiam o papel da Michelle.
+m|Que ator fez Edward em "Crepúsculo" e depois virou o Batman?|Robert Pattinson|Taylor Lautner|Christian Bale|Ben Affleck|"The Batman" é de 2022.
+m|Que casal brasileiro apresentava o "Jornal Nacional" e se separou em 2016?|William Bonner e Fátima Bernardes|Cid Moreira e Hebe Camargo|Evaristo Costa e Sandra Annenberg|Chico Pinheiro e Ana Paula Araújo|Eles têm trigêmeos.
+d|Quem foi o locutor de "Jornal Nacional" com mais tempo de bancada ao lado de Sérgio Chapelin?|Cid Moreira|Celso Freitas|Heron Domingues|Berto Filho|Ele também gravou a Bíblia em áudio.
+e|Que atriz interpretou Scarlett O'Hara?|Vivien Leigh|Olivia de Havilland|Joan Fontaine|Bette Davis|O filme é "E o Vento Levou".
+e|Que cantora ficou famosa com "Canção de Amor", em 1950?|Elizeth Cardoso|Dalva de Oliveira|Ângela Maria|Maysa|Ela também gravou o disco "Canção do Amor Demais", em 1958.
+> engracadas
+f|O que é, o que é: tem cabeça e tem dente, mas não é bicho nem gente?|Alho|Garfo|Prego|Relógio|E ainda espanta vampiro.
+f|O que é, o que é: dá muitas voltas e não sai do lugar?|Relógio|Formiga|Carro na rotatória|Cachorro sem guia|O ponteiro que o diga.
+f|O que é, o que é: nasce grande e morre pequeno?|Lápis|Elefante|Bebê|Árvore|Quem aponta mais, perde antes.
+f|Complete o ditado: "Quem tem boca..."|Vai a Roma|Come frango|Fala demais|Paga dentista|É um elogio a quem pergunta o caminho.
+m|Complete o ditado: "Camarão que dorme..."|A onda leva|Vira risoto|Acorda frito|Perde o siri|É um aviso para quem se distrai.
+m|O que significa "encher linguiça"?|Enrolar para ocupar espaço|Trabalhar no açougue|Comer demais|Contar segredo|Todo mundo já fez isso em prova.
+m|O que significa "acertar na mosca"?|Acertar em cheio|Matar inseto|Errar por pouco|Ter pontaria ruim|A mosca é o centro do alvo.
+d|O que significa "sair à francesa"?|Ir embora sem se despedir|Viajar de avião|Sair bem vestido|Pagar a conta sozinho|Os franceses dizem "sair à inglesa".
+d|Que nome tem o barulho da barriga com fome?|Borborigmo|Eructação|Singulto|Zumbido|A palavra até parece o som.
+e|Que fruta colada na parede com fita virou obra de arte em 2019?|Banana|Maçã|Pera|Melancia|A obra "Comedian" é de Maurizio Cattelan.
+e|Qual é o nome do pedaço de plástico na ponta do cadarço?|Agulheta|Ilhós|Fivela|Presilha|Ilhós é o furinho por onde ele passa.
+> marcas
+f|Que marca de fita adesiva virou o nome do produto no Brasil?|Durex|Cotonete|Band-Aid|Maizena|Em outros países, Durex é marca de preservativo.
+f|"Maizena" é uma marca de quê?|Amido de milho|Leite em pó|Sabão|Fermento|A caixa amarela é a mesma há décadas.
+m|Que marca de carro tem um losango como símbolo?|Renault|Citroën|Fiat|Kia|O da Citroën lembra duas engrenagens em V.
+m|"Cotonete" era o nome de marca de qual produto?|Haste flexível de algodão|Curativo|Lenço de papel|Fralda|A marca virou nome comum.
+m|De que país são os relógios Swatch?|Suíça|Japão|Alemanha|Estados Unidos|A marca nasceu em 1983 e ajudou a salvar a relojoaria do país.
+e|Que marca de refrigerante nasceu na Alemanha da Segunda Guerra, sem xarope de cola?|Fanta|Sprite|Pepsi|Schweppes|Ela foi feita com o que havia: soro de leite e sobras de maçã.
+> riogrande
+f|Que rio ou lago banha Porto Alegre e tem um pôr do sol famoso?|Guaíba|Tietê|Capibaribe|Iguaçu|Ver o sol se pôr na orla é programa clássico.
+f|O que é uma "prenda", na tradição gaúcha?|A moça do CTG|Um prêmio de rifa|Um cavalo manso|Uma panela|O par dela é o peão.
+m|Que cidade gaúcha é chamada de "Capital Nacional do Calçado"?|Novo Hamburgo|Pelotas|Passo Fundo|Ijuí|Ela fica no Vale do Sinos.
+m|O que se faz no "rodeio crioulo" gaúcho?|Provas de laço a cavalo|Corrida de carros antigos|Feira de livros usados|Concurso de fantasias|A festa também tem dança, música e churrasco.
+d|Qual é o ponto mais alto do Rio Grande do Sul?|Monte Negro|Morro Ferrabrás|Pico do Caracol|Morro Santana|Ele fica em São José dos Ausentes, com cerca de 1.400 metros.
+e|Que padre gaúcho fez transmissões de voz por rádio por volta de 1900?|Landell de Moura|Padre Réus|Padre Cacique|Roque Gonzales|Ele nasceu em Porto Alegre.
+> gastronomia
+f|O que se coloca no pão para fazer uma bruschetta clássica?|Tomate, alho e azeite|Chocolate|Ovo frito|Doce de leite|O pão é tostado antes.
+m|De que país é o prato fish and chips?|Reino Unido|Estados Unidos|Austrália|Nova Zelândia|É peixe empanado com batata frita.
+m|Qual destes pratos é típico do Paraná e cozinha em panela vedada?|Barreado|Pirão|Cuscuz|Leitoa|Ele é tradicional em Morretes e Antonina.
+d|Que nome tem a sopa fria espanhola de tomate?|Gazpacho|Minestrone|Bouillabaisse|Borscht|Borscht é a sopa de beterraba do leste europeu.
+> jogos
+f|Que brincadeira tem uma pessoa contando e as outras se escondendo?|Esconde-esconde|Cabo de guerra|Passa anel|Corre cutia|Bater o pique salva quem se escondeu.
+m|Que jogo tem uma torre de blocos de madeira que não pode cair?|Jenga|Dominó|Resta Um|Pega-varetas|O nome vem de uma palavra em suaíli.
+d|Que franquia tem os personagens Master Chief e Cortana?|Halo|Gears of War|Destiny|Mass Effect|Ela é símbolo do Xbox.
+> esportes
+f|Qual é o esporte de quem anda de barco movido pelo vento?|Vela|Remo|Canoagem|Surfe|É um dos esportes que mais deram medalhas ao Brasil.
+m|No judô, quem foi a primeira brasileira campeã olímpica, em Londres?|Sarah Menezes|Rafaela Silva|Mayra Aguiar|Ketleyn Quadros|Ela é do Piauí. Rafaela venceu no Rio, em 2016.
+d|Que brasileira ganhou o ouro olímpico no salto em distância, em 2008?|Maurren Maggi|Fabiana Murer|Keila Costa|Aída dos Santos|Ela venceu por um centímetro.
+> automoveis
+f|O que acende atrás do carro quando o motorista pisa no freio?|Luz vermelha|Luz azul|Luz verde|Farol alto|Ela avisa quem vem atrás.
+m|Que marca faz o utilitário Duster?|Renault|Jeep|Nissan|Hyundai|Na Europa ele é vendido pela Dacia.
+d|Que marca americana fabricou o jipe MB da Segunda Guerra, ao lado da Ford?|Willys|Dodge|Buick|Studebaker|O projeto inicial foi da pequena Bantam.|fonte
+> gerais
+f|Quantas cores tem um semáforo comum de carros?|3|2|4|5|Verde, amarelo e vermelho.
+> musica
+m|Quem canta "Trem-Bala"?|Ana Vilela|Marisa Monte|Tiê|Maria Gadú|A música viralizou em 2016.
+> pop
+f|Que sereia da Disney troca a voz por pernas?|Ariel|Moana|Bela|Jasmine|A bruxa do mar se chama Úrsula.
+m|Que escola de mutantes tem alunos como Vampira e Noturno?|Escola Xavier|Hogwarts|Academia Barden|Colégio Midtown|Ela aparece nas histórias dos X-Men.
+> biologia
+m|Que tecido liga os músculos aos ossos?|Tendão|Ligamento|Cartilagem|Nervo|O ligamento une um osso a outro.
+> historia
+d|Que rainha francesa ficou ligada à frase dos brioches, que talvez nunca tenha dito?|Maria Antonieta|Catarina de Médici|Josefina|Ana da Áustria|Ela foi guilhotinada em 1793.
+> brasil
+m|Em que estado fica a Chapada dos Veadeiros?|Goiás|Bahia|Mato Grosso|Minas Gerais|A Chapada Diamantina fica na Bahia.
+> geografia
+m|Qual é a capital da Colômbia?|Bogotá|Medellín|Cali|Cartagena|Ela fica a cerca de 2.600 metros de altitude.
+> filmes
+m|Que ator brasileiro fez o Zé Pequeno em "Cidade de Deus"?|Leandro Firmino|Alexandre Rodrigues|Douglas Silva|Seu Jorge|Douglas Silva fez o personagem criança, o Dadinho.
+> ciencias
+m|Que nome se dá a um animal ou planta que viveu há milhões de anos e virou pedra?|Fóssil|Âmbar|Cristal|Minério|O âmbar é resina que pode guardar insetos.
+> futebol
+m|Que goleiro fez mais de 100 gols pelo São Paulo?|Rogério Ceni|Zetti|Waldir Peres|Marcos|Ele cobrava faltas e pênaltis.
+> animais
+m|Que animal é a mascote do WWF?|Panda|Tigre|Baleia|Elefante|A inspiração foi a panda Chi Chi, do zoológico de Londres.
+> curiosidades
+m|Que órgão a gente usa, segundo o mito falso, só 10% dele?|Cérebro|Pulmão|Coração|Fígado|Exames mostram que quase todo ele trabalha.
+> artistas
+m|Quem escreveu "Capitães da Areia"?|Jorge Amado|Graciliano Ramos|Érico Veríssimo|Rubem Braga|O livro mostra meninos de rua em Salvador.

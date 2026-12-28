@@ -139,7 +139,7 @@ test('ninguém precisa se cadastrar para conhecer os jogos', async ({ page, url 
   await page.goto(url);
   await expect(page.locator('.fam-band h2')).toHaveText(FAMILIES.map((f) => f.name));
   await expect(page.locator('.booklet')).toHaveCount(PLAY_IDS.length);
-  expect(PLAY_IDS.length).toBe(MODE_IDS.length + 10);
+  expect(PLAY_IDS.length).toBe(MODE_IDS.length + 11);
   await booklet(page, 'Cidade Dorme').click();
   await expect(page.locator('.specs')).toContainText('5 a 24 pessoas');
   await expect(page.locator('.steps li').first()).toBeVisible();
@@ -325,8 +325,14 @@ const SCREENS: Step[] = [
   ['08-preparar-classico', async (p) => { await back(p); await back(p); await booklet(p, 'Impostor Clássico').click(); await main(p).click(); await p.getByRole('button', { name: 'Mais regras' }).click(); }],
   ['09-preparar-duvido', async (p) => { await back(p); await back(p); await booklet(p, 'Duvido!').click(); await main(p).click(); }],
   ['10-preparar-caos', async (p) => { await back(p); await back(p); await p.locator('.booklet').filter({ hasText: 'Caos' }).first().click(); await main(p).click(); await p.getByRole('button', { name: 'Mais regras' }).click(); }],
-  ['11-palavras', async (p) => { await back(p); await back(p); await tab(p, 'Palavras'); }],
-  ['12-escrever', async (p) => p.locator('.item').filter({ hasText: 'Verdade ou Desafio' }).click()],
+  ['10b-modalidades', async (p) => { await back(p); await back(p); await booklet(p, 'Tá Sabendo?').click(); }],
+  ['10c-ficha-duelo', async (p) => p.locator('.way').filter({ hasText: 'Frente a frente' }).click()],
+  ['10d-preparar-duelo', async (p) => { await main(p).click(); await p.getByRole('button', { name: 'Mais regras' }).click(); }],
+  ['10e-categorias', async (p) => p.getByRole('button', { name: /^Categorias/ }).click()],
+  ['11-palavras', async (p) => { await p.keyboard.press('Escape'); await back(p); await back(p); await back(p); await tab(p, 'Palavras'); }],
+  ['11b-perguntas', async (p) => p.locator('.item').filter({ hasText: 'Tá Sabendo?' }).click()],
+  ['11c-pergunta', async (p) => p.getByRole('button', { name: 'Nova pergunta' }).click()],
+  ['12-escrever', async (p) => { await back(p); await back(p); await p.locator('.item').filter({ hasText: 'Verdade ou Desafio' }).click(); }],
   ['13-ajustes', async (p) => { await back(p); await back(p); await tab(p, 'Ajustes'); }],
   ['14-novidades', async (p) => p.getByRole('button', { name: 'Novidades' }).click()],
   ['15-instalar', async (p) => { await p.keyboard.press('Escape'); await p.getByRole('button', { name: 'Instalar como aplicativo' }).click(); }],

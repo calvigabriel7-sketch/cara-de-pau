@@ -1,0 +1,85 @@
+> animais
+f|Qual é o maior animal do mundo?|Baleia-azul|Elefante|Girafa|Tubarão-branco|Ela pode passar de 25 metros.
+f|Qual é o animal terrestre mais rápido?|Guepardo|Leão|Cavalo|Avestruz|Ele passa de 100 km/h em corridas curtas.
+f|Qual é o maior animal terrestre?|Elefante-africano|Rinoceronte|Hipopótamo|Girafa|Um macho pode pesar mais de 6 toneladas.
+f|Qual animal é conhecido como "rei da selva"?|Leão|Tigre|Urso|Gorila|Apesar do apelido, ele vive na savana.
+f|Quantas patas tem uma aranha?|8|6|10|12|Insetos é que têm seis.
+f|Qual animal tem o pescoço mais comprido?|Girafa|Avestruz|Camelo|Lhama|Só o pescoço pode ter cerca de dois metros.
+f|Que animal carrega o filhote na bolsa da barriga?|Canguru|Coelho|Guaxinim|Esquilo|Ele é um marsupial.
+f|Que animal dá a lã?|Ovelha|Vaca|Cavalo|Porco|A retirada da lã se chama tosquia.
+f|Que ave não voa e vive em lugares gelados do sul?|Pinguim|Gaivota|Cisne|Coruja|Ele é um ótimo nadador.
+f|Que inseto produz mel?|Abelha|Formiga|Borboleta|Besouro|As operárias são todas fêmeas.
+f|Que animal lento passa quase a vida toda pendurado em árvores?|Bicho-preguiça|Macaco-prego|Tamanduá|Quati|Ele desce ao chão mais ou menos uma vez por semana.
+f|Que animal listrado de preto e branco vive na África?|Zebra|Tigre|Tamanduá-bandeira|Gambá|Cada uma tem um desenho único de listras.
+f|O que come o panda-gigante?|Bambu|Peixe|Carne|Mel|Ele pode passar mais de 10 horas por dia comendo.
+f|Como se chama o filhote da vaca?|Bezerro|Potro|Cordeiro|Leitão|Potro é o do cavalo.
+f|Que animal muda de cor e tem olhos que giram separados?|Camaleão|Lagartixa|Sapo|Jacaré|A cor muda por comunicação e temperatura.
+f|Que animal é conhecido por ter memória boa e tromba?|Elefante|Anta|Tamanduá|Foca|A tromba tem milhares de músculos.
+f|Qual é o maior felino das Américas?|Onça-pintada|Puma|Jaguatirica|Lince|Ela tem uma das mordidas mais fortes entre os felinos.
+f|Que mamífero voa de verdade?|Morcego|Esquilo-voador|Pinguim|Avestruz|O esquilo-voador só plana.
+f|Quantos braços tem um polvo?|8|6|10|12|A lula tem oito braços e dois tentáculos.
+f|Qual ave é famosa por girar a cabeça quase toda para trás?|Coruja|Pombo|Arara|Pato|O giro chega a cerca de 270 graus.
+f|Que animal dorme de cabeça para baixo?|Morcego|Coruja|Gambá|Raposa|Os tendões travam sozinhos enquanto ele descansa.
+f|Qual destes animais bota ovos?|Galinha|Vaca|Cachorro|Golfinho|Quase todos os mamíferos dão à luz filhotes.
+f|Qual é a fêmea do cavalo?|Égua|Vaca|Mula|Cabra|A mula nasce do jumento com a égua.
+f|Que inseto acende uma luz no escuro?|Vaga-lume|Joaninha|Grilo|Cigarra|A luz serve para atrair parceiros.
+f|Que réptil carrega a casa nas costas?|Tartaruga|Cobra|Lagarto|Jacaré|O casco faz parte do esqueleto dela.
+m|Qual é o animal mais alto do mundo?|Girafa|Elefante|Avestruz|Camelo|Um macho pode passar de cinco metros.
+m|Qual é a maior ave do mundo?|Avestruz|Ema|Condor|Albatroz|Ela pode passar de 100 quilos e não voa.
+m|Qual é a maior ave do Brasil?|Ema|Tuiuiú|Harpia|Urubu-rei|Ela é parente distante do avestruz.
+m|Qual é o maior roedor do mundo?|Capivara|Castor|Paca|Cutia|Ela pode passar de 50 quilos.
+m|O golfinho é que tipo de animal?|Mamífero|Peixe|Anfíbio|Réptil|Ele respira por um orifício no alto da cabeça.
+m|Quantos corações tem um polvo?|3|1|2|8|O sangue dele é azulado, por causa do cobre.
+m|Qual ave consegue voar para trás?|Beija-flor|Andorinha|Falcão|Pombo|Ele bate as asas dezenas de vezes por segundo.
+m|Qual é a ave mais rápida em mergulho?|Falcão-peregrino|Águia-real|Andorinhão|Gavião|Ele passa de 300 km/h.
+m|Qual cavalo-marinho fica "grávido"?|O macho|A fêmea|Os dois|Nenhum|Ele guarda os ovos em uma bolsa na barriga.
+m|O que é um animal noturno?|O que fica ativo à noite|O que não dorme|O que vive no gelo|O que é preto|Corujas e morcegos são exemplos.
+m|Que animal é símbolo de lentidão, mas tem casa em espiral?|Caracol|Tatu|Minhoca|Lesma|A lesma não tem concha aparente.
+m|Que animal brasileiro se enrola e vira uma bola?|Tatu-bola|Ouriço-cacheiro|Tamanduá-mirim|Cutia|Ele inspirou o Fuleco, mascote da Copa de 2014.
+m|Qual destes animais é um marsupial brasileiro?|Gambá|Quati|Furão|Preguiça|Os filhotes terminam de crescer na bolsa.
+m|Que peixe amazônico é famoso pelos dentes afiados?|Piranha|Pirarucu|Tambaqui|Tucunaré|A maioria das espécies não ataca pessoas.
+m|Qual é um dos maiores peixes de água doce do mundo, da Amazônia?|Pirarucu|Dourado|Pintado|Pacu|Ele precisa subir para respirar ar.
+m|Que cobra brasileira é a mais pesada do mundo?|Sucuri|Jiboia|Jararaca|Surucucu|Ela também é chamada de anaconda-verde.
+m|Que cobra tem um chocalho na cauda?|Cascavel|Coral|Jararaca|Jiboia|O guizo é feito de queratina.
+m|O que o tamanduá-bandeira come?|Formigas e cupins|Frutas|Peixes|Folhas|A língua dele pode ter mais de meio metro.
+m|Como se chama o macho da abelha?|Zangão|Operário|Soldado|Rei|Ele não tem ferrão.
+m|Que animal constrói represas nos rios?|Castor|Lontra|Ariranha|Capivara|Os dentes da frente dele nunca param de crescer.
+m|Qual felino NÃO tem o corpo pintado quando adulto?|Puma|Onça-pintada|Leopardo|Jaguatirica|Ele também é chamado de suçuarana.
+m|Que primata é um dos parentes vivos mais próximos do ser humano?|Chimpanzé|Orangotango|Gibão|Mico-leão|O bonobo é igualmente próximo.
+m|Em que país vivem os lêmures na natureza?|Madagascar|Austrália|Brasil|Índia|Eles só existem naturalmente lá.
+m|Onde vivem os ursos-polares?|No Ártico|Na Antártida|Nos dois polos|Na Patagônia|Os pinguins é que vivem no hemisfério sul.
+m|Que inseto transmite a doença do sono na África?|Mosca tsé-tsé|Mosquito-palha|Pulga|Barbeiro|O mosquito-palha transmite a leishmaniose.
+m|Que ave coloca os ovos no ninho de outras espécies, em muitos casos?|Cuco|Sabiá|João-de-barro|Tico-tico|No Brasil, o chupim faz o mesmo.
+m|Que pássaro brasileiro faz a casa de barro?|João-de-barro|Bem-te-vi|Sabiá-laranjeira|Pardal|A entrada fica virada para evitar o vento.
+m|Como se chama um grupo de peixes?|Cardume|Enxame|Rebanho|Bando|Enxame é de abelhas.
+d|Que bicho do Ártico teve um exemplar com cerca de 500 anos de idade?|Um molusco|Uma foca|Um urso-polar|Uma baleia-azul|Ele ganhou o apelido de Ming.
+d|O que o tubarão-da-groenlândia tem de extraordinário?|Vive séculos|É o menor tubarão|Não tem dentes|Brilha no escuro|Estimativas falam em mais de 250 anos.
+d|Que animal microscópico sobrevive no espaço e no frio extremo?|Tardígrado|Ácaro|Ameba|Pulga-d'água|Ele também é chamado de urso-d'água.
+d|Em quantas partes se divide o estômago da vaca?|4|2|3|6|São rúmen, retículo, omaso e abomaso.
+d|Que animal tem impressões digitais muito parecidas com as humanas?|Coala|Panda|Guaxinim|Canguru|A semelhança já foi estudada por peritos.
+d|Qual é o único mamífero coberto de escamas?|Pangolim|Tatu|Equidna|Porco-espinho|Ele é muito ameaçado pelo tráfico.
+d|Que água-viva é chamada de "imortal" por voltar ao estágio jovem?|Turritopsis dohrnii|Caravela-portuguesa|Vespa-do-mar|Medusa-da-lua|Ela tem poucos milímetros.
+d|De que animais é formada uma cáfila?|Camelos|Porcos|Leões|Elefantes|Um grupo de porcos se chama vara.
+d|Que peixe acende uma "isca" luminosa nas profundezas?|Peixe-pescador|Peixe-lua|Enguia-elétrica|Peixe-leão|A luz é feita por bactérias.
+d|Que animal brasileiro pode dar choques acima de 600 volts?|Poraquê|Arraia|Bagre|Candiru|Ele é chamado de enguia-elétrica, mas não é enguia de verdade.
+d|Qual lobo, o maior canídeo da América do Sul, tem pernas compridas?|Lobo-guará|Cachorro-do-mato|Raposa-do-campo|Cachorro-vinagre|Ele aparece na nota de 200 reais.
+d|Que macaco laranja da Mata Atlântica quase foi extinto?|Mico-leão-dourado|Sagui-de-tufo-branco|Bugio|Muriqui|Ele aparece na nota de 20 reais.
+d|Qual é o maior macaco das Américas?|Muriqui|Bugio|Macaco-aranha|Macaco-prego|Ele vive na Mata Atlântica.|fonte
+d|Que ave da Caatinga foi considerada extinta na natureza em 2000 e virou filme?|Ararinha-azul|Arara-azul-grande|Arara-canindé|Maracanã|Ela inspirou a animação "Rio".
+d|Que ave é símbolo do Pantanal?|Tuiuiú|Garça|Colhereiro|Arara-azul|Ele também é chamado de jaburu.
+d|Que animal dorme com metade do cérebro de cada vez?|Golfinho|Gato|Cavalo|Coelho|Assim ele continua subindo para respirar.
+d|Que cor os touros enxergam mal, apesar da fama?|Vermelho|Azul|Amarelo|Violeta|É o movimento da capa que irrita o animal.
+d|Como as abelhas avisam as outras onde há flores?|Com uma dança|Com um canto|Com pólen no chão|Com cores|A dança indica direção e distância.
+d|Que tipo de animal é o dragão-de-komodo?|Lagarto|Crocodilo|Cobra|Salamandra|É o maior lagarto vivo do mundo.
+d|Que ave extinta vivia nas ilhas Maurício?|Dodô|Moa|Arau-gigante|Pombo-passageiro|Ela sumiu no século 17.
+d|O que é um liger?|Filho de leão com tigresa|Filho de tigre com leoa|Um leão albino|Um leopardo negro|O filho de tigre com leoa se chama tigon.
+e|Qual é o nome científico do cachorro doméstico?|Canis lupus familiaris|Felis catus|Canis aureus|Vulpes vulpes|Ele descende de lobos.
+e|Que camarão dá um soco tão rápido que ferve a água ao redor?|Tamarutaca|Camarão-rosa|Krill|Pitu|Ela também tem uma das visões mais complexas do mundo animal.
+e|Qual animal tem o maior olho já medido?|Lula-colossal|Baleia-azul|Avestruz|Cavalo|O olho tem mais ou menos o tamanho de uma bola de futebol.
+e|Que cor é o sangue do caranguejo-ferradura?|Azul|Verde|Amarelo|Transparente|Ele é usado para testar a segurança de vacinas.
+e|Que ave migra do Ártico à Antártida todos os anos?|Trinta-réis-ártico|Albatroz-errante|Ganso-do-canadá|Cegonha-branca|É a maior migração conhecida entre os animais.
+e|Que mamífero vive em colônias com rainha, como as formigas?|Rato-toupeira-pelado|Suricato|Marmota|Toupeira-europeia|Ele quase não sente certos tipos de dor.
+e|Que sapo brasileiro é um dos menores vertebrados do mundo, do tamanho de uma unha?|Sapo-pulga|Sapo-cururu|Perereca-verde|Rã-touro|Ele vive na Mata Atlântica da Bahia.|fonte
+e|O que o wombat produz em formato de cubo?|Fezes|Ovos|Ninhos|Pegadas|O formato ajuda a marcar o território sem rolar.
+e|Que animal tem três pálpebras em cada olho e duas fileiras de cílios?|Camelo|Cavalo|Coruja|Lagarto|Elas protegem da areia.
+e|Quem foi a pesquisadora que estudou chimpanzés em Gombe, na Tanzânia?|Jane Goodall|Dian Fossey|Biruté Galdikas|Rachel Carson|Dian Fossey estudou os gorilas.

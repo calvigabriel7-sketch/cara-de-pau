@@ -13,12 +13,12 @@ import type { OptionMeta, Preset } from '../engine/option-types';
 import type { Rng } from '../engine/rng';
 import type { Id, ModeId, Player } from '../engine/types';
 
-export type GameId = 'cidade' | 'eununca' | 'verdade' | 'provavel' | 'escolha' | 'duvido' | 'proibida' | 'quemsou' | 'telefone' | 'amigos';
+export type GameId = 'cidade' | 'eununca' | 'verdade' | 'provavel' | 'escolha' | 'duvido' | 'proibida' | 'quemsou' | 'telefone' | 'amigos' | 'sabendo';
 
 /** Qualquer coisa que se joga no app: um modo de impostor ou um dos outros jogos. */
 export type PlayId = ModeId | GameId;
 
-export type FamilyId = 'impostor' | 'deducao' | 'festa' | 'desafios' | 'amigos';
+export type FamilyId = 'impostor' | 'deducao' | 'festa' | 'desafios' | 'amigos' | 'saber';
 
 export interface PackInfo {
   id: string;
@@ -46,6 +46,26 @@ export interface CustomItem {
 /** Pacote com o que a turma escreveu. */
 export const OWN_PACK = 'proprios';
 
+/** Um jeito de jogar o mesmo jogo, com regras, limites e escolhas salvas em separado. */
+export interface Variant<O extends object = object> {
+  id: string;
+  name: string;
+  tagline: string;
+  paper: Paper;
+  min: number;
+  max: number;
+  minutes: [number, number];
+  steps: string[];
+  win: string;
+  score: string;
+  /** As configurações que valem aqui; as outras nem aparecem. */
+  keys: (keyof O & string)[];
+  quick: (keyof O & string)[];
+  /** O que muda em relação ao padrão do jogo. */
+  defaults: Partial<O>;
+  presets: Preset<O>[];
+}
+
 export interface GameCard<O extends object = object> {
   id: GameId;
   name: string;
@@ -64,8 +84,18 @@ export interface GameCard<O extends object = object> {
   presets: Preset<O>[];
   packs?: PackInfo[];
   custom?: CustomKind[];
+  /** Modalidades. Quem as tem guarda a escolhida na opção `mode`. */
+  variants?: Variant<O>[];
   /** O que essas escolhas dão para esse número de pessoas, quando ajuda a decidir. */
   brief?: (o: O, players: number) => string;
+}
+
+/** Perguntas de conhecimento respondidas por uma pessoa. */
+export interface QuizLine {
+  asked: number;
+  right: number;
+  ms: number;
+  cats: Record<string, [asked: number, right: number]>;
 }
 
 export interface GameOutcome {
@@ -83,6 +113,10 @@ export interface GameOutcome {
   tone: 'vitoria' | 'queda' | 'festa';
   /** Quem só conduziu: não ganha nem perde. */
   bench?: Id[];
+  /** Modalidade jogada, para o histórico. */
+  variant?: string;
+  /** Só em jogos de pergunta: entra nas estatísticas de cada um. */
+  quiz?: Record<Id, QuizLine>;
 }
 
 export interface GameState<O extends object = object> {
@@ -107,6 +141,8 @@ export interface Setup<O extends object> {
   custom: CustomItem[];
   adult: boolean;
   rng: Rng;
+  /** A partida que acabou agora, se a turma pediu outra igual. */
+  before?: GameState | null;
 }
 
 export type Play<S> = (move: (g: S) => S) => void;
@@ -118,6 +154,8 @@ export interface GameModule<O extends object = object, S extends GameState<O> = 
   View: ComponentType<{ game: S; play: Play<S> }>;
   /** O que mostrar no resultado além da colocação. */
   Recap?: ComponentType<{ game: S }>;
+  /** Substitui a lista de colocação, quando o jogo tem um jeito próprio de mostrar. */
+  Podium?: ComponentType<{ game: S }>;
 }
 
 export type AnyCard = GameCard<Record<string, never>>;

@@ -34,7 +34,7 @@ interface Seed {
   players?: number;
   /** Escolhas repetidas em todos os modos de impostor. */
   shared?: Partial<MatchOptions>;
-  perMode?: Partial<Record<ModeId, Partial<MatchOptions>> & Record<GameId, object>>;
+  perMode?: Partial<Record<ModeId, Partial<MatchOptions>> & Record<GameId | `${GameId}:${string}`, object>>;
   theme?: 'noite' | 'sol';
   lastMode?: PlayId;
   motion?: boolean;
@@ -284,17 +284,21 @@ async function step(page: Page, m: Match, plan: Plan) {
 /** Folheto de um jogo na tela inicial. */
 export const booklet = (page: Page, name: string) => page.locator('.booklet').filter({ has: page.locator('h3', { hasText: new RegExp(`^${name.replace(/[?!()]/g, '\\$&')}$`) }) }).first();
 
-/** Da capa até a preparação: escolhe o jogo, lê a ficha e segue. */
-export async function openSetup(page: Page, url: string, name: string) {
+/** Da capa até a preparação: escolhe o jogo, a modalidade quando há, lê a ficha e segue. */
+export async function openSetup(page: Page, url: string, name: string, way?: string) {
   await page.goto(url);
   await booklet(page, name).click();
   await expect(page.locator('.mode-head h1')).toHaveText(name);
+  if (way) {
+    await page.locator('.way').filter({ has: page.locator('b', { hasText: new RegExp(`^${way}$`) }) }).click();
+    await expect(page.locator('.mode-head h1')).toHaveText(way);
+  }
   await main(page).click();
-  await expect(page.locator('.bar h1')).toHaveText(name);
+  await expect(page.locator('.bar h1')).toHaveText(way ?? name);
 }
 
-export async function openMatch(page: Page, url: string, name: string) {
-  await openSetup(page, url, name);
+export async function openMatch(page: Page, url: string, name: string, way?: string) {
+  await openSetup(page, url, name, way);
   await main(page).click();
 }
 

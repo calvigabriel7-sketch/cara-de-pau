@@ -1,0 +1,80 @@
+> series
+f|Como se chama o menino que vive no barril na vila mexicana?|Chaves|Quico|Nhonho|Godinez|No original, ele é "El Chavo del Ocho".
+f|Quem é o pai dos Simpsons?|Homer|Bart|Ned Flanders|Barney|Ele trabalha em uma usina nuclear.
+f|Onde mora o Bob Esponja?|Em um abacaxi|Em uma pedra|Em um navio|Em uma concha|A cidade se chama Fenda do Biquíni.
+f|Como se chama o cachorro medroso que resolve mistérios com quatro amigos?|Scooby-Doo|Pluto|Snoopy|Rex|O carro da turma é a Máquina do Mistério.
+f|Que série mostra seis amigos em Nova York e um café?|Friends|Lost|Dexter|House|O café se chama Central Perk.
+f|Quem é a melhor amiga do Quico e do Chaves?|Chiquinha|Dona Clotilde|Paty|Dona Florinda|Ela é filha do Seu Madruga.
+f|O que os personagens de "La Casa de Papel" usam no rosto?|Máscara de Dalí|Máscara de palhaço|Capacete|Óculos escuros|O figurino tem também o macacão vermelho.
+f|Que série sul-coreana tem jogos infantis mortais?|Round 6|Kingdom|Pousando no Amor|Alice in Borderland|No original, o nome é "Squid Game".
+f|Em "Stranger Things", como é o nome da menina com poderes?|Eleven|Max|Nancy|Robin|O nome vem do número tatuado no braço.
+f|Qual destes é um personagem de "Dragon Ball"?|Goku|Naruto|Pikachu|Seiya|Goku é um sayajin.
+f|Que animal de estimação amarelo é o símbolo de "Pokémon"?|Pikachu|Charmander|Bulbasaur|Squirtle|Ele é do tipo elétrico.
+f|Quem é o cachorro da família Simpson?|Ajudante de Papai Noel|Bola de Neve|Milhouse|Krusty|Bola de Neve é a gata.
+f|Em "Tom e Jerry", que animal é o Tom?|Gato|Rato|Cachorro|Pato|O cachorro bravo é o Spike.
+f|Que família de desenho vive na Idade da Pedra?|Os Flintstones|Os Jetsons|Os Simpsons|Os Incríveis|Os Jetsons vivem no futuro.
+f|Em "Game of Thrones", que criaturas Daenerys cria?|Dragões|Lobos|Corvos|Cavalos-marinhos|São três: Drogon, Rhaegal e Viserion.
+f|Qual destes personagens é da "Turma da Mônica"?|Cebolinha|Menino Maluquinho|Saci|Narizinho|Ele troca o R pelo L.
+f|Quem é o criador da "Turma da Mônica"?|Mauricio de Sousa|Ziraldo|Monteiro Lobato|Angeli|Mônica é o nome de uma filha dele.
+f|Que série mostra um professor de química que passa a fabricar drogas?|Breaking Bad|Ozark|Narcos|The Wire|O professor é Walter White.
+f|Que boneca fala demais no "Sítio do Picapau Amarelo"?|Emília|Narizinho|Cuca|Tia Nastácia|Ela é de pano e foi criada por Monteiro Lobato.
+f|Qual série tem zumbis e o policial Rick Grimes?|The Walking Dead|Supernatural|Lost|Vikings|Ela é baseada em quadrinhos.
+f|Que herói atrapalhado usa uma marreta e antenas de vinil?|Chapolin Colorado|Chaves|Superpateta|Didi|A frase dele é "Não contavam com minha astúcia!".
+f|Em "Os Padrinhos Mágicos", como se chama o menino?|Timmy Turner|Dexter|Jimmy Neutron|Ben 10|Os padrinhos são Cosmo e Wanda.
+f|O que Ben 10 usa para virar alienígena?|Um relógio|Um anel|Uma capa|Um cinto|O aparelho se chama Omnitrix.
+m|Em "Friends", qual é a profissão de Ross?|Paleontólogo|Chef|Ator|Massagista|Joey é ator, Monica é chef e Phoebe, massagista.
+m|Como se chama o personagem principal de "Peaky Blinders"?|Thomas Shelby|Arthur Fleck|John Snow|Alfie Solomons|O ator é Cillian Murphy.
+m|Em que cidade se passa a maior parte de "Breaking Bad"?|Albuquerque|Los Angeles|El Paso|Las Vegas|Ela fica no Novo México.
+m|Que ator interpretou Pablo Escobar em "Narcos"?|Wagner Moura|Pedro Pascal|Rodrigo Santoro|Javier Bardem|Ele aprendeu espanhol para o papel.
+m|Como se chama a empresa de papel de "The Office" (versão americana)?|Dunder Mifflin|Wernham Hogg|Initech|Sabre|Wernham Hogg é a da versão britânica.
+m|Em "House", qual é a especialidade marcante do médico?|Diagnósticos difíceis|Cirurgia plástica|Pediatria|Odontologia|O ator é Hugh Laurie.
+m|Que continente fictício é o cenário principal de "Game of Thrones"?|Westeros|Nárnia|Terra Média|Hyrule|Do outro lado do mar fica Essos.
+m|Qual é o lema da Casa Stark?|O inverno está chegando|Fogo e sangue|Ouça-me rugir|Nossa é a fúria|"Fogo e sangue" é dos Targaryen.
+m|Em "The Big Bang Theory", quem diz "Bazinga!"?|Sheldon|Leonard|Howard|Raj|O ator é Jim Parsons.
+m|Qual é o sobrenome da família de "Os Simpsons" vizinha e muito religiosa?|Flanders|Burns|Wiggum|Skinner|Ned Flanders é o vizinho.
+m|Em qual cidade fictícia se passa "Stranger Things"?|Hawkins|Derry|Riverdale|Springfield|Derry é cenário de Stephen King.
+m|Que novela brasileira tinha a vilã Carminha?|Avenida Brasil|A Favorita|Celebridade|Vale Tudo|Quem a interpretou foi Adriana Esteves.
+m|Que novela de 1988 parou o país com "Quem matou Odete Roitman?"|Vale Tudo|Roque Santeiro|Tieta|Selva de Pedra|A atriz Beatriz Segall fazia a vilã.
+m|Em "Dexter", o que o protagonista analisa na polícia?|Manchas de sangue|Impressões digitais|Armas de fogo|Imagens de câmeras|A série se passa em Miami.
+m|Quem interpreta Wandinha na série da Netflix de 2022?|Jenna Ortega|Emma Myers|Christina Ricci|Millie Bobby Brown|Christina Ricci fez o papel no cinema.
+m|O que é o "Upside Down", em "Stranger Things"?|Um mundo paralelo|Uma escola|Uma banda|Um jogo|No Brasil, é o Mundo Invertido.
+m|Em "Naruto", que criatura de nove caudas está presa no protagonista?|Uma raposa|Um lobo|Um dragão|Um macaco|Ela se chama Kurama.
+m|Em "One Piece", qual é o sonho de Luffy?|Ser o Rei dos Piratas|Ser cozinheiro|Virar Hokage|Achar o pai|Hokage é o sonho do Naruto.
+m|O que matava quem tinha o nome escrito em um caderno, em um anime famoso?|Death Note|Bleach|Another|Fairy Tail|O estudante se chama Light Yagami.
+m|Como se chama a nave do Capitão Kirk em "Star Trek"?|Enterprise|Millennium Falcon|Discovery One|Serenity|A Millennium Falcon é de "Star Wars".
+m|Quem são os dois irmãos caçadores de "Supernatural"?|Sam e Dean|Stefan e Damon|Mike e Dustin|Rick e Shane|O carro deles é um Impala 1967.
+m|Em "Lost", o que cai na ilha no primeiro episódio?|Um avião|Um meteoro|Um navio|Um helicóptero|O voo é o Oceanic 815.
+m|Em "Chaves", o que o Professor Girafales leva sempre para Dona Florinda?|Flores|Livros|Chocolates|Um disco|Em troca, ele é convidado para um café.
+m|Quem é o carteiro que "quer evitar a fadiga"?|Jaiminho|Seu Barriga|Seu Madruga|Godinez|Ele diz ser de Tangamandápio.
+m|Que série britânica mostra futuros sombrios da tecnologia?|Black Mirror|Sherlock|Skins|Doctor Who|Cada episódio conta uma história diferente.
+m|Em "How I Met Your Mother", qual é o bordão de Barney?|Legendary|Bazinga|How you doin'?|D'oh|Ele costuma dividir a palavra com uma pausa.
+m|Que cozinheiro inglês comanda "Hell's Kitchen" aos gritos?|Gordon Ramsay|Jamie Oliver|Marco Pierre White|Heston Blumenthal|Ele nasceu na Escócia e cresceu na Inglaterra.
+m|Em "Todo Mundo Odeia o Chris", em que bairro a família mora?|Bed-Stuy|Harlem|Bronx|Queens|O bairro fica no Brooklyn.
+d|Qual série de 2004 tinha a sequência de números 4, 8, 15, 16, 23 e 42?|Lost|24 Horas|Heroes|Fringe|Eles precisavam ser digitados a cada 108 minutos.
+d|Quem criou "Os Simpsons"?|Matt Groening|Seth MacFarlane|Trey Parker|Mike Judge|Ele também criou "Futurama".
+d|Qual série é derivada de "Breaking Bad" e conta a vida de um advogado?|Better Call Saul|Suits|The Good Wife|Boston Legal|O nome real de Saul é Jimmy McGill.
+d|Quem interpretou Tony Soprano em "Família Soprano"?|James Gandolfini|Michael Imperioli|Steve Buscemi|Joe Pantoliano|Ele fazia terapia com a doutora Melfi.
+d|Em que cidade se passa "The Wire"?|Baltimore|Chicago|Detroit|Filadélfia|O criador, David Simon, foi repórter lá.
+d|Que série tem os agentes Mulder e Scully?|Arquivo X|Twin Peaks|Fringe|Além da Imaginação|A frase dela é "A verdade está lá fora".
+d|Quem criou "Twin Peaks" com Mark Frost?|David Lynch|Chris Carter|J. J. Abrams|David Chase|A pergunta era quem matou Laura Palmer.
+d|Que série se passa em uma agência de publicidade dos anos 1960?|Mad Men|Suits|House of Cards|Billions|O protagonista é Don Draper.
+d|Em "Seinfeld", como se define a própria série?|Uma série sobre nada|Uma série sobre crimes|Uma série de guerra|Uma série de médicos|A piada aparece em um episódio sobre criar uma série.
+d|Qual ator interpretou Jon Snow?|Kit Harington|Richard Madden|Nikolaj Coster-Waldau|Alfie Allen|Richard Madden fez Robb Stark.
+d|Qual foi a primeira novela diária da TV brasileira, de 1963?|2-5499 Ocupado|Beto Rockfeller|Sua Vida Me Pertence|O Direito de Nascer|Ela foi exibida pela TV Excelsior.|fonte
+d|Quem interpretou a Viúva Porcina em "Roque Santeiro"?|Regina Duarte|Betty Faria|Sônia Braga|Vera Fischer|Lima Duarte era o Sinhozinho Malta.
+d|Em "Cavaleiros do Zodíaco", qual é a constelação de Seiya?|Pégaso|Dragão|Cisne|Fênix|Shiryu é Dragão e Hyoga, Cisne.
+d|Qual anime de 1995 tem robôs gigantes chamados EVA?|Neon Genesis Evangelion|Gundam Wing|Ghost in the Shell|Cowboy Bebop|O piloto principal é Shinji Ikari.
+d|Quem viveu Eleanor Shellstrop em "The Good Place"?|Kristen Bell|Jameela Jamil|Amy Poehler|Tina Fey|Ela também é a voz original de Anna, em "Frozen".
+d|Em "The Crown", quem interpretou Elizabeth II nas duas primeiras temporadas?|Claire Foy|Olivia Colman|Imelda Staunton|Helen Mirren|As outras fases ficaram com Colman e Staunton.
+d|Que série mostra uma família dona de funerária?|A Sete Palmos|Dead Like Me|Pushing Daisies|Família Addams|No original, "Six Feet Under".
+d|Como se chama o restaurante de Gus Fring em "Breaking Bad"?|Los Pollos Hermanos|Krusty Burger|Big Kahuna|Monk's Café|O prato é frango frito.
+e|Qual série teve um final famoso com tela preta de repente, em 2007?|Família Soprano|Lost|The Shield|Oz|Tocava "Don't Stop Believin'".
+e|Que personagem de "Doctor Who" viaja em uma cabine azul?|O Doutor|Dalek|Davros|O Mestre dos Magos|A cabine se chama TARDIS.
+e|Quem narra "Além da Imaginação" na série original?|Rod Serling|Alfred Hitchcock|Vincent Price|Orson Welles|Ele também criou a série, em 1959.
+e|Qual foi a primeira emissora de TV do Brasil, inaugurada em 1950?|TV Tupi|TV Globo|TV Record|TV Excelsior|O fundador foi Assis Chateaubriand.
+e|Qual ator fez o tenente Columbo?|Peter Falk|Telly Savalas|Raymond Burr|Angela Lansbury|Savalas fazia o Kojak.
+e|Qual atriz foi a protagonista de "I Love Lucy"?|Lucille Ball|Mary Tyler Moore|Carol Burnett|Elizabeth Montgomery|Elizabeth Montgomery fazia "A Feiticeira".
+e|Em "Cowboy Bebop", como se chama o cachorro inteligente?|Ein|Shiro|Akamaru|Laika|A raça dele é corgi.
+e|Quem escreveu a novela "O Bem-Amado"?|Dias Gomes|Janete Clair|Gilberto Braga|Benedito Ruy Barbosa|O prefeito Odorico Paraguaçu queria inaugurar um cemitério.
+e|Qual foi a primeira novela em cores da TV brasileira?|O Bem-Amado|Irmãos Coragem|Selva de Pedra|Gabriela|Ela foi ao ar em 1973, na Globo.|fonte
+e|Que série sueco-dinamarquesa começa com um corpo achado em uma ponte?|The Bridge|The Killing|Borgen|Dark|O nome original é "Bron/Broen".

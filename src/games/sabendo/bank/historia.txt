@@ -1,0 +1,83 @@
+> historia
+f|Quem chegou ao Brasil em 1500 comandando uma frota portuguesa?|Pedro Álvares Cabral|Cristóvão Colombo|Vasco da Gama|Fernão de Magalhães|A frota avistou o monte Pascoal em 22 de abril.
+f|Quem comandou a primeira viagem que levou os espanhóis à América, em 1492?|Cristóvão Colombo|Américo Vespúcio|Hernán Cortés|Francisco Pizarro|Ele achava que tinha chegado às Índias.
+f|Qual povo construiu o Coliseu?|Romanos|Gregos|Egípcios|Vikings|Ele foi inaugurado no ano 80.
+f|Como eram chamados os reis do Egito Antigo?|Faraós|Czares|Xás|Cônsules|Tutancâmon é um dos mais famosos.
+f|Quem foi o líder da Alemanha nazista?|Adolf Hitler|Benito Mussolini|Josef Stalin|Francisco Franco|Ele governou de 1933 a 1945.
+f|Quem pisou primeiro na Lua, em 1969?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins|Aldrin desceu alguns minutos depois.
+f|Qual muro famoso caiu em 1989?|Muro de Berlim|Muralha da China|Muro das Lamentações|Muralha de Adriano|Ele dividia a cidade desde 1961.
+f|Que navio enorme afundou em 1912 depois de bater em um iceberg?|Titanic|Lusitania|Bismarck|Britannic|Era a primeira viagem dele.
+f|Quem foi Napoleão Bonaparte?|Um imperador francês|Um pintor italiano|Um rei inglês|Um navegador espanhol|Ele se coroou imperador em 1804.
+f|Que guerra terminou em 1945?|Segunda Guerra Mundial|Primeira Guerra Mundial|Guerra do Vietnã|Guerra do Paraguai|A rendição do Japão veio em setembro.
+f|Qual povo navegador saía da Escandinávia em barcos chamados drakkar?|Vikings|Maias|Persas|Hunos|Eles chegaram à América por volta do ano 1000.
+f|Que líder sul-africano ficou 27 anos preso e virou presidente?|Nelson Mandela|Desmond Tutu|Steve Biko|Jacob Zuma|Ele foi eleito em 1994.
+f|Como se chama a escrita com desenhos dos antigos egípcios?|Hieróglifos|Alfabeto romano|Código Morse|Runas|Ela foi decifrada no século 19.
+f|Como se chamavam os guerreiros a serviço dos senhores no Japão antigo?|Samurais|Gladiadores|Cruzados|Mosqueteiros|Eles seguiam um código de honra.
+f|Quem foi a rainha do Egito ligada a Júlio César e Marco Antônio?|Cleópatra|Nefertiti|Hatshepsut|Helena|Ela foi a última governante da dinastia dos Ptolomeus.
+f|Em que continente surgiram os primeiros seres humanos?|África|Europa|Ásia|América|Os fósseis mais antigos da nossa espécie foram achados lá.
+f|Como se chamavam os lutadores das arenas romanas?|Gladiadores|Samurais|Vikings|Espartanos|O nome vem de gládio, um tipo de espada.
+f|Que pacifista liderou a independência da Índia?|Mahatma Gandhi|Jawaharlal Nehru|Dalai Lama|Buda|A independência veio em 1947.
+f|Quem foi o líder da luta por direitos civis que disse "Eu tenho um sonho"?|Martin Luther King|Malcolm X|Barack Obama|Abraham Lincoln|O discurso foi feito em Washington, em 1963.
+f|Que objeto foi usado para executar o rei Luís XVI?|Guilhotina|Forca|Espada|Cadeira elétrica|Foi em janeiro de 1793.
+f|O que os europeus buscavam nas Índias, na época das navegações?|Especiarias|Petróleo|Café|Borracha|Pimenta, cravo e canela valiam muito.
+f|Que período veio antes da escrita?|Pré-História|Idade Média|Renascimento|Antiguidade|A escrita surgiu há mais de 5 mil anos.
+f|Qual destes foi um filósofo grego?|Sócrates|Nero|Tutancâmon|Átila|Ele foi mestre de Platão.
+f|Qual destas bombas foi jogada em Hiroshima, em 1945?|Atômica|De fumaça|De gás|De hidrogênio|Três dias depois foi a vez de Nagasaki.
+m|Em que ano começou a Primeira Guerra Mundial?|1914|1918|1939|1905|Ela terminou em novembro de 1918.
+m|Em que ano começou a Revolução Francesa?|1789|1776|1815|1799|A tomada da Bastilha foi em 14 de julho.
+m|Qual acontecimento é usado como estopim da Primeira Guerra?|Assassinato de Francisco Ferdinando|Invasão da Polônia|Queda da Bastilha|Ataque a Pearl Harbor|Ele era herdeiro do trono austro-húngaro.
+m|O que os Estados Unidos comemoram em 4 de julho?|A independência|O fim da escravidão|O fim da guerra civil|A chegada de Colombo|A declaração é de 1776.
+m|Quem foi o primeiro ser humano a ir ao espaço?|Yuri Gagarin|Neil Armstrong|Valentina Tereshkova|John Glenn|O soviético deu uma volta na Terra em 1961.
+m|Que doença matou grande parte da Europa no século 14?|Peste negra|Varíola|Gripe espanhola|Cólera|Ela era transmitida por pulgas de ratos.
+m|Que cidade foi destruída pelo Vesúvio no ano 79?|Pompeia|Cartago|Troia|Esparta|As cinzas conservaram casas e objetos.
+m|Quem foi a primeira mulher a ganhar um Prêmio Nobel?|Marie Curie|Rosalind Franklin|Ada Lovelace|Florence Nightingale|Ela ganhou em Física e depois em Química.
+m|Que país europeu colonizou Angola e Moçambique?|Portugal|Espanha|França|Inglaterra|Os dois ficaram independentes em 1975.
+m|Que povo da América construiu a cidade de Tenochtitlán?|Astecas|Incas|Maias|Guaranis|Ela ficava onde hoje é a Cidade do México.
+m|Quem inventou a prensa de tipos móveis na Europa, no século 15?|Johannes Gutenberg|Leonardo da Vinci|Galileu Galilei|Isaac Newton|O livro mais famoso dela é a Bíblia de Gutenberg.
+m|Que países eram os dois lados da Guerra Fria?|Estados Unidos e União Soviética|Alemanha e Inglaterra|China e Japão|França e Itália|As duas potências não se enfrentaram diretamente.
+m|Qual era a cidade-estado grega famosa pelo exército?|Esparta|Atenas|Corinto|Tebas|Os meninos começavam o treino aos sete anos.
+m|Que presidente dos Estados Unidos aboliu a escravidão durante a guerra civil?|Abraham Lincoln|George Washington|Thomas Jefferson|Theodore Roosevelt|A Proclamação de Emancipação é de 1863.
+m|Em que cidade o presidente John Kennedy foi assassinado, em 1963?|Dallas|Washington|Nova York|Boston|Ele desfilava em carro aberto.
+m|Quem foi Joana d'Arc?|Heroína francesa da Guerra dos Cem Anos|Rainha da Inglaterra|Pintora renascentista|Cientista polonesa|Ela foi queimada na fogueira aos 19 anos.
+m|Que revolução levou os bolcheviques ao poder em 1917?|Revolução Russa|Revolução Cubana|Revolução Francesa|Revolução Industrial|O líder era Lenin.
+m|Em que país começou a Revolução Industrial?|Inglaterra|Alemanha|Estados Unidos|França|A máquina a vapor foi decisiva.
+m|Quem governava a Itália fascista na Segunda Guerra?|Benito Mussolini|Francisco Franco|António Salazar|Giuseppe Garibaldi|Ele era chamado de Duce.
+m|Qual menina escreveu um diário escondida dos nazistas em Amsterdã?|Anne Frank|Malala|Zlata Filipovic|Sophie Scholl|O diário foi publicado pelo pai dela em 1947.
+m|O que foi o Renascimento?|Movimento de arte e ciência na Europa|Guerra religiosa entre alemães|Dinastia de imperadores chineses|Tratado de paz com os turcos|Ele começou nas cidades italianas.
+m|O que aconteceu em 11 de setembro de 2001?|Ataque às Torres Gêmeas|Queda do Muro de Berlim|Fim da União Soviética|Início do euro|Aviões sequestrados atingiram Nova York e o Pentágono.
+m|Que tratado dividiu as terras do Novo Mundo entre Portugal e Espanha, em 1494?|Tordesilhas|Madri|Versalhes|Utrecht|O de Madri, de 1750, refez essa divisão.
+m|Que navegador português chegou às Índias contornando a África, em 1498?|Vasco da Gama|Bartolomeu Dias|Pedro Álvares Cabral|Fernão de Magalhães|Dias tinha dobrado o cabo da Boa Esperança dez anos antes.
+m|Em que país fica a usina de Chernobyl?|Ucrânia|Rússia|Belarus|Polônia|O acidente foi em 1986, quando o país era parte da União Soviética.
+m|Quem foi o líder da Revolução Cubana de 1959?|Fidel Castro|Fulgencio Batista|Simón Bolívar|Hugo Chávez|Che Guevara lutou ao lado dele.
+d|Em que ano acabou o Império Romano do Ocidente?|476|395|1453|800|O último imperador foi Rômulo Augusto.
+d|Que evento de 1453 marca, para muitos historiadores, o fim da Idade Média?|Queda de Constantinopla|Chegada à América|Reforma Protestante|Peste negra|A cidade foi tomada pelos otomanos.
+d|Quem iniciou a Reforma Protestante com 95 teses?|Martinho Lutero|João Calvino|Henrique VIII|Jan Hus|A data tradicional é 31 de outubro de 1517.
+d|Qual batalha marcou a derrota final de Napoleão, em 1815?|Waterloo|Austerlitz|Trafalgar|Leipzig|Depois ele foi mandado para a ilha de Santa Helena.
+d|Que rei inglês criou a Igreja Anglicana e teve seis esposas?|Henrique VIII|Ricardo III|Carlos I|Jorge III|Ele rompeu com o papa em 1534.
+d|Quem era o líder soviético durante a maior parte da Segunda Guerra?|Josef Stalin|Vladimir Lenin|Nikita Kruschev|Leon Trótski|Ele ficou no poder até morrer, em 1953.
+d|Que general cartaginês cruzou os Alpes com elefantes?|Aníbal|Cipião|Amílcar|Espártaco|Ele lutou contra Roma na Segunda Guerra Púnica.
+d|O que foi o "Dia D", em 6 de junho de 1944?|O desembarque aliado na Normandia|A rendição da Alemanha|O ataque a Pearl Harbor|A bomba de Hiroshima|Foi a maior invasão pelo mar da história.
+d|Que documento limitou o poder do rei inglês em 1215?|Magna Carta|Declaração de Direitos|Código Civil|Édito de Milão|Ela foi aceita pelo rei João Sem Terra.
+d|Quem foi o conquistador espanhol do Império Inca?|Francisco Pizarro|Hernán Cortés|Pedro de Alvarado|Diego de Almagro|Cortés conquistou os astecas.
+d|Que líder libertou Venezuela, Colômbia, Equador, Peru e Bolívia?|Simón Bolívar|José de San Martín|Bernardo O'Higgins|José Artigas|O nome da Bolívia é uma homenagem a ele.
+d|Que imperador francês mandou reformar Paris com largas avenidas, no século 19?|Napoleão III|Napoleão I|Luís XIV|Carlos X|A obra foi dirigida pelo barão Haussmann.
+d|Que povo inventou a escrita cuneiforme?|Sumérios|Fenícios|Hebreus|Etruscos|Ela era marcada em tábuas de argila.
+d|Qual foi o primeiro satélite artificial, lançado em 1957?|Sputnik 1|Explorer 1|Vostok 1|Telstar|Ele era soviético e emitia sinais de rádio.
+d|Quem foi a primeira mulher no espaço, em 1963?|Valentina Tereshkova|Sally Ride|Svetlana Savitskaya|Christa McAuliffe|Ela ficou quase três dias em órbita.
+d|Como se chamava o regime de segregação racial da África do Sul?|Apartheid|Pogrom|Macartismo|Feudalismo|A palavra quer dizer separação, em africâner.
+d|Qual foi a dinastia que governou a Rússia até 1917?|Romanov|Habsburgo|Bourbon|Tudor|O último czar foi Nicolau II.
+d|Que faraó tentou trocar os deuses egípcios por um só, Aton?|Akhenaton|Ramsés II|Tutancâmon|Quéops|Ele era casado com Nefertiti.
+d|Que presidente americano renunciou por causa do escândalo de Watergate?|Richard Nixon|Lyndon Johnson|Ronald Reagan|Gerald Ford|A renúncia foi em agosto de 1974.
+d|Em que país aconteceu a Revolução dos Cravos, em 1974?|Portugal|Espanha|Chile|Grécia|Ela acabou com décadas de ditadura.
+d|Qual imperador chinês é ligado ao Exército de Terracota?|Qin Shi Huang|Kublai Khan|Puyi|Wu de Han|Milhares de estátuas foram enterradas perto do túmulo dele.
+e|Que tratado encerrou a Guerra dos Trinta Anos, em 1648?|Paz de Vestfália|Tratado de Utrecht|Paz de Augsburgo|Tratado de Verdun|Ele é ligado à ideia moderna de Estado soberano.
+e|Que pedra permitiu decifrar os hieróglifos egípcios?|Pedra de Roseta|Pedra do Sol|Pedra de Palermo|Estela de Hamurabi|Champollion publicou a decifração em 1822.
+e|Que rei babilônico é ligado a um código com "olho por olho"?|Hamurabi|Nabucodonosor|Sargão|Gilgamesh|O código está no Museu do Louvre.
+e|Qual rainha inglesa reinava quando a Invencível Armada foi derrotada, em 1588?|Elizabeth I|Maria I|Vitória|Ana|A Armada foi enviada por Filipe II da Espanha.
+e|Que ferrovia motivou a disputa conhecida como "Guerra do Contestado" no Brasil?|São Paulo-Rio Grande|Madeira-Mamoré|Central do Brasil|Vitória a Minas|O conflito foi de 1912 a 1916, entre Paraná e Santa Catarina.
+e|Quem era o imperador romano quando Jesus foi crucificado?|Tibério|Augusto|Nero|Calígula|Augusto governava quando ele nasceu.
+e|Que cidade foi capital do Império Mongol no século 13, antes de Kublai Khan?|Karakorum|Samarcanda|Pequim|Bagdá|As ruínas ficam na atual Mongólia.
+e|Que império tinha Istambul como capital até o começo do século 20?|Otomano|Persa|Bizantino|Austríaco|Ele acabou em 1922, depois da Primeira Guerra.
+e|Que incêndio de 1933 serviu de pretexto para Hitler acabar com liberdades?|Do Reichstag|Do Hindenburg|De Dresden|De Munique|O Reichstag era o prédio do parlamento alemão.
+e|Quem foi o cartógrafo que usou primeiro o nome "América" em um mapa, em 1507?|Martin Waldseemüller|Gerardus Mercator|Abraham Ortelius|Américo Vespúcio|O nome homenageia Vespúcio.
+e|Em que ilha Napoleão nasceu?|Córsega|Elba|Santa Helena|Sardenha|Ele foi exilado em Elba e morreu em Santa Helena.

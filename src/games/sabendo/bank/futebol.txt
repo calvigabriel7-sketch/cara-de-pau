@@ -1,0 +1,83 @@
+> futebol
+f|Quantos jogadores cada time coloca em campo no futebol?|11|10|9|12|Dez na linha e um no gol.
+f|Qual jogador pode usar as mãos dentro da própria área?|Goleiro|Zagueiro|Lateral|Volante|Fora da área, o goleiro segue a regra dos outros.
+f|Qual cartão expulsa o jogador na hora?|Vermelho|Amarelo|Azul|Verde|Dois amarelos no mesmo jogo também viram vermelho.
+f|Quantos minutos tem uma partida de futebol, sem os acréscimos?|90|80|100|120|São dois tempos de 45 minutos.
+f|Pelé é ídolo eterno de qual clube brasileiro?|Santos|Palmeiras|Vasco|Botafogo|Ele jogou no Santos de 1956 a 1974.
+f|Qual é o apelido do estádio Jornalista Mário Filho?|Maracanã|Morumbi|Mineirão|Pacaembu|Ele fica no Rio de Janeiro.
+f|Quem é conhecido como "Galinho de Quintino"?|Zico|Romário|Sócrates|Bebeto|Zico nasceu em Quintino, bairro do Rio.
+f|De qual país é a seleção chamada de "Azzurra"?|Itália|França|Argentina|Uruguai|Azzurra quer dizer azul, em italiano.
+f|Qual clube tem o apelido de "Timão"?|Corinthians|São Paulo|Cruzeiro|Grêmio|O nome vem do timão que aparece no escudo.
+f|Quantos gols vale um pênalti convertido?|1|2|3|Depende da distância|Todo gol vale um.
+f|Messi nasceu em qual país?|Argentina|Espanha|Uruguai|Chile|Ele nasceu em Rosário.
+f|Cristiano Ronaldo defende a seleção de qual país?|Portugal|Espanha|Brasil|Itália|Ele nasceu na ilha da Madeira.
+f|Qual destes clubes é de Belo Horizonte?|Cruzeiro|Coritiba|Sport|Bahia|O outro grande de BH é o Atlético.
+f|Que time carioca tem um urubu como mascote?|Flamengo|Fluminense|Vasco|Botafogo|O apelido foi adotado pela torcida no fim dos anos 1960.
+f|Como se chama a jogada em que a bola passa entre as pernas do adversário?|Caneta|Chapéu|Bicicleta|Letra|No chapéu, a bola passa por cima.
+f|Qual é a cor principal da camisa tradicional da seleção brasileira?|Amarela|Azul|Branca|Verde|A azul é a segunda camisa.
+f|Como se chama a cobrança feita do canto do campo?|Escanteio|Tiro de meta|Lateral|Falta|Também é chamado de córner.
+f|Quem é o árbitro de vídeo no futebol?|VAR|FIFA|CBF|GPS|A sigla vem do inglês video assistant referee.
+f|Ronaldo, campeão em 2002, ficou conhecido por qual apelido?|Fenômeno|Rei|Imperador|Bruxo|Imperador é o apelido de Adriano.
+f|Qual clube paulista tem o porco como mascote popular?|Palmeiras|Santos|São Paulo|Ponte Preta|A torcida adotou o apelido nos anos 1980.
+f|Qual clube tem o apelido de "Tricolor das Laranjeiras"?|Fluminense|São Paulo|Grêmio|Bahia|Laranjeiras é o bairro da sede do clube, no Rio.
+f|Um jogador que faz três gols no mesmo jogo consegue um quê?|Hat-trick|Pênalti|Contra-ataque|Bate-pronto|No Brasil, também se pede música.
+f|De quantos em quantos anos acontece a Copa do Mundo masculina?|4|2|3|5|A sequência só parou por causa da Segunda Guerra.
+f|Marta, eleita seis vezes a melhor do mundo, nasceu em qual país?|Brasil|Estados Unidos|Portugal|Colômbia|Ela é de Dois Riachos, em Alagoas.
+m|Em que ano o Brasil ganhou a primeira Copa do Mundo?|1958|1950|1962|1970|Foi na Suécia, com Pelé aos 17 anos.
+m|Qual seleção venceu a Copa do Mundo de 2014?|Alemanha|Argentina|Holanda|Brasil|A final foi 1 a 0 sobre a Argentina, no Maracanã.
+m|Quem marcou os dois gols do Brasil na final da Copa de 2002?|Ronaldo|Rivaldo|Ronaldinho|Roberto Carlos|O Brasil venceu a Alemanha por 2 a 0.
+m|Qual país sediou e venceu a primeira Copa do Mundo, em 1930?|Uruguai|Brasil|Itália|Argentina|O Uruguai fez 4 a 2 na Argentina na final.
+m|Em qual clube Zico jogou na Itália?|Udinese|Milan|Roma|Napoli|Ele jogou lá de 1983 a 1985.
+m|Maradona virou ídolo máximo de qual clube italiano?|Napoli|Juventus|Inter de Milão|Lazio|O estádio do clube hoje leva o nome dele.
+m|Quem era o goleiro titular do Brasil na Copa de 1994?|Taffarel|Dida|Rogério Ceni|Marcos|Ele defendeu um pênalti na final contra a Itália.
+m|Quem perdeu o último pênalti da Itália na final da Copa de 1994?|Roberto Baggio|Franco Baresi|Paolo Maldini|Alessandro Del Piero|A bola foi por cima do gol.
+m|Qual é o clássico conhecido como "Fla-Flu"?|Flamengo x Fluminense|Flamengo x Botafogo|Fluminense x Vasco|Flamengo x Vasco|O nome foi popularizado por Mário Filho.
+m|Em qual cidade fica o estádio Camp Nou?|Barcelona|Madri|Sevilha|Valência|É a casa do Barcelona.
+m|Quem fez o gol da "mão de Deus" na Copa de 1986?|Maradona|Valdano|Burruchaga|Lineker|Foi contra a Inglaterra, nas quartas de final.
+m|Qual seleção usa camisa laranja e nunca venceu a Copa masculina até 2022?|Holanda|Espanha|Alemanha|Inglaterra|Ela perdeu as finais de 1974, 1978 e 2010.|data
+m|Qual clube de Buenos Aires joga no estádio La Bombonera?|Boca Juniors|River Plate|Racing|San Lorenzo|O nome oficial é Alberto J. Armando.
+m|A que distância do gol fica a marca do pênalti?|11 metros|9 metros|10 metros|12 metros|São 12 jardas, quase 11 metros.
+m|Quem foi o técnico do Brasil no título de 2002?|Luiz Felipe Scolari|Carlos Alberto Parreira|Mário Zagallo|Tite|Parreira era o técnico em 1994.
+m|Qual país venceu a Copa do Mundo de 2010?|Espanha|Holanda|Alemanha|Uruguai|Iniesta fez o gol na prorrogação, na África do Sul.
+m|Garrincha brilhou em qual clube carioca?|Botafogo|Flamengo|Fluminense|América|Ele é considerado o maior ídolo do clube.
+m|Qual foi o placar de Brasil x Alemanha na semifinal da Copa de 2014?|1 a 7|0 a 5|2 a 7|1 a 4|Foi no Mineirão, em 8 de julho.
+m|Qual clube inglês é apelidado de "Reds" e joga em Anfield?|Liverpool|Arsenal|Chelsea|Everton|O hino da torcida é "You'll Never Walk Alone".
+m|Quem venceu a Copa do Mundo de 2022, no Catar?|Argentina|França|Croácia|Marrocos|A final contra a França foi decidida nos pênaltis.
+m|Qual é a competição de clubes mais importante da América do Sul?|Copa Libertadores|Copa Sul-Americana|Recopa|Copa América|A Copa América é disputada por seleções.
+m|Que jogador fez 13 gols só na Copa de 1958?|Just Fontaine|Pelé|Gerd Müller|Eusébio|O francês marcou os 13 em apenas seis jogos.|fonte
+m|Sócrates, do Corinthians, também era formado em quê?|Medicina|Direito|Engenharia|Filosofia|Por isso o apelido de Doutor.
+m|Que nome teve o movimento político e esportivo do Corinthians nos anos 1980?|Democracia Corinthiana|Revolta do Parque|Timão Livre|Fiel Unida|Jogadores e funcionários votavam nas decisões do clube.
+m|Qual lateral brasileiro ficou famoso pela falta curva contra a França em 1997?|Roberto Carlos|Cafu|Branco|Júnior|Foi no Torneio da França.
+m|Qual jogador brasileiro jogou três finais seguidas de Copa: 1994, 1998 e 2002?|Cafu|Ronaldo|Dunga|Taffarel|Ele levantou a taça como capitão em 2002.
+d|Quem foi o artilheiro da Copa do Mundo de 2002, com oito gols?|Ronaldo|Rivaldo|Miroslav Klose|Christian Vieri|Klose marcou cinco naquela Copa.
+d|Em qual Copa o cartão amarelo e o vermelho foram usados pela primeira vez?|1970|1962|1966|1974|Foi no México. Ninguém foi expulso naquela edição.
+d|Quem era o técnico do Brasil na Copa de 1982?|Telê Santana|Cláudio Coutinho|Mário Zagallo|Sebastião Lazaroni|Telê também dirigiu a seleção em 1986.
+d|Que jogador italiano marcou os três gols que eliminaram o Brasil em 1982?|Paolo Rossi|Marco Tardelli|Bruno Conti|Giuseppe Bergomi|A Itália venceu por 3 a 2, em Barcelona.
+d|Qual clube foi o primeiro campeão da Copa Libertadores, em 1960?|Peñarol|Santos|Nacional|Independiente|O clube uruguaio venceu também em 1961.
+d|Qual foi o primeiro clube brasileiro a ganhar a Libertadores?|Santos|Cruzeiro|Flamengo|São Paulo|O Santos venceu em 1962 e 1963.
+d|Quem fez o gol do Uruguai que calou o Maracanã em 1950?|Ghiggia|Schiaffino|Obdulio Varela|Míguez|Schiaffino tinha feito o gol de empate.
+d|Quem foi eleito o melhor jogador da Copa de 1994?|Romário|Bebeto|Hristo Stoichkov|Roberto Baggio|Ele fez cinco gols no torneio.
+d|Qual é o apelido da seleção de Camarões?|Leões Indomáveis|Águias Verdes|Elefantes|Estrelas Negras|Elefantes é a Costa do Marfim.
+d|Qual goleiro soviético ganhou o apelido de "Aranha Negra"?|Lev Yashin|Rinat Dasaev|Gordon Banks|Sepp Maier|É o único goleiro que ganhou a Bola de Ouro.
+d|De quem Gordon Banks fez uma defesa histórica na Copa de 1970?|Pelé|Jairzinho|Tostão|Rivellino|Foi uma cabeçada no canto, na fase de grupos.
+d|Quem marcou gol em todos os jogos do Brasil na Copa de 1970?|Jairzinho|Pelé|Tostão|Gérson|Ele ficou conhecido como Furacão da Copa.
+d|Qual clube holandês revelou Johan Cruyff?|Ajax|Feyenoord|PSV|Utrecht|Ele ganhou três Copas dos Campeões seguidas lá.
+d|Qual seleção venceu a Eurocopa de 2004 como grande zebra?|Grécia|Portugal|Dinamarca|República Tcheca|Ela bateu Portugal na final, em Lisboa.
+d|Qual era o nome da taça da Copa que ficou de vez com o Brasil em 1970?|Jules Rimet|Henri Delaunay|FIFA World Cup|Charles Miller|Ela foi roubada no Rio, em 1983.
+d|Quem é considerado o responsável por trazer o futebol organizado ao Brasil, em 1894?|Charles Miller|Oscar Cox|Arthur Friedenreich|Hans Nobiling|Ele voltou da Inglaterra com bolas e um livro de regras.
+d|Qual brasileiro foi eleito o melhor jogador do mundo pela FIFA em 1999?|Rivaldo|Ronaldinho Gaúcho|Kaká|Romário|Ele jogava no Barcelona.
+d|Em qual clube Kaká jogava quando ganhou a Bola de Ouro de 2007?|Milan|Real Madrid|São Paulo|Chelsea|Ele venceu a Liga dos Campeões naquele ano.
+d|Quais países sediaram juntos a Copa de 2002?|Coreia do Sul e Japão|Japão e China|Holanda e Bélgica|Áustria e Suíça|Foi a primeira Copa em dois países.
+d|Qual clube tem o apelido de "Papão da Curuzu"?|Paysandu|Remo|Ceará|Sampaio Corrêa|A Curuzu é o estádio do clube, em Belém.
+d|Quem marcou o primeiro gol da história das Copas do Mundo?|Lucien Laurent|Guillermo Stábile|Bert Patenaude|Héctor Castro|O francês marcou contra o México, em 1930.
+e|Qual foi a única Copa decidida em um quadrangular, sem jogo final?|1950|1930|1934|1954|Brasil e Uruguai fizeram o último jogo por acaso.
+e|Quem era o capitão da seleção brasileira de 1958, que ergueu a taça sobre a cabeça?|Bellini|Mauro Ramos|Nilton Santos|Zito|Mauro foi o capitão em 1962.
+e|Em que cidade foi disputada a final da Copa de 1962?|Santiago|Viña del Mar|Valparaíso|Rancagua|O Brasil venceu a Tchecoslováquia por 3 a 1.
+e|Qual jogador brasileiro foi artilheiro da Copa de 1938?|Leônidas da Silva|Domingos da Guia|Romeu|Arthur Friedenreich|Era chamado de Diamante Negro.
+e|Quem marcou o gol do título da Alemanha na final da Copa de 1990?|Andreas Brehme|Jürgen Klinsmann|Rudi Völler|Lothar Matthäus|Foi de pênalti, contra a Argentina.
+e|Qual clube alemão venceu a Liga dos Campeões de 1996/97?|Borussia Dortmund|Bayern de Munique|Hamburgo|Schalke 04|Ele bateu a Juventus por 3 a 1.
+e|Que clube romeno venceu a Copa dos Campeões da Europa de 1985/86?|Steaua Bucareste|Dínamo Bucareste|Rapid Bucareste|Universitatea Craiova|O goleiro Duckadam pegou quatro pênaltis na final.
+e|Qual jogador perdeu um pênalti pelo Brasil nas quartas de 1986, no tempo normal?|Zico|Sócrates|Careca|Júlio César|Sócrates e Júlio César perderam depois, na disputa.
+e|Quem foi o primeiro brasileiro a ganhar o prêmio de melhor do mundo da FIFA?|Romário|Ronaldo|Rivaldo|Bebeto|Ele venceu em 1994.
+e|Contra qual seleção o Brasil estreou na Copa de 1994?|Rússia|Suécia|Camarões|Estados Unidos|Vitória por 2 a 0, gols de Romário e Raí.
+e|Em que clube mineiro Tostão se tornou ídolo?|Cruzeiro|Atlético|América|Villa Nova|Ele fez parte do time campeão da Taça Brasil de 1966.

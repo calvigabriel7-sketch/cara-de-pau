@@ -1,0 +1,81 @@
+> marcas
+f|Qual marca tem uma maçã mordida como logotipo?|Apple|Samsung|Microsoft|Dell|Ela foi fundada em 1976, na Califórnia.
+f|Qual rede de lanches tem um grande "M" amarelo?|McDonald's|Burger King|Subway|Bob's|Os arcos dourados viraram símbolo mundial.
+f|Qual marca de roupa esportiva usa um "certinho" como símbolo?|Nike|Adidas|Puma|Fila|O símbolo se chama swoosh.
+f|Qual marca de roupa esportiva é conhecida pelas três listras?|Adidas|Nike|Olympikus|Reebok|Ela nasceu na Alemanha.
+f|"Bombril" virou sinônimo de quê no Brasil?|Palha de aço|Sabão em pó|Curativo|Fita adesiva|A propaganda falava em "mil e uma utilidades".
+f|Qual marca virou sinônimo de lâmina de barbear no Brasil?|Gillette|Durex|Xerox|Cotonete|King Gillette foi quem criou a empresa.
+f|Qual marca de sandália de borracha é símbolo do Brasil?|Havaianas|Melissa|Rider|Crocs|O modelo foi inspirado em uma sandália japonesa.
+f|Qual empresa criou o iPhone?|Apple|Google|Nokia|Motorola|O primeiro modelo saiu em 2007.
+f|Qual refrigerante brasileiro é feito com uma fruta da Amazônia?|Guaraná Antarctica|Coca-Cola|Fanta Uva|Sprite|O guaraná é cultivado na região de Maués.
+f|De qual empresa é o sistema operacional Windows?|Microsoft|Apple|IBM|Google|A primeira versão saiu em 1985.
+f|Qual destas marcas fabrica chocolates?|Garoto|Omo|Bic|Tramontina|A Garoto nasceu em Vila Velha, no Espírito Santo.
+f|Qual marca de caneta tem como mascote um boneco com cabeça de bolinha?|Bic|Faber-Castell|Pilot|Parker|A cabeça lembra a esfera da ponta, e ele leva uma caneta nas costas.
+f|Qual destas marcas é de sabão em pó?|Omo|Nescau|Colgate|Seda|A campanha "se sujar faz bem" é dela.
+f|Que marca de brinquedo é feita de blocos coloridos de encaixar?|Lego|Barbie|Hot Wheels|Playmobil|Ela nasceu na Dinamarca.
+f|Qual destas marcas fabrica carrinhos em miniatura?|Hot Wheels|Lego|Estrela|Nerf|Ela pertence à Mattel.
+f|Qual rede social é dona do botão "curtir" em forma de polegar?|Facebook|LinkedIn|Pinterest|Snapchat|A rede foi criada em 2004.
+f|A marca Nestlé vende principalmente o quê?|Alimentos|Carros|Roupas|Celulares|Ela é suíça.
+f|Qual marca tem um coelhinho rosa que "não para" nos comerciais?|Duracell|Rayovac|Panasonic|Bosch|O coelho da pilha apareceu nos anos 1970.
+f|Qual destas marcas fabrica tênis?|Mizuno|Sadia|Brastemp|Natura|A Mizuno é japonesa.
+f|Qual destas empresas é conhecida por cosméticos no Brasil?|Natura|Tigre|Gerdau|Caloi|Ela foi fundada em São Paulo, em 1969.
+f|Que marca de bicicleta ficou famosa pelo bilhete "não esqueça a minha..."?|Caloi|Monark|Houston|Sundown|A campanha foi feita para o Natal.
+f|Qual marca de cartão tem dois círculos, um vermelho e um amarelo?|Mastercard|Visa|Elo|American Express|Os círculos se cruzam no meio.
+f|O que a marca Tramontina é conhecida por fabricar?|Panelas e facas|Sapatos|Sucos|Perfumes|Ela nasceu em Carlos Barbosa, no Rio Grande do Sul.
+f|Qual serviço de entrega de comida brasileiro tem a cor vermelha?|iFood|Uber|99|Nubank|Ele foi criado em 2011.
+m|Em que país nasceu a marca Samsung?|Coreia do Sul|Japão|China|Taiwan|Ela começou como uma pequena empresa de comércio, em 1938.
+m|Qual rede de cafeterias tem uma sereia no logotipo?|Starbucks|Costa Coffee|Tim Hortons|Nespresso|A sereia tem duas caudas.
+m|De que país é a marca de móveis IKEA?|Suécia|Dinamarca|Noruega|Alemanha|As duas primeiras letras são as iniciais do fundador.
+m|Qual marca de luxo tem as letras LV entrelaçadas?|Louis Vuitton|Lanvin|Loewe|Levi's|Ela começou fazendo malas de viagem.
+m|O que a empresa Nintendo fabricava quando foi fundada, em 1889?|Cartas de baralho|Televisores|Bonecas|Relógios|Eram as cartas japonesas hanafuda.
+m|Qual marca usa o slogan "Just do it"?|Nike|Adidas|Asics|Under Armour|A frase é de 1988.
+m|Qual marca usa um crocodilo como símbolo?|Lacoste|Ralph Lauren|Tommy Hilfiger|Puma|Era o apelido do tenista René Lacoste.
+m|Qual cantora ou cantor está ligado à marca Fenty Beauty?|Rihanna|Beyoncé|Lady Gaga|Selena Gomez|Fenty é o sobrenome dela.
+m|Qual empresa é dona do YouTube?|Google|Microsoft|Amazon|Meta|A compra aconteceu em 2006.
+m|Que empresa aérea cantava "estrela brasileira no céu azul" nos comerciais?|Varig|Vasp|Transbrasil|TAM|Ela foi fundada em Porto Alegre, em 1927.|fonte
+m|Qual empresa criou a boneca Barbie?|Mattel|Hasbro|Estrela|Lego|A boneca foi lançada em 1959.
+m|Qual marca brasileira fez a boneca Susi e o Banco Imobiliário?|Estrela|Grow|Gulliver|Bandeirante|A empresa nasceu em 1937.
+m|Qual marca tem o tigre Tony como mascote?|Sucrilhos Kellogg's|Nescau|Toddy|Chocapic|O grito dele em inglês é "They're gr-r-reat!".
+m|Qual companhia criou o jogo de computador Paciência que vinha instalado no Windows?|Microsoft|Apple|Atari|Nintendo|Ele também ajudava a treinar o uso do mouse.
+m|De que país é a marca Zara?|Espanha|Itália|França|Portugal|A primeira loja abriu em La Coruña, em 1975.
+m|Qual marca vende o tênis All Star?|Converse|Vans|Keds|Nike Air|Chuck Taylor era um jogador de basquete.
+m|Qual empresa petrolífera tem uma concha como logotipo?|Shell|Texaco|Esso|BP|Shell quer dizer concha, em inglês.
+m|Qual destas marcas brasileiras é de cerveja e tem dois pinguins no rótulo?|Antarctica|Brahma|Skol|Bohemia|Ela foi fundada em São Paulo.
+m|Que marca de sorvete usa no Brasil o mesmo coração da Algida e da Wall's?|Kibon|Häagen-Dazs|Yopa|Ben & Jerry's|O nome muda em cada país, mas o símbolo é o mesmo.
+m|Qual destas marcas de relógio é suíça?|Rolex|Casio|Seiko|Citizen|As outras três são japonesas.
+m|Qual marca virou sinônimo de fotocópia?|Xerox|Canon|Epson|Ricoh|Muita gente no Brasil diz "tirar xerox".
+m|Que empresa lançou o Walkman, em 1979?|Sony|Philips|Panasonic|Sharp|Ele tocava fitas cassete com fones de ouvido.
+m|Qual destas empresas foi fundada por Jeff Bezos?|Amazon|eBay|PayPal|Netflix|Ela começou vendendo livros.
+m|Qual empresa usava o slogan "Think different"?|Apple|IBM|Microsoft|Intel|A campanha é de 1997.
+m|De que cor é a caixinha clássica da joalheria Tiffany?|Azul|Vermelha|Preta|Dourada|O tom é registrado como marca.
+m|Qual destas marcas fabrica guitarras?|Fender|Steinway|Yamaha Motor|Zildjian|Steinway faz pianos e Zildjian, pratos.
+m|Qual rede de fast-food tem o rosto de um coronel de barba branca?|KFC|Popeyes|Wendy's|Taco Bell|É o Coronel Sanders, o fundador.
+d|Quem criou a Coca-Cola, em 1886?|John Pemberton|Caleb Bradham|Asa Candler|Charles Alderton|Bradham criou a Pepsi, e Alderton, o Dr Pepper.
+d|Qual é a ligação entre as marcas Adidas e Puma?|Foram fundadas por dois irmãos|Têm o mesmo dono|Nasceram no Brasil|Faziam relógios|Adolf e Rudolf Dassler brigaram e criaram empresas rivais.
+d|O nome da marca Volkswagen quer dizer o quê?|Carro do povo|Carro veloz|Roda de ouro|Vento do norte|Vem do alemão Volk, povo, e Wagen, carro.
+d|Qual marca tinha o nome Blue Ribbon Sports antes de 1971?|Nike|Reebok|New Balance|Converse|Nike é o nome da deusa grega da vitória.
+d|O nome Google veio de um termo de qual área?|Matemática|Astronomia|Música|Culinária|Googol é o número 1 seguido de cem zeros.
+d|Que empresa foi fundada por Ingvar Kamprad?|IKEA|H&M|Spotify|Ericsson|Ele tinha 17 anos quando abriu o negócio.
+d|Qual marca de chocolate tem o monte Matterhorn no desenho original da embalagem?|Toblerone|Lindt|Milka|Ferrero Rocher|Há um urso escondido no desenho da montanha.
+d|De que cidade era a cervejaria que lançou o Guinness Book, o livro dos recordes?|Dublin|Londres|Munique|Praga|O livro nasceu de uma discussão sobre qual ave era a mais rápida.
+d|Qual marca brasileira de calçados criou a Melissa?|Grendene|Azaleia|Vulcabras|Arezzo|A empresa nasceu em Farroupilha, no Rio Grande do Sul.
+d|A marca Hering, uma das mais antigas do Brasil, nasceu em qual cidade?|Blumenau|Joinville|Caxias do Sul|Curitiba|Os irmãos Hering abriram a malharia em 1880.
+d|Qual empresa criou o Post-it?|3M|Bic|Faber-Castell|Pentel|Ele usa uma cola fraca que quase foi descartada.
+d|Qual empresa lançou a fita cassete, em 1963?|Philips|Sony|BASF|TDK|A mesma empresa criou o CD junto com a Sony.
+d|O que a palavra "Lego" significa, na origem em dinamarquês?|Brincar bem|Encaixe perfeito|Pequeno tijolo|Mundo colorido|Vem de "leg godt".
+d|Qual estilista criou o perfume Nº 5?|Coco Chanel|Christian Dior|Yves Saint Laurent|Jeanne Lanvin|O perfume é de 1921.
+d|Que fabricante de motos é conhecida pelos modelos Softail e Sportster?|Harley-Davidson|Ducati|Triumph|Indian|A empresa nasceu em Milwaukee, em 1903.
+d|Em que país foi fundada a marca de esportes Fila?|Itália|Coreia do Sul|Estados Unidos|França|Ela nasceu em 1911, na cidade de Biella.
+d|Qual empresa é a criadora do chocolate Sonho de Valsa?|Lacta|Nestlé|Garoto|Pan|O bombom é de 1938.
+d|Qual companhia brasileira de aviões foi criada em São José dos Campos, em 1969?|Embraer|Helibras|Neiva|Avibras|O primeiro avião de série foi o Bandeirante.
+d|Qual destas marcas pertence ao grupo italiano Ferrero?|Nutella|Milka|Lindt|Snickers|O grupo também faz Kinder e Tic Tac.
+d|Quem criou a camisa polo com o crocodilo era praticante de qual esporte?|Tênis|Golfe|Polo|Esgrima|René Lacoste venceu sete Grand Slams de simples.
+e|Qual destas montadoras nasceu de uma fábrica de teares?|Toyota|Honda|Nissan|Mazda|O fundador Sakichi Toyoda era inventor de teares.
+e|Qual tipografia marcou o logotipo do Google até 2015, com serifas?|Catull|Helvetica|Garamond|Futura|Depois a marca passou a usar letras sem serifa.|fonte
+e|Quem desenhou o swoosh da Nike por 35 dólares?|Carolyn Davidson|Paul Rand|Milton Glaser|Susan Kare|Ela era estudante de design em Portland.
+e|Quem desenhou o logotipo da IBM com listras?|Paul Rand|Saul Bass|Massimo Vignelli|Raymond Loewy|Ele também fez logos para ABC e UPS.
+e|Qual empresa foi fundada por Ole Kirk Christiansen?|Lego|Playmobil|Bang & Olufsen|Carlsberg|Ele era carpinteiro em Billund.
+e|Que empresa lançou o jogo War no Brasil, nos anos 1970?|Grow|Estrela|Coluna|Gulliver|A Grow foi criada em 1972 por engenheiros da USP.
+e|Qual é o nome do boneco da Michelin?|Bibendum|Michelino|Monsieur Pneu|Gaston|Ele existe desde 1898.
+e|Que marca de caneta foi criada por Marcel Bich?|Bic|Montblanc|Parker|Lamy|Ele tirou o h do sobrenome para facilitar a pronúncia.
+e|O nome Adidas vem de quê?|Do apelido e sobrenome do fundador|De uma sigla de esporte|Do nome de um rio|De uma deusa grega|Adi Dassler era o apelido de Adolf Dassler.

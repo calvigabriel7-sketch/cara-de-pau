@@ -1,0 +1,83 @@
+> ciencias
+f|Qual é a fórmula da água?|H2O|CO2|O2|NaCl|São dois átomos de hidrogênio e um de oxigênio.
+f|Qual é a estrela mais próxima da Terra?|Sol|Sirius|Alfa Centauri|Estrela Polar|A luz dele leva cerca de 8 minutos para chegar aqui.
+f|Quantos planetas tem o Sistema Solar?|8|7|9|10|Plutão passou a ser planeta-anão em 2006.
+f|Qual é o maior planeta do Sistema Solar?|Júpiter|Saturno|Netuno|Terra|Ele tem mais massa que todos os outros planetas juntos.
+f|Qual planeta é chamado de "planeta vermelho"?|Marte|Vênus|Mercúrio|Urano|A cor vem do óxido de ferro, a ferrugem.
+f|A que temperatura a água ferve ao nível do mar?|100 °C|90 °C|80 °C|120 °C|Em lugares altos ela ferve um pouco antes.
+f|A que temperatura a água congela, em condições normais?|0 °C|10 °C|-10 °C|4 °C|Com sal, ela precisa de mais frio para congelar.
+f|Que força puxa as coisas para o chão?|Gravidade|Magnetismo|Atrito|Eletricidade|Ela também mantém a Lua em volta da Terra.
+f|Quais são os três estados físicos mais conhecidos da matéria?|Sólido, líquido e gasoso|Duro, mole e macio|Quente, frio e morno|Terra, água e ar|O plasma é outro estado, comum nas estrelas.
+f|O que causa o dia e a noite?|A rotação da Terra|A volta da Terra no Sol|O brilho da Lua|As nuvens|A Terra dá uma volta em si mesma em cerca de 24 horas.
+f|Quanto tempo a Terra leva para dar uma volta no Sol?|Cerca de 365 dias|Cerca de 30 dias|24 horas|10 anos|As seis horas que sobram viram o ano bissexto.
+f|Como se chama a passagem da água do estado líquido para o gasoso?|Vaporização|Fusão|Solidificação|Condensação|Evaporação e ebulição são dois jeitos dela.
+f|O que um ímã atrai?|Ferro|Madeira|Plástico|Vidro|Níquel e cobalto também são atraídos.
+f|Qual astro gira em torno da Terra?|Lua|Sol|Marte|Vênus|Ela é o único satélite natural da Terra.
+f|Quantas cores se costuma dizer que o arco-íris tem?|7|5|6|10|A divisão em sete foi popularizada por Newton.
+f|De que gás os seres humanos precisam para respirar?|Oxigênio|Hélio|Metano|Cloro|Ele é cerca de 21% do ar.
+f|Que instrumento se usa para ver coisas muito pequenas?|Microscópio|Telescópio|Periscópio|Binóculo|O telescópio serve para ver o que está longe.
+f|O que acontece com o gelo fora do congelador, em um dia quente?|Derrete|Evapora direto|Endurece|Queima|A passagem do sólido para o líquido se chama fusão.
+f|Qual destes é um metal?|Ferro|Madeira|Borracha|Vidro|Ele é usado para fazer o aço.
+f|Que gás deixa os balões de festa flutuando?|Hélio|Oxigênio|Gás carbônico|Nitrogênio|Ele é mais leve que o ar.
+f|O que faz o som viajar até o ouvido?|Vibrações no ar|Luz|Ímãs|Cheiros|No vácuo, o som não se propaga.
+f|Qual destas fontes de energia é renovável?|Solar|Petróleo|Carvão|Gás natural|Eólica e hidrelétrica também são.
+f|De que é feita a nuvem?|Gotículas de água ou gelo|Fumaça das fábricas|Algodão muito fino|Poeira seca do deserto|Elas se formam quando o vapor esfria.
+m|Qual é o símbolo químico do ouro?|Au|Ag|Fe|Or|Vem de aurum, em latim. Ag é a prata.
+m|Que gás é o mais abundante no ar que respiramos?|Nitrogênio|Oxigênio|Gás carbônico|Argônio|Ele é cerca de 78% da atmosfera.
+m|Quem criou a teoria da relatividade?|Albert Einstein|Isaac Newton|Niels Bohr|Galileu Galilei|A equação mais famosa é E = mc².
+m|Qual é o planeta mais próximo do Sol?|Mercúrio|Vênus|Terra|Marte|Mesmo assim, Vênus é mais quente.
+m|Qual é o planeta mais quente do Sistema Solar?|Vênus|Mercúrio|Marte|Júpiter|A atmosfera densa prende o calor.
+m|Que partícula do átomo tem carga negativa?|Elétron|Próton|Nêutron|Núcleo|O próton é positivo e o nêutron não tem carga.
+m|Qual é o símbolo químico do sódio?|Na|So|S|Sd|Vem de natrium. S é o enxofre.
+m|O que mede o pH?|A acidez|O peso|A temperatura|O volume|Abaixo de 7 é ácido, e acima, básico.
+m|Qual é a velocidade aproximada da luz no vácuo?|300 mil km/s|30 mil km/s|3 mil km/s|3 milhões de km/s|Ela daria mais de sete voltas na Terra em um segundo.
+m|Em que unidade se mede a força?|Newton|Joule|Watt|Pascal|Joule mede energia e pascal, pressão.
+m|Que cientista teria pensado na gravidade ao ver uma maçã cair?|Isaac Newton|Albert Einstein|Nicolau Copérnico|Johannes Kepler|A história foi contada pelo próprio Newton a amigos.
+m|Que metal é líquido em temperatura ambiente?|Mercúrio|Chumbo|Alumínio|Estanho|Ele era usado em termômetros.
+m|Do que é feito o diamante?|Carbono|Silício|Quartzo|Cálcio|O grafite do lápis também é carbono.
+m|Que camada da atmosfera protege a Terra dos raios ultravioleta?|Camada de ozônio|Troposfera|Mesosfera|Exosfera|Ela fica na estratosfera.
+m|O que mais provoca as marés?|A gravidade da Lua|A força dos ventos|O calor do Sol|Os terremotos|A gravidade do Sol também ajuda, com efeito menor.
+m|Como se chama o fenômeno em que a Lua fica entre a Terra e o Sol?|Eclipse solar|Eclipse lunar|Lua cheia|Equinócio|No lunar, é a Terra que fica no meio.
+m|Quem organizou a tabela periódica em 1869?|Dmitri Mendeleiev|Antoine Lavoisier|John Dalton|Marie Curie|Ele deixou espaços para elementos ainda não achados.
+m|Qual é o elemento químico mais comum no Universo?|Hidrogênio|Hélio|Oxigênio|Carbono|Ele também é o mais leve.
+m|O que é um ano-luz?|Uma distância|Um tempo|Uma velocidade|Uma cor|É o quanto a luz percorre em um ano.
+m|Que cientista descobriu a penicilina?|Alexander Fleming|Louis Pasteur|Robert Koch|Edward Jenner|Foi em 1928, a partir de um mofo.
+m|Quem é famoso pela teoria da evolução por seleção natural?|Charles Darwin|Gregor Mendel|Jean-Baptiste Lamarck|Louis Pasteur|"A Origem das Espécies" saiu em 1859.
+m|O que o cloreto de sódio é, no dia a dia?|Sal de cozinha|Açúcar|Vinagre|Bicarbonato|A fórmula dele é NaCl.
+m|Que aparelho registra os tremores de terra?|Sismógrafo|Barógrafo|Anemômetro|Higrômetro|Anemômetro mede o vento.
+m|Qual destes é um gás nobre?|Neônio|Cloro|Hidrogênio|Oxigênio|Ele brilha nos letreiros luminosos.
+m|Qual foi o cientista que defendeu que a Terra gira em volta do Sol, no século 16?|Nicolau Copérnico|Ptolomeu|Aristóteles|Arquimedes|Ptolomeu defendia a Terra no centro.
+m|O que é a fotossíntese?|Plantas fazendo alimento com luz|Fotos tiradas à noite|Queima do carvão|Respiração dos peixes|Ela libera oxigênio.
+m|De que é formado o aço?|Ferro e carbono|Cobre e estanho|Ouro e prata|Alumínio e zinco|Cobre com estanho dá bronze.
+d|Qual é o número atômico do carbono?|6|12|8|14|O número 12 é a massa do isótopo mais comum.
+d|Quem propôs as três leis do movimento dos planetas?|Johannes Kepler|Tycho Brahe|Galileu Galilei|Edmond Halley|Ele usou as medidas de Tycho Brahe.
+d|O que diz a primeira lei de Newton?|Sem força, o corpo mantém seu estado|Força é massa vezes aceleração|Toda ação tem uma reação|A energia nunca se perde|É o princípio da inércia.
+d|Qual é o zero absoluto, em graus Celsius?|-273,15|-100|-459,67|-196|Esse valor equivale a 0 kelvin.
+d|Que planeta gira "deitado", com o eixo muito inclinado?|Urano|Netuno|Saturno|Vênus|A inclinação passa de 97 graus.
+d|Que tipo de ligação une os átomos na molécula de água?|Covalente|Iônica|Metálica|Nuclear|Entre uma molécula e outra há pontes de hidrogênio.
+d|O que são isótopos?|Átomos do mesmo elemento, massas diferentes|Átomos de elementos diferentes, massa igual|Moléculas com os mesmos átomos|Metais que não enferrujam|Eles têm o mesmo número de prótons.
+d|Qual é a maior lua de Saturno?|Titã|Europa|Ganimedes|Encélado|Ela tem atmosfera densa e lagos de metano.
+d|Qual é a maior lua do Sistema Solar?|Ganimedes|Titã|Calisto|Lua|Ela gira em volta de Júpiter.
+d|Quem descobriu a radioatividade do urânio, em 1896?|Henri Becquerel|Ernest Rutherford|Wilhelm Röntgen|Pierre Curie|Röntgen descobriu os raios X um ano antes.
+d|Que cientista sérvio defendeu o uso da corrente alternada?|Nikola Tesla|Thomas Edison|Michael Faraday|Alessandro Volta|Edison preferia a corrente contínua.
+d|O que mede um barômetro?|A pressão atmosférica|A umidade|A chuva|A luz|Foi inventado por Torricelli.
+d|Como se chama a passagem direta do sólido para o gasoso?|Sublimação|Fusão|Condensação|Ebulição|O gelo seco e a naftalina fazem isso.
+d|Em que camada da atmosfera acontecem as chuvas e nuvens comuns?|Troposfera|Estratosfera|Mesosfera|Termosfera|É a camada mais perto do chão.
+d|Qual gás é o principal do biogás dos aterros?|Metano|Hélio|Ozônio|Amônia|Ele pode ser queimado para gerar energia.
+d|Que nome tem o supercontinente que reunia todas as terras?|Pangeia|Gondwana|Laurásia|Atlântida|Ele começou a se separar há cerca de 200 milhões de anos.
+d|Qual sonda passou por Plutão em 2015?|New Horizons|Voyager 1|Cassini|Galileo|A Cassini estudou Saturno.
+d|Qual é a unidade de medida da frequência?|Hertz|Decibel|Lúmen|Tesla|Um hertz é uma vez por segundo.
+d|Por que a sirene da ambulância muda de tom ao passar por nós?|Efeito Doppler|Efeito estufa|Refração|Ressonância|O movimento aproxima ou afasta as ondas do som.
+d|Que rocha se forma com o resfriamento da lava?|Magmática|Sedimentar|Metamórfica|Calcária|O basalto é um exemplo.
+d|Que metal tem o símbolo K na tabela periódica?|Potássio|Criptônio|Cálcio|Cobalto|Vem de kalium, em latim.
+e|Quem descobriu o nêutron, em 1932?|James Chadwick|Joseph John Thomson|Ernest Rutherford|Niels Bohr|Thomson descobriu o elétron.
+e|Que elemento tem o número atômico 79?|Ouro|Prata|Platina|Mercúrio|A prata é 47, a platina, 78, e o mercúrio, 80.
+e|Qual é o valor aproximado da constante de Avogadro?|6,02 × 10²³|3,14 × 10⁸|9,8 × 10²|1,6 × 10⁻¹⁹|É a quantidade de partículas em um mol.
+e|O que Eratóstenes calculou na Antiguidade usando sombras?|A circunferência da Terra|A distância até a Lua|A velocidade da luz|O peso do ar|Ele comparou sombras em duas cidades do Egito.
+e|Qual partícula, prevista em 1964, foi confirmada no CERN em 2012?|Bóson de Higgs|Quark top|Neutrino|Pósitron|Ela ajuda a explicar a massa das partículas.
+e|Que princípio diz que não se sabe com exatidão posição e velocidade de uma partícula?|Incerteza de Heisenberg|Exclusão de Pauli|Relatividade geral|Lei de Coulomb|Ele é de 1927.
+e|Qual é a escala que mede a dureza dos minerais?|Mohs|Beaufort|Kelvin|Saffir-Simpson|O talco é 1 e o diamante, 10.
+e|Qual é o mineral número 1 na escala de dureza de Mohs?|Talco|Gesso|Calcita|Quartzo|Dá para riscá-lo com a unha.
+e|Que escala classifica a força dos ventos de 0 a 12?|Beaufort|Fujita|Mercalli|Douglas|Fujita classifica tornados.
+e|Onde ficam as chamadas "lacunas de Kirkwood"?|No cinturão de asteroides|Nos anéis de Saturno|Na superfície da Lua|Nas manchas do Sol|Elas são causadas pela gravidade de Júpiter.
+e|Qual cientista formulou as leis da eletrólise e descobriu a indução elétrica?|Michael Faraday|James Maxwell|André-Marie Ampère|Georg Ohm|Ele começou como aprendiz de encadernador.

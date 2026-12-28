@@ -1,0 +1,82 @@
+> gastronomia
+f|De que é feito o pão francês, além de água, sal e fermento?|Farinha de trigo|Milho|Arroz|Batata|O glúten do trigo dá a textura da massa.
+f|Qual é o ingrediente principal do guacamole?|Abacate|Tomate|Pepino|Manga|O prato é mexicano.
+f|Qual prato brasileiro leva feijão-preto e carnes de porco?|Feijoada|Moqueca|Vatapá|Acarajé|Ela costuma vir com couve, farofa e laranja.
+f|De que país é a pizza napolitana?|Itália|Grécia|Estados Unidos|França|Nápoles é considerada o berço da pizza moderna.
+f|De que país é o sushi?|Japão|China|Coreia do Sul|Tailândia|O arroz é temperado com vinagre.
+f|De que é feito o queijo?|Leite|Ovos|Farinha|Azeite|O leite coalha e depois é prensado.
+f|Que fruta seca é a passa que divide opiniões no arroz de Natal?|Uva|Ameixa|Figo|Tâmara|A maioria é seca ao sol.
+f|O que se usa para fazer brigadeiro?|Leite condensado e chocolate|Creme de leite e coco|Açúcar e amendoim|Gema e coco|Quem leva coco e gema é o quindim.
+f|O que é o tofu?|Um "queijo" de soja|Um peixe|Uma massa|Um molho de tomate|Ele é feito com leite de soja coalhado.
+f|Qual destes é um tempero verde muito usado no Brasil?|Cheiro-verde|Canela|Páprica|Cominho|Ele junta salsinha e cebolinha.
+f|De que é feita a tapioca?|Goma de mandioca|Farinha de trigo|Milho|Aveia|A goma vira uma panquequinha na frigideira quente.
+f|Qual bebida é feita com grãos torrados e moídos?|Café|Chá|Suco|Leite|O Brasil é um grande produtor.
+f|Qual fruta é usada na caipirinha clássica?|Limão|Morango|Maracujá|Abacaxi|A bebida é feita com cachaça.
+f|Do que é feito o vinho?|Uva|Maçã|Cevada|Laranja|Da maçã se faz a sidra.
+f|Qual é o ingrediente principal do hambúrguer tradicional?|Carne bovina moída|Peixe|Queijo|Pão ralado|O nome vem da cidade alemã de Hamburgo.
+f|O que é um ovo pochê?|Ovo cozido sem casca na água quente|Ovo cru|Ovo frito dos dois lados|Ovo de codorna|A gema fica mole.
+f|Qual destes é um doce de coco com gema, amarelo e brilhante?|Quindim|Pudim|Beijinho|Cocada preta|Ele é assado em banho-maria.
+f|Que utensílio se usa para escorrer o macarrão?|Escorredor|Rolo|Fuê|Concha|O fuê serve para bater claras e cremes.
+f|De qual planta vem o chocolate?|Cacau|Café|Baunilha|Guaraná|O cacaueiro é nativo da América.
+f|Com que se faz a pipoca?|Milho|Arroz|Trigo|Feijão|A água dentro do grão vira vapor e ele estoura.
+f|O que é o açaí?|Fruto de uma palmeira|Uma raiz|Um peixe|Uma erva|No Pará, ele é comido até com peixe e farinha.
+f|Quais são os três sabores do sorvete napolitano no Brasil?|Chocolate, creme e morango|Limão, coco e uva|Café, menta e creme|Manga, uva e coco|No exterior, o creme costuma ser baunilha.
+m|Como se chama o molho de manjericão, pinoli, queijo e azeite?|Pesto|Bolonhesa|Carbonara|Sugo|Ele é de Gênova, na Itália.
+m|De que país é a paella?|Espanha|Portugal|México|Itália|Ela é típica de Valência.
+m|De que país vem a baguete?|França|Itália|Suíça|Bélgica|O jeito de fazê-la é patrimônio cultural pela Unesco.
+m|De que país é o goulash?|Hungria|Alemanha|Rússia|Polônia|É um ensopado de carne com páprica.
+m|De que país é o kimchi?|Coreia|Japão|China|Vietnã|Ele é feito de acelga fermentada com pimenta.
+m|De que país é o ceviche mais famoso?|Peru|México|Cuba|Argentina|O peixe "cozinha" no suco de limão.
+m|De que país é a feta?|Grécia|Turquia|Itália|França|O queijo é feito de leite de ovelha e cabra.
+m|De que é feito o homus?|Grão-de-bico|Lentilha|Berinjela|Feijão-branco|Com berinjela se faz o babaganuche.
+m|O que é o wasabi?|Uma raiz forte e picante|Um peixe cru|Um molho doce|Uma alga|Muito do que se vende é raiz-forte tingida.
+m|Como se chama a folha de alga usada no sushi?|Nori|Kombu|Wakame|Shoyu|Shoyu é o molho de soja.
+m|O que leva o carbonara tradicional, além de massa e queijo?|Ovo e bochecha de porco|Creme de leite|Molho branco|Tomate|Em Roma, não se usa creme de leite.
+m|Qual prato baiano é um bolinho de feijão-fradinho frito no dendê?|Acarajé|Abará|Vatapá|Caruru|O abará usa massa parecida, mas é cozido na folha.
+m|Que leite vai na moqueca baiana?|De coco|De vaca|De soja|De amêndoa|A capixaba não leva leite de coco nem dendê.
+m|Que óleo alaranjado é típico da cozinha baiana?|Dendê|Girassol|Canola|Gergelim|Ele vem de uma palmeira africana.
+m|Que prato paraense leva folha de mandioca cozida por dias?|Maniçoba|Tacacá|Pato no tucupi|Vatapá|O longo cozimento elimina o veneno da folha.
+m|Que erva amazônica deixa a boca dormente no tacacá?|Jambu|Coentro|Manjericão|Hortelã|Ela é servida com tucupi e camarão.
+m|Qual é o estado famoso pelo pão de queijo?|Minas Gerais|São Paulo|Goiás|Bahia|Ele leva polvilho, e não farinha de trigo.
+m|O que é polvilho?|Amido da mandioca|Farinha de milho|Leite em pó|Queijo ralado|Ele pode ser doce ou azedo.
+f|De que é feito o pé de moleque?|Amendoim e açúcar|Coco e leite|Milho e canela|Goiaba|Ele é típico das festas juninas.
+m|Qual é o nome da dupla queijo com goiabada?|Romeu e Julieta|Cosme e Damião|Bento e Totó|Bem-casado|O apelido vem da peça de Shakespeare.
+m|O que é "al dente"?|Massa firme ao morder|Massa bem mole|Carne crua|Molho grosso|Em italiano, quer dizer "ao dente".
+m|O que é um sommelier?|Especialista em vinhos|Padeiro|Dono do restaurante|Garçom iniciante|Hoje há também os de cerveja, água e café.
+m|Que especiaria vem da flor de um crocus e é das mais caras do mundo?|Açafrão|Cúrcuma|Canela|Cardamomo|No Brasil, a cúrcuma é chamada de açafrão-da-terra.
+m|De que parte da planta vem a canela?|Casca|Raiz|Flor|Semente|Ela é a casca seca de uma árvore asiática.
+m|De que é feito o tradicional quibe, além da carne?|Trigo|Arroz|Milho|Aveia|É o trigo partido, chamado de triguilho.
+m|Que molho branco leva manteiga, farinha e leite?|Bechamel|Holandês|Pesto|Tártaro|Ele é usado na lasanha.
+m|O que é uma pessoa celíaca?|Quem não pode comer glúten|Quem não come carne|Quem não toma leite|Quem não come açúcar|O glúten está no trigo, no centeio e na cevada.
+m|Que bebida é feita de cana fermentada e destilada no Brasil?|Cachaça|Tequila|Vodca|Uísque|A tequila é feita de agave.
+d|De que planta se faz a tequila?|Agave-azul|Cana-de-açúcar|Milho|Batata|Ela só pode ser produzida em certas regiões do México.
+d|Em que país nasceu o uísque bourbon?|Estados Unidos|Escócia|Irlanda|Canadá|Ele precisa ter pelo menos 51% de milho.
+d|De que peixe vem o caviar mais tradicional?|Esturjão|Salmão|Truta|Atum|São as ovas do peixe.
+d|Que cogumelo subterrâneo caro é achado com ajuda de cães?|Trufa|Shiitake|Porcini|Shimeji|As brancas de Alba, na Itália, são muito valorizadas.
+d|O que é foie gras?|Fígado de pato ou ganso|Queijo com mofo azul|Língua de boi cozida|Ovas de peixe salgadas|O nome é francês e quer dizer fígado gordo.
+d|Qual destes queijos é italiano e azul?|Gorgonzola|Roquefort|Stilton|Brie|O Roquefort é francês e o Stilton, inglês.
+d|De que leite é feito o verdadeiro queijo Roquefort?|Ovelha|Vaca|Cabra|Búfala|Ele amadurece em cavernas no sul da França.
+d|De que leite é a mozarela tradicional da Campânia?|Búfala|Ovelha|Cabra|Égua|A região fica no sul da Itália.
+d|O que é o "umami"?|O quinto gosto básico|Um peixe japonês|Uma faca|Um tipo de arroz|Ele foi descrito pelo japonês Kikunae Ikeda, em 1908.
+d|O que acontece na reação de Maillard?|O alimento doura e ganha sabor|O leite azeda|O gelo derrete|O vinho vira vinagre|É ela que forma a crosta da carne e do pão.
+d|Que corte de legume é em tirinhas finas?|Julienne|Brunoise|Chiffonade|Mirepoix|Brunoise é em cubinhos.
+d|O que é um "roux"?|Farinha cozida em gordura|Caldo de cabeça de peixe|Creme de ovos com leite|Massa folhada com manteiga|Ele serve para engrossar molhos.
+d|Em que cidade nasceu o bolo Sacher?|Viena|Berlim|Praga|Budapeste|Ele é de chocolate com geleia de damasco.
+d|De que país é o prato "poutine", batata frita com queijo e molho?|Canadá|Bélgica|França|Estados Unidos|Ele é típico de Quebec.
+d|Que sobremesa de merengue e frutas tem o nome de uma bailarina russa?|Pavlova|Tiramisù|Charlotte|Banoffee|Austrália e Nova Zelândia disputam a criação.
+d|O que é o haggis, da Escócia?|Miúdos de ovelha com aveia|Torta de maçã|Sopa de peixe|Pão de centeio|Ele é tradicionalmente cozido no estômago do animal.
+d|O que é ghee?|Manteiga clarificada|Iogurte grego|Pão indiano|Molho de pimenta|Ela é muito usada na cozinha da Índia.
+d|Que ingrediente deixa o risoto alla milanese amarelo?|Açafrão|Gema|Curry|Milho|A receita também leva tutano, na versão clássica.
+d|Que grão andino é famoso pelo teor de proteína?|Quinoa|Cevada|Centeio|Painço|Ela era cultivada pelos incas.
+d|O que mede a escala de Scoville?|A ardência das pimentas|O teor de açúcar|A acidez do café|A idade do vinho|O pimentão marca zero.
+e|O que era o "garum", da Roma Antiga?|Molho de peixe fermentado|Pão de cevada|Vinho com mel|Queijo defumado|Ele era vendido em todo o império.
+e|Qual chef francês organizou a cozinha em "brigadas"?|Auguste Escoffier|Paul Bocuse|Antonin Carême|Joël Robuchon|Ele trabalhou com César Ritz em grandes hotéis.
+e|Que restaurante de Ferran Adrià virou símbolo da cozinha molecular?|El Bulli|Noma|The Fat Duck|Osteria Francescana|Ele ficava na Catalunha e fechou em 2011.
+e|Que empresa criou o guia de restaurantes com estrelas para vender mais pneus?|Michelin|Goodyear|Pirelli|Continental|O primeiro guia é de 1900.
+e|Qual destes é um dos cinco molhos-mãe da cozinha francesa?|Velouté|Pesto|Tártaro|Vinagrete|Bechamel, espanhol, tomate e holandês completam a lista.
+e|O que é o "surströmming" sueco?|Arenque fermentado em lata|Pão doce|Queijo de rena|Licor de frutas|O cheiro é famoso por ser muito forte.
+e|De que país é o injera, pão usado como prato e talher?|Etiópia|Índia|Marrocos|Líbano|Ele é feito com a farinha de um grão chamado teff.
+e|O que significa a sigla "DOP" em queijos e azeites europeus?|Denominação de origem protegida|Data original de produção|Dose oficial de proteína|Departamento de pesos|Só quem produz na região pode usar o nome.
+e|Que chef brasileiro abriu o restaurante D.O.M.?|Alex Atala|Henrique Fogaça|Claude Troisgros|Jefferson Rueda|Ele ficou conhecido por usar ingredientes amazônicos.
+e|Que fungo é usado para fazer missô e saquê?|Koji|Botrytis|Penicillium|Candida|O nome científico é Aspergillus oryzae.
+e|Que vinho doce húngaro é feito com uvas atacadas pela "podridão nobre"?|Tokaji|Porto|Madeira|Marsala|Luís XIV teria chamado de "vinho dos reis".

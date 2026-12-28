@@ -1,6 +1,6 @@
 import { BASE_MODES } from './modes';
 import { isHostile } from './outcome';
-import type { GameState, PlayId } from '../games/types';
+import type { GameState, PlayId, QuizLine } from '../games/types';
 import type { Id, Match, Player } from './types';
 
 export interface PlayerStats {
@@ -21,6 +21,8 @@ export interface PlayerStats {
   bestStreak: number;
   /** Partidas e vitórias em cada jogo. Falta em quem só jogou antes da 2.0.0. */
   by?: Partial<Record<PlayId, { played: number; won: number }>>;
+  /** Perguntas de conhecimento respondidas sozinho. Falta em quem nunca jogou. */
+  quiz?: QuizLine;
 }
 
 export type StatsBook = Record<Id, PlayerStats>;
@@ -33,6 +35,8 @@ export interface HistoryEntry {
   truth: string;
   winners: string[];
   players: number;
+  /** Modalidade, nos jogos que têm mais de uma. */
+  variant?: string;
   /** Nome do grupo salvo que estava na roda. */
   crew?: string;
 }
@@ -58,18 +62,29 @@ export function podium(ranking: readonly Id[][]): Record<Id, number> {
   return Object.fromEntries(ranking.slice(0, 3).flatMap((ids, i) => (i === ranking.length - 1 ? [] : ids.map((id) => [id, 3 - i]))));
 }
 
+function addQuiz(old: QuizLine | undefined, now: QuizLine): QuizLine {
+  const cats = { ...old?.cats };
+  for (const [cat, [asked, right]] of Object.entries(now.cats)) cats[cat] = [(cats[cat]?.[0] ?? 0) + asked, (cats[cat]?.[1] ?? 0) + right];
+  return { asked: (old?.asked ?? 0) + now.asked, right: (old?.right ?? 0) + now.right, ms: (old?.ms ?? 0) + now.ms, cats };
+}
+/** Acertos em cada cem perguntas, ou `null` com pouca resposta para dizer algo. */
+export const quizRate = (s: Pick<PlayerStats, 'quiz'>, least = 5) => (s.quiz && s.quiz.asked >= least ? Math.round((100 * s.quiz.right) / s.quiz.asked) : null);
+
 /** Soma um jogo que não é de impostor. Sem disputa, conta só a presença. */
 export function recordGame(book: StatsBook, g: GameState, gains: Record<Id, number>): StatsBook {
   const next = { ...book };
-  const { winners, bench = [] } = g.outcome!;
-  for (const p of g.players.filter((x) => !bench.includes(x.id))) next[p.id] = tally(book, p, g.game, winners.includes(p.id), winners.length > 0, gains[p.id] ?? 0);
+  const { winners, bench = [], quiz = {} } = g.outcome!;
+  for (const p of g.players.filter((x) => !bench.includes(x.id))) {
+    const s = tally(book, p, g.game, winners.includes(p.id), winners.length > 0, gains[p.id] ?? 0);
+    next[p.id] = quiz[p.id] ? { ...s, quiz: addQuiz(s.quiz, quiz[p.id]!) } : s;
+  }
   return next;
 }
 
 export const gameHistory = (g: GameState, at: number): HistoryEntry => ({
   id: g.id, at, mode: g.game, title: g.outcome!.title, truth: g.outcome!.truth,
   winners: g.players.filter((p) => g.outcome!.winners.includes(p.id)).map((p) => p.name),
-  players: g.players.length,
+  players: g.players.length, ...(g.outcome!.variant ? { variant: g.outcome!.variant } : {}),
 });
 
 /** Soma uma partida encerrada às estatísticas. */
@@ -115,6 +130,7 @@ export function trophies(book: StatsBook): Trophy[] {
     ...make('pego', 'Mais descoberto', top((s) => s.caught), (s) => plural(s.caught, 'vez', 'vezes')),
     ...make('injusticado', 'Mais acusado sem culpa', top((s) => s.wronglyAccused), (s) => plural(s.wronglyAccused, 'vez', 'vezes')),
     ...make('sequencia', 'Maior sequência', top((s) => (s.bestStreak > 1 ? s.bestStreak : 0)), (s) => `${s.bestStreak} vitórias seguidas`),
+    ...make('sabido', 'Sabe-tudo', top((s) => quizRate(s, 20) ?? 0), (s) => `${quizRate(s, 20)}% de acerto em ${s.quiz!.asked} perguntas`),
     ...make('presenca', 'Figurinha carimbada', top((s) => s.matches), (s) => plural(s.matches, 'partida', 'partidas')),
   ];
 }

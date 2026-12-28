@@ -6,7 +6,7 @@ export const APP = {
   name: 'Cara de Pau',
   shortName: 'Cara de Pau',
   tagline: 'Jogos para a roda inteira, com um celular só.',
-  description: 'Coleção de jogos para amigos: impostor, blefe, dedução e festa, com um celular só. Grátis e sem internet.',
+  description: 'Coleção de jogos para amigos: impostor, perguntas, blefe, dedução e festa, com um celular só. Grátis e sem internet.',
   themeColorDark: '#10262b',
   themeColorLight: '#ffffff',
   /**

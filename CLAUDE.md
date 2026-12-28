@@ -1,6 +1,6 @@
 # Cara de Pau: guia de desenvolvimento
 
-Coleção de jogos presenciais em português brasileiro (impostor, dedução, festa, desafios e amigos), um celular para a roda toda, 100% offline depois da primeira visita. React, TypeScript, Vite, Zustand e Motion; PWA com Workbox; publicado no GitHub Pages. Não há backend, e nada do jogador sai do aparelho.
+Coleção de jogos presenciais em português brasileiro (impostor, perguntas, dedução, festa, desafios e amigos), um celular para a roda toda, 100% offline depois da primeira visita. React, TypeScript, Vite, Zustand e Motion; PWA com Workbox; publicado no GitHub Pages. Não há backend, e nada do jogador sai do aparelho.
 
 Tudo que o usuário lê, os comentários e os nomes de teste são em pt-BR. Identificadores de código são em inglês, exceto valores de domínio (`'classico'`, `'votacao'`).
 
@@ -42,6 +42,7 @@ src/games/            os outros jogos, um módulo por pasta
   engine-kit.ts       sorteio, colocação, nomes e plural, comuns aos motores
   content-kit.ts      leitura dos blocos de conteúdo
   <id>/               card.ts, engine.ts, content.ts, View.tsx, index.ts
+  sabendo/            o maior: modes/ (uma modalidade por arquivo), bank/ (perguntas em .txt), ui/, e draw, helps, bracket, teams, own, verdict
 src/content/          palavras, perguntas, lugares, ações, histórias, temas, categorias próprias
 src/store/            estado e armazenamento no aparelho (Zustand + localStorage)
 src/pwa/              Service Worker, instalação, atualização, tela acesa, novidades
@@ -92,6 +93,9 @@ Etapas dos modos de impostor (`Stage`): `regras`, `revelacao`, `registro`, `mura
 
 **Quem Sou Eu?** A tela inteira são dois botões (`ui/game/Halves.tsx`): a metade de cima é acertou; a de baixo, próximo nome contra o relógio ou passar a vez em uma por pessoa. Dá para acertar sem olhar e com outro dedo apoiado. Nada de voz nem de movimento, e nenhum texto pode dar a entender que o app escuta. Em uma por pessoa, quem passa a vez continua com o mesmo nome na volta seguinte, e a tela de passar o celular nunca mostra nome nenhum. O que a roda responde não passa pela tela: nada de contar perguntas. O nome cresce até o limite do cartão, em pé ou deitado.
 
+**Tá Sabendo?** Um jogo só, com sete modalidades (`variants`, na ficha). A que vale fica em `perMode.sabendo.mode`; as regras de cada uma, em `perMode['sabendo:<modalidade>']`. Fora de `src/games`, use `nowPlaying(id)` para nome, mínimo e máximo, nunca a ficha do jogo direto.
+A certa é sempre a primeira no arquivo; quem embaralha é o sorteio. Nada no HTML pode diferenciar a resposta certa antes de confirmar. Todos recebem na mesma rodada perguntas do mesmo nível: se o nível acaba, a rodada inteira muda junta (`levelFor`). Em Tudo ou Nada, a pergunta só é sorteada depois da aposta. Pontos são de brincadeira: nada de dinheiro, nem no texto. A tela da pergunta tem de caber sem rolar em 320x568 com qualquer pergunta do banco.
+
 **Festa sem pressão.** Beber nunca é regra, e toda pergunta ou desafio pode ser pulado sem castigo. Nada perigoso, humilhante ou que envolva alguém sem que a pessoa tope. Há teste procurando esses termos.
 
 **Sem rede.** Nenhuma fonte, imagem, script ou medição externa. Há teste para isso.
@@ -124,6 +128,7 @@ Literatura de cordel e xilogravura. Os modos são folhetos pendurados num varal,
 - Cada família tem cor, selo e textura próprios (classes `fam-<id>`); a cor do jogo vem de `paper`, na ficha.
 - Bordas irregulares por `--cut-1/2/3`; textura de goiva por `--chips`. Sem degradê, sem sombra borrada, sem canto arredondado.
 - Ação principal embaixo, ao alcance do polegar. Uma por tela.
+- `styles.css` é um arquivo só, sem escopo: antes de criar uma classe, procure o nome nele e nas telas. Nome repetido estraga a tela de outro jogo.
 - `prefers-reduced-motion` e a opção "Animações intensas" precisam continuar valendo.
 
 Componentes comuns: `components/basics.tsx` (tela, botão, folha, confirmação), `HoldCard` (segurar para ver), `People` (escolher pessoas), `Options` (configurações rápidas, avançadas e conjuntos prontos de qualquer jogo), `Rules`, `After` (o que fazer depois do resultado), `Icon`, `ClockView`, `toast`. Nos modos de impostor, `match/shared.tsx` traz `Stage`, que já inclui regras e saída; nos outros, `game/kit.tsx` traz `Stage`, `Private`, `PlayCard`, `Strip` e `BigClock`.
@@ -145,14 +150,25 @@ Um bom par permite a mesma dica para os dois lados (Praia / Piscina). Uma boa pi
 
 Os outros conteúdos (`questions.ts`, `places.ts`, `actions.ts`, `stories.ts`, `themes.ts`) explicam o próprio formato no topo do arquivo. O dos jogos de `src/games` fica no `content.ts` de cada um: `> pacote` abre um bloco, `texto|nível` é uma carta, `{outro}` e `{nome}` viram alguém da roda.
 
+## Como adicionar perguntas ao Tá Sabendo?
+
+Em `src/games/sabendo/bank/<categoria>.txt`, uma por linha:
+
+```
+nível|pergunta|resposta certa|errada|errada|errada|por quê
+```
+
+Nível é `f`, `m`, `d` ou `e`. No fim da linha, `|data` marca a que depende da época (o enunciado precisa dizer qual) e `|fonte`, a que foi comparada com uma fonte. Só entra o que é certo, tem uma resposta só e não envelhece: nada de recorde sem data, cargo atual, elenco ou preço. As erradas são do mesmo tipo e tamanho da certa. O identificador nasce do enunciado: mudar o texto faz a pergunta voltar ao sorteio como nova. `npm test` acusa repetição, resposta entregue no enunciado, tamanho e formato.
+
 ## Como adicionar um jogo
 
 1. Acrescente o id em `GameId` (`games/types.ts`) e em `GAME_IDS` e `FAMILIES` (`games/families.ts`).
 2. Crie `src/games/<id>/` com `card.ts`, `engine.ts`, `content.ts`, `View.tsx` e `index.ts`. Comece pelo mais parecido: `eununca` (cartas), `duvido` (turnos e eliminação), `cidade` (papéis secretos), `telefone` (celular passando).
 3. O motor são funções `estado -> estado`, com `rng` e `now` de fora. A última etapa é sempre `'resultado'`, com `outcome` preenchido; jogo sem disputa deixa `winners` e `ranking` vazios.
 4. Ligue a ficha e o carregamento em `games/catalog.ts` e desenhe a ilustração em `ui/art/PlayArt.tsx`.
-5. Configurações entram em `options` da ficha, com `group`; as que ficam à vista, em `quick`. Tela de configuração não precisa de código.
-6. Testes: partidas sorteadas com `runMany` (`tests/unit/games-kit.ts`), um piloto em `tests/e2e/games-kit.ts` e um caso em `games.spec.ts`. `games.test.ts` já confere ficha, configurações e conteúdo de qualquer jogo novo.
+5. Jogo com mais de um jeito de jogar declara `variants` na ficha: cada um com nome, regras, limites, `keys` (configurações que valem nele), `defaults` e `presets`. A lista de modalidades, a troca na preparação e as escolhas separadas vêm prontas.
+6. Configurações entram em `options` da ficha, com `group`; as que ficam à vista, em `quick`. Tela de configuração não precisa de código.
+7. Testes: partidas sorteadas com `runMany` (`tests/unit/games-kit.ts`), um piloto em `tests/e2e/games-kit.ts` e um caso em `games.spec.ts`. `games.test.ts` já confere ficha, configurações e conteúdo de qualquer jogo novo.
 
 ## Como adicionar um modo de impostor
 

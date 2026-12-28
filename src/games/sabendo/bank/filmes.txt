@@ -1,0 +1,83 @@
+> filmes
+f|Em "Procurando Nemo", que tipo de peixe é o Nemo?|Peixe-palhaço|Tubarão|Baiacu|Cavalo-marinho|O pai dele se chama Marlin.
+f|Como se chama o caubói de "Toy Story"?|Woody|Buzz|Rex|Jessie|Buzz Lightyear é o patrulheiro espacial.
+f|Que rainha tem poderes de gelo em "Frozen"?|Elsa|Anna|Moana|Mérida|Anna é a irmã dela.
+f|Em "O Rei Leão", como se chama o pai de Simba?|Mufasa|Scar|Timão|Rafiki|Scar é o tio.
+f|Qual é o nome do bruxo com uma cicatriz em forma de raio?|Harry Potter|Rony Weasley|Merlin|Gandalf|Ele estuda em Hogwarts.
+f|Que herói usa um escudo redondo com uma estrela?|Capitão América|Homem de Ferro|Thor|Batman|O escudo é feito de vibranium.
+f|Que animal gigante sobe no Empire State em um filme clássico?|King Kong|Godzilla|Tubarão|Dumbo|O filme original é de 1933.
+f|Em que navio se passa o romance de Jack e Rose?|Titanic|Pérola Negra|Poseidon|Queen Mary|O filme é de 1997, de James Cameron.
+f|Qual é a cor do ogro Shrek?|Verde|Azul|Roxo|Laranja|Ele mora em um pântano.
+f|Quem é o melhor amigo falante do Shrek?|Burro|Gato de Botas|Biscoito|Dragão|No Brasil, ele foi dublado por Mário Jorge Andrade.
+f|Que super-herói é Bruce Wayne?|Batman|Superman|Homem-Aranha|Flash|Ele vive em Gotham City.
+f|Que cidade o Batman protege?|Gotham City|Metrópolis|Nova York|Wakanda|Metrópolis é a cidade do Superman.
+f|Que criaturinhas amarelas ajudam o Gru?|Minions|Smurfs|Trolls|Gremlins|Elas aparecem em "Meu Malvado Favorito".
+f|Em "Esqueceram de Mim", o que acontece com Kevin?|A família viaja sem ele|Ele vira fantasma|Ele se perde na selva|Ele encolhe|A história se passa no Natal.
+f|Quem é o pirata interpretado por Johnny Depp?|Jack Sparrow|Barba Negra|Capitão Gancho|Will Turner|O navio dele é o Pérola Negra.
+f|Que boneco de madeira tem o nariz que cresce quando mente?|Pinóquio|Woody|Chucky|Geppetto|Geppetto é quem o construiu.
+f|Qual princesa perde um sapatinho de cristal?|Cinderela|Bela|Ariel|Branca de Neve|A magia acabava à meia-noite.
+f|Qual destes filmes se passa em um parque com dinossauros vivos?|Jurassic Park|Avatar|Matrix|E.T.|O primeiro filme é de 1993.
+f|Em "A Era do Gelo", que bicho vive atrás de uma noz?|Scrat|Sid|Manny|Diego|Sid é a preguiça e Manny, o mamute.
+f|Quem é o vilão de capa preta e respiração forte de "Star Wars"?|Darth Vader|Han Solo|Yoda|Chewbacca|O nome dele antes era Anakin Skywalker.
+f|Quantos anões vivem com a Branca de Neve?|7|6|8|5|Um deles é o Zangado.
+f|Que animal é o Dumbo?|Elefante|Girafa|Urso|Coelho|Ele voa com as orelhas enormes.
+f|Que filme brasileiro mostra Chicó e João Grilo?|O Auto da Compadecida|Cidade de Deus|Central do Brasil|Tropa de Elite|Ele é baseado na peça de Ariano Suassuna.
+m|Quem dirigiu "Tubarão", "E.T." e "Jurassic Park"?|Steven Spielberg|George Lucas|James Cameron|Ridley Scott|Ele também dirigiu "A Lista de Schindler".
+m|Qual ator interpretou o Homem de Ferro nos filmes da Marvel a partir de 2008?|Robert Downey Jr.|Chris Evans|Mark Ruffalo|Chris Hemsworth|O personagem se chama Tony Stark.
+m|Quem interpretou Forrest Gump?|Tom Hanks|Tom Cruise|Kevin Costner|Robin Williams|Ele ganhou o Oscar pelo papel.
+m|Qual filme de 2009 se passa na lua Pandora?|Avatar|Interestelar|Prometheus|Oblivion|O povo azul se chama Na'vi.
+m|Qual destes diretores fez "Pulp Fiction"?|Quentin Tarantino|Martin Scorsese|David Fincher|Tim Burton|O filme é de 1994.
+m|Quem dirigiu "Cidade de Deus"?|Fernando Meirelles|Walter Salles|José Padilha|Hector Babenco|A codireção é de Kátia Lund.
+m|Qual ator viveu o Capitão Nascimento?|Wagner Moura|Lázaro Ramos|Selton Mello|Rodrigo Santoro|O filme "Tropa de Elite" é de 2007.
+m|Que atriz brasileira foi indicada ao Oscar por "Central do Brasil"?|Fernanda Montenegro|Sônia Braga|Marília Pêra|Glória Pires|A indicação foi em 1999.
+m|Qual filme venceu o Oscar de melhor filme internacional para o Brasil em 2025?|Ainda Estou Aqui|Bacurau|Cidade de Deus|O Som ao Redor|Ele foi dirigido por Walter Salles.
+m|Em "Matrix", de que cor é a pílula que mostra a verdade?|Vermelha|Azul|Verde|Branca|A azul faria Neo esquecer tudo.
+m|Quem interpretou o Coringa em "Batman: O Cavaleiro das Trevas"?|Heath Ledger|Joaquin Phoenix|Jack Nicholson|Jared Leto|Ele ganhou o Oscar depois de morrer.
+m|Em que filme aparece a frase "Eu vejo gente morta"?|O Sexto Sentido|Os Outros|O Iluminado|Poltergeist|O diretor é M. Night Shyamalan.
+m|Que filme sul-coreano ganhou o Oscar de melhor filme em 2020?|Parasita|Oldboy|Minari|A Criada|Foi o primeiro em língua não inglesa a vencer.
+m|Como se chama o vulcão ou monte onde o Um Anel deve ser destruído?|Montanha da Perdição|Abismo de Helm|Montanha Solitária|Monte Olimpo|Ela fica em Mordor.
+m|Quem interpretou Rocky Balboa?|Sylvester Stallone|Arnold Schwarzenegger|Bruce Willis|Dolph Lundgren|Stallone também escreveu o roteiro.
+m|Que ator é "O Exterminador do Futuro"?|Arnold Schwarzenegger|Sylvester Stallone|Jean-Claude Van Damme|Harrison Ford|A frase mais famosa é "I'll be back".
+m|Quantos filmes tem a saga principal de Harry Potter?|8|7|6|9|O último livro virou dois filmes.
+m|Em "Divertida Mente", qual emoção é amarela?|Alegria|Tristeza|Raiva|Medo|A Tristeza é azul.
+m|Em que país se passa a animação "Viva: A Vida é uma Festa"?|México|Espanha|Peru|Cuba|O tema é o Dia dos Mortos.
+m|Quem interpretou o Coringa no filme de 2019?|Joaquin Phoenix|Heath Ledger|Jared Leto|Robert Pattinson|Ele ganhou o Oscar de melhor ator.
+m|Qual destes filmes é de Alfred Hitchcock?|Psicose|O Exorcista|O Bebê de Rosemary|Carrie|A cena do chuveiro é a mais famosa.
+m|Qual filme conta a criação do Facebook?|A Rede Social|Jobs|Steve Jobs|O Círculo|O diretor é David Fincher.
+m|Qual ator fez "Cantando na Chuva"?|Gene Kelly|Fred Astaire|Frank Sinatra|Cary Grant|O filme é de 1952.
+m|Em "De Volta para o Futuro", como se chama o cientista?|Doc Brown|Marty McFly|Biff Tannen|Doutor Octopus|O nome completo é Emmett Brown.
+m|Em "O Diabo Veste Prada", quem faz a chefe Miranda?|Meryl Streep|Glenn Close|Anne Hathaway|Emily Blunt|Anne Hathaway faz a assistente.
+m|Que filme tem uma bola chamada Wilson?|Náufrago|A Praia|O Resgate|Lost|O personagem é interpretado por Tom Hanks.
+m|Quem dirigiu "Titanic" e "Avatar"?|James Cameron|Peter Jackson|Michael Bay|Christopher Nolan|Ele também dirigiu "Aliens, o Resgate".
+m|Em "Clube da Luta", qual é a primeira regra?|Não falar sobre o clube|Lutar sem camisa|Pagar a entrada|Usar máscara|A segunda regra é a mesma.
+d|Em que ano estreou "Branca de Neve", primeiro longa animado da Disney?|1937|1950|1928|1945|"Pinóquio" e "Fantasia" vieram em 1940.
+d|Quem dirigiu "O Poderoso Chefão"?|Francis Ford Coppola|Martin Scorsese|Brian De Palma|Sergio Leone|O livro é de Mario Puzo.
+d|Quem interpretou Vito Corleone no primeiro "O Poderoso Chefão"?|Marlon Brando|Al Pacino|Robert De Niro|James Caan|De Niro fez o Vito jovem no segundo filme.
+d|Qual destes filmes é de Stanley Kubrick?|Laranja Mecânica|Taxi Driver|Apocalypse Now|Blade Runner|Ele também fez "2001" e "O Iluminado".
+d|Qual computador vira vilão em "2001: Uma Odisseia no Espaço"?|HAL 9000|Skynet|Ultron|R2-D2|Skynet é de "O Exterminador do Futuro".
+d|Quem compôs a música de "Star Wars", "Tubarão" e "Harry Potter e a Pedra Filosofal"?|John Williams|Hans Zimmer|Ennio Morricone|Danny Elfman|Zimmer fez "O Rei Leão" e "Interestelar".
+d|Que diretor japonês fez "Os Sete Samurais"?|Akira Kurosawa|Hayao Miyazaki|Yasujiro Ozu|Takeshi Kitano|O filme é de 1954.
+d|Que estúdio japonês fez "A Viagem de Chihiro"?|Studio Ghibli|Toei Animation|Madhouse|Gainax|O diretor é Hayao Miyazaki.
+d|Que filme de 1959 empata com "Titanic" em 11 Oscars?|Ben-Hur|Spartacus|Cleópatra|Os Dez Mandamentos|"O Retorno do Rei", de 2003, também levou 11.
+d|Quem dirigiu "Deus e o Diabo na Terra do Sol"?|Glauber Rocha|Nelson Pereira dos Santos|Cacá Diegues|Ruy Guerra|O filme é um marco do Cinema Novo.
+d|Qual filme brasileiro ganhou a Palma de Ouro em Cannes, em 1962?|O Pagador de Promessas|Deus e o Diabo na Terra do Sol|Vidas Secas|Rio, 40 Graus|O diretor é Anselmo Duarte.
+d|Em "Casablanca", qual é o nome do bar do personagem Rick?|Rick's Café Américain|Blue Moon|O Papagaio Verde|Moulin Rouge|Humphrey Bogart faz o Rick.
+d|Quem interpretou a princesa em "A Princesa e o Plebeu"?|Audrey Hepburn|Grace Kelly|Ingrid Bergman|Marilyn Monroe|Ela ganhou o Oscar pelo papel.
+d|Que filme mudo ganhou o Oscar de melhor filme em 2012?|O Artista|Hugo Cabret|Meia-Noite em Paris|Chicago|Ele é uma produção francesa em preto e branco.
+d|Qual ator fez Hannibal Lecter em "O Silêncio dos Inocentes"?|Anthony Hopkins|Mads Mikkelsen|Brian Cox|Jack Nicholson|Ele aparece por pouco tempo na tela e ganhou o Oscar.
+d|Que filme tem a frase "Francamente, querida, eu não dou a mínima"?|E o Vento Levou|Casablanca|Bonequinha de Luxo|Doutor Jivago|Quem diz é Rhett Butler.
+d|Quem dirigiu "Interestelar" e "A Origem"?|Christopher Nolan|Denis Villeneuve|Ridley Scott|David Lynch|Ele ganhou o Oscar por "Oppenheimer".
+d|Que ator australiano interpretou Wolverine por mais de 17 anos?|Hugh Jackman|Russell Crowe|Mel Gibson|Eric Bana|O primeiro filme dos X-Men é de 2000.
+d|Em que filme Robert De Niro diz "Você está falando comigo?"|Taxi Driver|Touro Indomável|Os Bons Companheiros|Cassino|O personagem é Travis Bickle.
+d|Qual cineasta é famoso por aparecer em pequenas cenas dos próprios filmes de suspense?|Alfred Hitchcock|Stanley Kubrick|Orson Welles|Billy Wilder|O público ficava procurando a aparição dele.
+e|Qual filme foi o primeiro a ganhar o Oscar de melhor filme?|Asas|Aurora|O Cantor de Jazz|Metrópolis|A cerimônia foi em 1929.
+e|Qual foi o nome do trenó no filme "Cidadão Kane"?|Rosebud|Xanadu|Bluebell|Snowflake|Xanadu é a mansão do personagem.
+e|Quem dirigiu "Metrópolis", de 1927?|Fritz Lang|F. W. Murnau|Robert Wiene|Ernst Lubitsch|Murnau dirigiu "Nosferatu".
+e|Qual cineasta sueco dirigiu "O Sétimo Selo"?|Ingmar Bergman|Lars von Trier|Carl Dreyer|Roy Andersson|Nele, um cavaleiro joga xadrez com a Morte.
+e|Quem dirigiu "Ladrões de Bicicleta"?|Vittorio De Sica|Federico Fellini|Roberto Rossellini|Luchino Visconti|O filme é um marco do neorrealismo italiano.
+e|Qual foi o primeiro filme exibido comercialmente com falas sincronizadas, em 1927?|O Cantor de Jazz|Luzes da Cidade|O Encouraçado Potemkin|Nosferatu|Al Jolson é o protagonista.
+e|Que mulher foi a primeira a ganhar o Oscar de direção?|Kathryn Bigelow|Sofia Coppola|Jane Campion|Chloé Zhao|Ela venceu em 2010, por "Guerra ao Terror".
+e|Quem dirigiu "O Encouraçado Potemkin"?|Serguei Eisenstein|Andrei Tarkovski|Dziga Vertov|Vsevolod Pudovkin|A cena da escadaria de Odessa é a mais famosa.
+e|Qual diretora brasileira fez "Que Horas Ela Volta?"|Anna Muylaert|Laís Bodanzky|Tata Amaral|Suzana Amaral|A protagonista é Regina Casé.
+e|Que filme de Mário Peixoto, de 1931, é um clássico do cinema mudo brasileiro?|Limite|Ganga Bruta|O Ébrio|Rio, 40 Graus|Ele é o único longa do diretor.
+e|Quem interpretou o replicante Roy Batty em "Blade Runner"?|Rutger Hauer|Harrison Ford|Edward James Olmos|Brion James|O monólogo das "lágrimas na chuva" é dele.

@@ -1,0 +1,84 @@
+> geografia
+f|Qual é a capital da França?|Paris|Lyon|Marselha|Nice|Paris é cortada pelo rio Sena.
+f|Em que continente fica o Egito?|África|Ásia|Europa|Oceania|Uma pequena parte, o Sinai, fica na Ásia.
+f|Qual é o maior oceano do mundo?|Pacífico|Atlântico|Índico|Ártico|Ele cobre cerca de um terço da Terra.
+f|Qual é o maior país do mundo em território?|Rússia|Canadá|China|Estados Unidos|Ela tem mais de 17 milhões de km².
+f|Qual país tem o formato de uma bota no mapa?|Itália|Grécia|Portugal|Croácia|A Sicília parece ser chutada pela bota.
+f|Em que cidade fica a Estátua da Liberdade?|Nova York|Washington|Los Angeles|Chicago|Ela foi um presente da França.
+f|Qual é a capital da Argentina?|Buenos Aires|Córdoba|Rosário|Mendoza|Ela fica às margens do Rio da Prata.
+f|Em que país fica a Torre de Pisa?|Itália|França|Espanha|Grécia|Ela começou a inclinar ainda durante a obra.
+f|Qual destes países faz fronteira com o Brasil?|Uruguai|Chile|Equador|México|Chile e Equador são os únicos sul-americanos sem fronteira conosco.
+f|Em que país ficam as pirâmides de Gizé?|Egito|México|Peru|Marrocos|A maior delas é a de Quéops.
+f|Que linha imaginária divide a Terra em Norte e Sul?|Equador|Greenwich|Trópico de Câncer|Trópico de Capricórnio|Ela passa por Macapá.
+f|Qual é a capital de Portugal?|Lisboa|Porto|Coimbra|Braga|Ela fica na foz do rio Tejo.
+f|Qual é o maior deserto quente do mundo?|Saara|Atacama|Gobi|Kalahari|Ele ocupa boa parte do norte da África.
+f|Qual país é conhecido como "terra do sol nascente"?|Japão|China|Tailândia|Austrália|A bandeira mostra um círculo vermelho, o sol.
+f|Em qual continente fica a Austrália?|Oceania|Ásia|África|Europa|Ela é o maior país do continente.
+f|Qual é a capital da Espanha?|Madri|Barcelona|Sevilha|Valência|Ela fica no centro do país.
+f|Que montanha é a mais alta do mundo acima do nível do mar?|Everest|K2|Aconcágua|Kilimanjaro|Ela tem cerca de 8.849 metros.
+f|Qual é a capital da China?|Pequim|Xangai|Hong Kong|Cantão|Perto dela fica um dos trechos mais visitados da Grande Muralha.
+f|Quais são os quatro pontos cardeais?|Norte, sul, leste e oeste|Cima, baixo, frente e trás|Verão, inverno, outono e primavera|Terra, água, fogo e ar|Leste é o lado onde o sol nasce.
+f|Qual destes é um continente gelado, sem população permanente?|Antártida|Oceania|América|Europa|Só há bases de pesquisa por lá.
+f|Qual é a capital da Inglaterra?|Londres|Manchester|Liverpool|Oxford|Ela também é a capital do Reino Unido.
+f|Em qual país fica a cidade de Cancún?|México|Cuba|Colômbia|Panamá|Ela fica na península de Yucatán.
+f|Qual destes países fica na América do Sul?|Peru|Cuba|Marrocos|Honduras|Cuba e Honduras ficam na América Central.
+f|Como se chama uma porção de terra cercada de água por todos os lados?|Ilha|Península|Istmo|Baía|Na península, um lado fica ligado ao continente.
+m|Qual é a capital da Austrália?|Camberra|Sydney|Melbourne|Perth|Ela foi escolhida por causa da rivalidade entre Sydney e Melbourne.
+m|Qual é a capital do Canadá?|Ottawa|Toronto|Montreal|Vancouver|Toronto é a cidade mais populosa.
+m|Qual rio passa por Londres?|Tâmisa|Sena|Danúbio|Reno|O Sena passa por Paris.
+m|Qual é o menor país do mundo?|Vaticano|Mônaco|San Marino|Malta|Ele cabe inteiro dentro de Roma.
+m|Qual cordilheira atravessa a América do Sul de norte a sul?|Andes|Alpes|Rochosas|Himalaia|O ponto mais alto é o Aconcágua.
+m|Qual é a capital do Peru?|Lima|Cusco|Arequipa|Quito|Quito é a capital do Equador.
+m|Em que país fica Machu Picchu?|Peru|Bolívia|México|Chile|A cidade inca fica a mais de 2.400 metros de altitude.
+m|Que canal liga o oceano Atlântico ao Pacífico?|Canal do Panamá|Canal de Suez|Canal da Mancha|Canal de Corinto|O de Suez liga o Mediterrâneo ao mar Vermelho.
+m|Qual é a capital da Turquia?|Ancara|Istambul|Esmirna|Antália|Istambul é a maior cidade, mas não a capital.
+m|Em quais continentes fica a cidade de Istambul?|Europa e Ásia|Ásia e África|Europa e África|América e Europa|O estreito de Bósforo corta a cidade.
+m|Qual é a capital da Alemanha?|Berlim|Munique|Frankfurt|Hamburgo|Durante a divisão do país, a capital ocidental foi Bonn.
+m|Qual destes países NÃO tem saída para o mar?|Paraguai|Uruguai|Equador|Venezuela|Na América do Sul, a Bolívia também não tem.
+m|Qual é a maior ilha do mundo?|Groenlândia|Madagascar|Nova Guiné|Bornéu|Ela pertence ao Reino da Dinamarca.
+m|Qual é a capital da Coreia do Sul?|Seul|Pyongyang|Busan|Tóquio|Pyongyang é a capital da Coreia do Norte.
+m|Em que país fica o vulcão Vesúvio?|Itália|Grécia|Islândia|Japão|A erupção do ano 79 soterrou Pompeia.
+m|Qual país tem uma folha de bordo na bandeira?|Canadá|Líbano|Suíça|Áustria|O Líbano tem um cedro.
+m|Em qual oceano fica o arquipélago do Havaí?|Pacífico|Atlântico|Índico|Ártico|Ele é um estado dos Estados Unidos.
+m|Qual é a capital da Grécia?|Atenas|Esparta|Creta|Tessalônica|A Acrópole fica no alto da cidade.
+m|A antiga Mesopotâmia ficava, em sua maior parte, em que país de agora?|Iraque|Egito|Índia|Arábia Saudita|Ela ficava entre os rios Tigre e Eufrates.
+m|Qual é o ponto mais alto da América do Sul?|Aconcágua|Pico da Neblina|Huascarán|Chimborazo|Ele fica na Argentina, com cerca de 6.960 metros.
+m|Qual é a capital da Noruega?|Oslo|Bergen|Estocolmo|Copenhague|Estocolmo é da Suécia e Copenhague, da Dinamarca.
+m|Qual destes países fica na África?|Madagascar|Sri Lanka|Jamaica|Fiji|É uma ilha no oceano Índico.
+m|Como se chama a foz em que o rio se divide em vários braços?|Delta|Estuário|Meandro|Nascente|No estuário, o rio chega ao mar por um só canal.
+m|Qual é o fuso horário de referência do mundo?|Greenwich|Paris|Nova York|Tóquio|Greenwich é um bairro de Londres.
+m|Em que país da Ásia o português é língua oficial?|Timor-Leste|Filipinas|Vietnã|Malásia|A outra língua oficial é o tétum.
+m|Que país tem Havana como capital?|Cuba|República Dominicana|Jamaica|Porto Rico|A cidade foi fundada pelos espanhóis no século 16.
+m|Que estreito separa a Espanha do Marrocos?|Gibraltar|Bósforo|Magalhães|Bering|No ponto mais curto são cerca de 14 km.
+d|Qual é a capital do Cazaquistão?|Astana|Almaty|Tashkent|Bishkek|A cidade já trocou de nome várias vezes.
+d|Qual é a capital constitucional da Bolívia?|Sucre|La Paz|Santa Cruz|Cochabamba|La Paz é a sede do governo.
+d|Qual é o lago mais profundo do mundo?|Baikal|Tanganica|Superior|Titicaca|Ele fica na Rússia e passa de 1.600 metros.
+d|Em que país fica o Monte Kilimanjaro?|Tanzânia|Quênia|Etiópia|Uganda|Ele é o ponto mais alto da África.
+d|Qual é a capital da Nova Zelândia?|Wellington|Auckland|Christchurch|Hamilton|Auckland é a maior cidade.
+d|Qual destes países é cortado pela linha do Equador?|Quênia|Egito|Índia|México|Colômbia, Brasil e Indonésia também são.
+d|Qual mar fica entre a Itália e a península dos Bálcãs?|Adriático|Egeu|Negro|Tirreno|O Egeu fica entre a Grécia e a Turquia.
+d|Qual é a capital do Marrocos?|Rabat|Casablanca|Marrakech|Fez|Casablanca é a cidade mais populosa.
+d|Que país fica totalmente cercado pela África do Sul?|Lesoto|Essuatíni|Botsuana|Namíbia|Essuatíni também faz fronteira com Moçambique.
+d|Qual rio passa por mais países da Europa?|Danúbio|Reno|Volga|Elba|Ele passa por dez países até o mar Negro.
+d|Quais países dividem a ilha de Hispaniola?|Haiti e República Dominicana|Cuba e Jamaica|Trinidad e Tobago|Irlanda e Irlanda do Norte|Cristóvão Colombo chegou lá em 1492.
+d|Em que cidade fica o parlamento da Suíça?|Berna|Zurique|Genebra|Basileia|A lei fala em cidade federal, não em capital.
+d|Em que país fica a cidade histórica de Petra?|Jordânia|Síria|Israel|Líbano|Ela foi esculpida na rocha pelos nabateus.
+d|Qual deserto da América do Sul é um dos lugares mais secos do mundo?|Atacama|Patagônia|Sechura|Monte|Ele fica no norte do Chile.
+d|Qual é a capital do Vietnã?|Hanói|Ho Chi Minh|Da Nang|Phnom Penh|Ho Chi Minh é a antiga Saigon.
+d|Que país era chamado de Ceilão até 1972?|Sri Lanka|Myanmar|Camboja|Tailândia|A Birmânia é o antigo nome de Myanmar.
+d|Qual é o ponto mais baixo da superfície terrestre em terra firme?|Margens do mar Morto|Vale da Morte|Depressão de Turfan|Mar Cáspio|Fica mais de 400 metros abaixo do nível do mar.
+d|Que cidade era a capital da Alemanha Ocidental?|Bonn|Colônia|Frankfurt|Hamburgo|Berlim voltou a ser a capital depois da reunificação.
+d|Qual é a língua oficial do Suriname?|Holandês|Inglês|Francês|Espanhol|O país foi colônia holandesa até 1975.
+d|Que país do sudeste asiático é formado por mais de 13 mil ilhas?|Indonésia|Filipinas|Malásia|Tailândia|Java e Sumatra são duas das maiores.
+d|Qual é a capital da Etiópia?|Adis Abeba|Nairóbi|Cartum|Asmara|A cidade é sede da União Africana.
+e|Qual é a capital do Butão?|Thimphu|Katmandu|Daca|Naypyidaw|Katmandu é a capital do Nepal.
+e|Qual é a capital de Burkina Faso?|Uagadugu|Bamako|Niamei|Lomé|O país se chamava Alto Volta até 1984.
+e|Que país mudou a capital de Lagos para Abuja, em 1991?|Nigéria|Gana|Costa do Marfim|Camarões|Lagos continua sendo a cidade mais populosa.
+e|Qual é o único país do mundo com bandeira que não tem quatro lados?|Nepal|Butão|Suíça|Vaticano|Ela é formada por dois triângulos sobrepostos.
+e|Qual é o nome da fossa mais profunda dos oceanos?|Fossa das Marianas|Fossa de Porto Rico|Fossa do Peru|Fossa de Java|Ela chega a cerca de 11 mil metros.
+e|Com que país a península dinamarquesa da Jutlândia faz fronteira por terra?|Alemanha|Suécia|Noruega|Holanda|A ligação com a Suécia é por ponte e túnel.
+e|Em que país fica a região da Transilvânia?|Romênia|Hungria|Bulgária|Sérvia|A lenda do conde Drácula se passa lá.
+e|Qual é a capital da Eslovênia?|Liubliana|Bratislava|Zagreb|Sarajevo|Bratislava é da Eslováquia e Zagreb, da Croácia.
+e|Quais são os dois países cercados só por outros sem saída para o mar?|Liechtenstein e Uzbequistão|Suíça e Nepal|Paraguai e Bolívia|Áustria e Hungria|Eles são chamados de duplamente sem litoral.
+e|Que cabo fica no extremo sul da África?|Cabo das Agulhas|Cabo da Boa Esperança|Cabo Horn|Cabo Bojador|O da Boa Esperança fica um pouco mais a noroeste.
+e|Qual cidade é a capital nacional mais alta entre estas?|Quito|Bogotá|Cidade do México|Katmandu|Quito fica a cerca de 2.850 metros.

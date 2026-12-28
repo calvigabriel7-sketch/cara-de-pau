@@ -1,0 +1,82 @@
+> esportes
+f|Quantos jogadores de cada time ficam em quadra no vôlei?|6|5|7|11|No vôlei de praia são dois.
+f|Em qual esporte se usa raquete e uma peteca com penas?|Badminton|Tênis|Squash|Beisebol|A peteca também é chamada de volante.
+f|Quantos anéis tem o símbolo das Olimpíadas?|5|4|6|7|Eles representam a união dos cinco continentes.
+f|Ayrton Senna foi campeão mundial em qual esporte?|Fórmula 1|Motovelocidade|Rali|Stock Car|Ele venceu três campeonatos.
+f|Qual medalha recebe o segundo colocado?|Prata|Bronze|Ouro|Cobre|O bronze é do terceiro.
+f|Em qual esporte se faz uma cesta?|Basquete|Handebol|Vôlei|Rúgbi|A cesta pode valer um, dois ou três pontos.
+f|Em que esporte Usain Bolt ficou famoso?|Atletismo|Natação|Boxe|Ciclismo|O jamaicano dominou os 100 e os 200 metros.
+f|Quantos jogadores de cada time ficam em quadra no basquete?|5|6|7|4|São cinco titulares por equipe.
+f|Gustavo Kuerten, o Guga, brilhou em qual esporte?|Tênis|Surfe|Judô|Vela|Ele venceu Roland Garros três vezes.
+f|Qual arte marcial nasceu no Brasil e mistura luta, dança e música?|Capoeira|Judô|Caratê|Taekwondo|O berimbau comanda o ritmo da roda.
+f|Em qual esporte se usa um tatame e um quimono?|Judô|Boxe|Esgrima|Remo|O judô foi criado no Japão.
+f|De quantos em quantos anos acontecem os Jogos Olímpicos de Verão?|4|2|3|5|Os de Inverno acontecem no meio do ciclo.
+f|Qual esporte se joga com uma bola oval?|Rúgbi|Handebol|Polo aquático|Futsal|No futebol americano a bola também é oval.
+f|Em que país nasceram os Jogos Olímpicos da Antiguidade?|Grécia|Itália|Egito|Turquia|Eles aconteciam na cidade de Olímpia.
+f|Qual esporte acontece em um ringue, com luvas?|Boxe|Esgrima|Judô|Sumô|O nome vem do inglês box, golpear com os punhos.
+f|O que é um saque que ninguém consegue tocar, no tênis e no vôlei?|Ace|Set|Match|Love|A palavra quer dizer ás, em inglês.
+f|Como se chama a cobertura usada na cabeça para proteger o ciclista?|Capacete|Boné|Touca|Viseira|É item básico de segurança no ciclismo.
+f|Em que esporte se usa taco para pôr a bola em um buraco no gramado?|Golfe|Hóquei|Críquete|Polo|Um campo oficial tem 18 buracos.
+f|Em qual esporte Gabriel Medina foi campeão mundial?|Surfe|Skate|Vela|Natação|Em 2014 ele foi o primeiro brasileiro campeão.
+f|Em qual esporte Rayssa Leal, a Fadinha, ganhou medalha olímpica?|Skate|Ginástica|Surfe|Judô|Ela foi prata em Tóquio, aos 13 anos.
+f|Como se chama a prova de atletismo de pouco mais de 42 quilômetros?|Maratona|Triatlo|Pentatlo|Revezamento|O nome vem de uma batalha na Grécia Antiga.
+f|Qual destes é um estilo de natação?|Borboleta|Tesoura|Bandeja|Gancho|Os outros são crawl, costas e peito.
+f|Que faixa indica o nível mais alto entre estas no judô?|Preta|Branca|Azul|Amarela|A branca é a do iniciante.
+m|Quantos pontos vale um arremesso de longe, atrás da linha, no basquete?|3|2|4|1|O lance livre vale um ponto.
+m|Em que cidade aconteceram os Jogos Olímpicos de 2016?|Rio de Janeiro|Londres|Tóquio|Pequim|Foi a primeira Olimpíada na América do Sul.
+m|Quantos sets é preciso ganhar para vencer um jogo de vôlei de quadra?|3|2|4|5|O jogo tem no máximo cinco sets.
+m|Qual nadador ganhou 23 ouros olímpicos na carreira?|Michael Phelps|Ian Thorpe|Mark Spitz|César Cielo|Oito deles vieram só em Pequim, em 2008.
+m|Em qual arte marcial os pontos se chamam ippon e waza-ari?|Judô|Boxe|Muay thai|Capoeira|O ippon encerra a luta na hora.
+m|Em que país nasceu o sumô?|Japão|China|Coreia do Sul|Mongólia|Vence quem tira o outro do círculo ou o derruba.
+m|Qual piloto brasileiro ganhou o campeonato de Fórmula 1 em 1981, 1983 e 1987?|Nelson Piquet|Ayrton Senna|Emerson Fittipaldi|Rubens Barrichello|Emerson foi campeão em 1972 e 1974.
+m|Quantos games é preciso ganhar, no mínimo, para vencer um set de tênis?|6|5|7|4|Com 5 a 5, o set vai até 7.
+m|Qual ginasta norte-americana virou referência com quatro ouros no Rio, em 2016?|Simone Biles|Gabby Douglas|Nastia Liukin|Aly Raisman|Vários movimentos do esporte levam o nome dela.
+m|Qual ginasta brasileira ganhou o ouro no salto em Tóquio?|Rebeca Andrade|Daiane dos Santos|Flávia Saraiva|Jade Barbosa|Foi o primeiro ouro da ginástica feminina do Brasil.
+m|Qual time da NBA consagrou Michael Jordan com seis títulos?|Chicago Bulls|Los Angeles Lakers|Boston Celtics|New York Knicks|Os títulos vieram entre 1991 e 1998.
+m|O que significa uma bandeira quadriculada na Fórmula 1?|Fim da corrida|Perigo na pista|Pista molhada|Piloto punido|A amarela avisa perigo.
+m|Qual modalidade junta natação, ciclismo e corrida?|Triatlo|Pentatlo|Decatlo|Biatlo|O decatlo tem dez provas de atletismo.
+m|Em que superfície se joga o torneio de Roland Garros?|Saibro|Grama|Cimento|Carpete|O saibro é feito de tijolo moído.
+m|Em qual cidade é disputado o torneio de Wimbledon?|Londres|Paris|Nova York|Melbourne|É o mais antigo do tênis, na grama.
+m|Quantos jogadores de cada time ficam em quadra no handebol?|7|6|5|8|Contando o goleiro.
+m|No hipismo, qual é a prova em que o cavalo pula obstáculos?|Salto|Adestramento|Volteio|Rédeas|O adestramento avalia movimentos e harmonia.
+m|Quem foi o "Rei do Boxe" que mudou o nome de Cassius Clay?|Muhammad Ali|Mike Tyson|Joe Frazier|George Foreman|Ele trocou de nome em 1964, ao se converter ao islamismo.
+m|Qual destes esportes estreou nos Jogos Olímpicos em Tóquio?|Surfe|Vôlei de praia|Taekwondo|Badminton|Skate e escalada estrearam junto.
+m|Quantos pinos são derrubados em um strike perfeito no boliche?|10|9|12|8|Strike é derrubar todos na primeira bola.
+m|No beisebol, como se chama a rebatida que manda a bola para fora do campo?|Home run|Touchdown|Hole in one|Strike|O rebatedor percorre todas as bases.
+m|Quantos pontos vale um touchdown no futebol americano?|6|3|7|2|Depois dele, dá para tentar o ponto extra.
+m|Que prova fecha tradicionalmente o ano esportivo em São Paulo, em 31 de dezembro?|Corrida de São Silvestre|Volta da Pampulha|Maratona de São Paulo|Meia do Rio|Ela é disputada desde 1925.
+m|Oscar Schmidt, o "Mão Santa", foi craque de qual esporte?|Basquete|Vôlei|Handebol|Tênis|Ele disputou cinco Olimpíadas.
+m|Qual é o país de origem do taekwondo?|Coreia|Japão|China|Tailândia|A luta privilegia os chutes.
+m|Quantos jogadores tem um time de futsal em quadra, contando o goleiro?|5|6|4|7|São quatro na linha e um no gol.
+m|Qual lutadora ou lutador brasileiro é apelidado de "Spider"?|Anderson Silva|Vitor Belfort|José Aldo|Lyoto Machida|Ele defendeu o cinturão do UFC por quase sete anos.
+d|Em que ano aconteceram os primeiros Jogos Olímpicos da era moderna?|1896|1900|1888|1908|Foram em Atenas, por iniciativa de Pierre de Coubertin.
+d|Quem foi o primeiro brasileiro bicampeão olímpico, no salto triplo?|Adhemar Ferreira da Silva|João do Pulo|Nelson Prudêncio|Joaquim Cruz|Os ouros vieram em 1952 e 1956.
+d|Em qual prova Joaquim Cruz ganhou o ouro em Los Angeles, em 1984?|800 metros|1.500 metros|400 metros|Maratona|Ele foi prata na mesma prova em Seul.
+d|Qual atleta negro ganhou quatro ouros nos Jogos de Berlim, em 1936?|Jesse Owens|Carl Lewis|Tommie Smith|Bob Beamon|O feito contrariou a propaganda nazista.
+d|Quantos quilômetros tem, com exatidão, uma maratona?|42,195|42,500|41,950|42,000|A distância foi fixada nos Jogos de Londres, em 1908.
+d|Que ginasta romena recebeu a primeira nota 10 em Olimpíadas?|Nadia Comaneci|Olga Korbut|Larisa Latynina|Mary Lou Retton|Foi em Montreal, em 1976, e o placar mostrou 1.00.
+d|Em qual prova César Cielo ganhou o ouro em Pequim, em 2008?|50 metros livre|100 metros livre|200 metros livre|100 metros borboleta|Ele foi bronze nos 100 metros livre.
+d|No tênis, o que quer dizer "love" no placar?|Zero|Empate|Vantagem|Quarenta|A origem do termo ainda é discutida.
+m|Qual equipe de Fórmula 1 tem um cavalo empinado no escudo?|Ferrari|McLaren|Williams|Lotus|O símbolo é chamado de cavallino rampante.
+d|Que tenista ganhou 23 títulos de Grand Slam em simples entre 1999 e 2017?|Serena Williams|Steffi Graf|Martina Navratilova|Chris Evert|O último, na Austrália, ela ganhou grávida.
+d|Qual esporte tem as armas florete, espada e sabre?|Esgrima|Kendo|Tiro com arco|Pentatlo|Cada arma tem regras próprias de toque.
+d|Quantos buracos tem um campo oficial de golfe?|18|9|12|21|Muitos clubes menores têm nove.
+d|No golfe, como se chama terminar o buraco uma tacada abaixo do par?|Birdie|Eagle|Bogey|Albatross|Eagle são duas abaixo; bogey, uma acima.
+d|Qual boxeador brasileiro foi campeão mundial dos galos e dos penas nos anos 1960 e 1970?|Éder Jofre|Maguila|Popó|Servílio de Oliveira|Ele era chamado de Galinho de Ouro.
+d|Quem venceu o Tour de France sete vezes e perdeu os títulos por doping?|Lance Armstrong|Miguel Induráin|Eddy Merckx|Bernard Hinault|Os outros três têm cinco vitórias cada.
+d|Em que país o vôlei foi criado?|Estados Unidos|Brasil|Itália|Rússia|William Morgan inventou o jogo em 1895.
+d|Qual foi a primeira medalha de ouro do vôlei masculino brasileiro em Olimpíadas?|Barcelona 1992|Los Angeles 1984|Atenas 2004|Atlanta 1996|Em 1984 o time ficou com a prata.
+d|Que dupla ganhou o primeiro ouro olímpico feminino do Brasil, em 1996?|Jackie Silva e Sandra Pires|Adriana Behar e Shelda|Mônica e Adriana|Larissa e Juliana|Foi no vôlei de praia, em final brasileira.
+d|Qual esporte tem posições chamadas pilar, hooker e abertura?|Rúgbi|Polo aquático|Hóquei|Críquete|Pilares e hooker formam a primeira linha do scrum.
+d|Qual jogador de basquete marcou 100 pontos em um só jogo da NBA?|Wilt Chamberlain|Kobe Bryant|Kareem Abdul-Jabbar|Bill Russell|Foi em 1962, pelo Philadelphia Warriors.
+d|O que é o "ippon" no judô?|O ponto que encerra a luta|A saudação antes da luta|Uma punição por falta|A faixa dada ao mestre|Vale projetar o rival de costas com força e controle.
+e|Qual maratonista brasileiro foi atrapalhado por um invasor em Atenas, em 2004?|Vanderlei Cordeiro de Lima|Marílson dos Santos|Ronaldo da Costa|Franck Caldeira|Ele liderava e terminou com o bronze.
+e|Em que país surgiu o basquete, criado por James Naismith?|Estados Unidos|Canadá|Inglaterra|Austrália|Naismith era canadense, mas inventou o jogo em Massachusetts.
+e|Quem fez o salto em distância de 8,90 metros na Cidade do México, em 1968?|Bob Beamon|Carl Lewis|Mike Powell|Ralph Boston|O recorde mundial durou quase 23 anos.
+e|Qual é a altura da rede do vôlei masculino adulto?|2,43 metros|2,24 metros|2,35 metros|2,50 metros|No feminino são 2,24 metros.
+e|Qual tenista brasileira venceu Wimbledon e o US Open nas décadas de 1950 e 1960?|Maria Esther Bueno|Niege Dias|Patrícia Medrado|Teliana Pereira|Ela ganhou 7 títulos de simples em Grand Slams.
+e|Quais cinco esportes formam o pentatlo moderno clássico?|Esgrima, natação, hipismo, tiro e corrida|Boxe, remo, tiro, salto e corrida|Judô, natação, vela, tiro e corrida|Ciclismo, natação, remo, tiro e corrida|O hipismo saiu do programa depois de Paris, em 2024.
+e|Que cidade sediou os Jogos Olímpicos de Inverno em que a equipe jamaicana de bobsled estreou?|Calgary|Lillehammer|Sarajevo|Albertville|Foi em 1988, e a história inspirou o filme "Jamaica Abaixo de Zero".
+e|Com que nome ficou famosa a luta de Ali contra Foreman no Zaire, em 1974?|Rumble in the Jungle|Thrilla in Manila|Fight of the Century|No Más|Thrilla in Manila foi contra Frazier, em 1975.
+e|Em que classe Robert Scheidt ganhou os ouros olímpicos de 1996 e 2004?|Laser|Star|Finn|Tornado|Na classe Star ele ganhou prata e bronze.
+m|No tênis, como se chama o desempate jogado quando o set chega a 6 a 6?|Tie-break|Match point|Deuce|Set point|Ele vai até sete pontos, com dois de diferença.

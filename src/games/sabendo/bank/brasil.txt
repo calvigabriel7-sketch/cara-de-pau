@@ -1,0 +1,83 @@
+> brasil
+f|Qual é a capital do Brasil?|Brasília|Rio de Janeiro|São Paulo|Salvador|Ela foi inaugurada em 1960.
+f|Quantos estados tem o Brasil, sem contar o Distrito Federal?|26|27|25|24|Com o Distrito Federal são 27 unidades.
+f|Em que dia se comemora a Independência do Brasil?|7 de setembro|15 de novembro|21 de abril|12 de outubro|O 15 de novembro é da República.
+f|Em que cidade fica o Cristo Redentor?|Rio de Janeiro|Salvador|Recife|Vitória|Ele fica no alto do morro do Corcovado.
+f|Quantas estrelas tem a bandeira do Brasil?|27|26|25|21|Cada uma representa um estado ou o Distrito Federal.
+f|O que está escrito na bandeira do Brasil?|Ordem e Progresso|Independência ou Morte|Pátria Amada|Paz e Amor|A frase vem do positivismo.
+f|Qual é o maior estado do Brasil em área?|Amazonas|Pará|Mato Grosso|Minas Gerais|O Pará é o segundo.
+f|Em qual estado fica a cidade de Salvador?|Bahia|Pernambuco|Sergipe|Ceará|Ela foi a primeira capital do Brasil.
+f|Que árvore deu nome ao Brasil?|Pau-brasil|Ipê|Jequitibá|Seringueira|Dela se tirava uma tinta vermelha.
+f|Que festa popular brasileira acontece antes da Quaresma?|Carnaval|Festa junina|Réveillon|Páscoa|A data muda conforme a Páscoa.
+f|Qual é o rio de maior volume de água do mundo?|Amazonas|Nilo|São Francisco|Mississippi|Ele nasce nos Andes peruanos e corta o norte do Brasil.
+f|Em que mês acontecem as festas de São João?|Junho|Fevereiro|Outubro|Agosto|O dia de São João é 24.
+f|Quem proclamou a Independência às margens do Ipiranga?|Dom Pedro I|Dom Pedro II|Dom João VI|Tiradentes|Foi em 1822, em São Paulo.
+f|Que cidade é conhecida como "terra da garoa"?|São Paulo|Curitiba|Porto Alegre|Belo Horizonte|O apelido vem da chuva fina.
+f|Em qual estado fica a praia de Copacabana?|Rio de Janeiro|São Paulo|Bahia|Espírito Santo|O calçadão tem desenho de ondas.
+m|Em que estado acontece o Festival de Parintins, dos bois Garantido e Caprichoso?|Amazonas|Pará|Maranhão|Acre|Garantido é o vermelho e Caprichoso, o azul.
+f|Que bioma ocupa a maior parte do norte do Brasil?|Amazônia|Pampa|Caatinga|Pantanal|O Pampa fica no Rio Grande do Sul.
+f|Qual região do Brasil tem Bahia, Ceará e Pernambuco?|Nordeste|Norte|Sudeste|Centro-Oeste|O Nordeste tem nove estados.
+f|Quais cataratas ficam na fronteira do Brasil com a Argentina?|Iguaçu|Niágara|Vitória|Paulo Afonso|O parque brasileiro fica no Paraná.
+f|Quem foi Tiradentes?|Mártir da Inconfidência Mineira|Primeiro presidente|Navegador português|Escritor baiano|Ele foi enforcado em 21 de abril de 1792.
+f|Que moeda o Brasil usa desde 1994?|Real|Cruzeiro|Cruzado|Peso|Ela nasceu com o Plano Real.
+f|Qual é a língua oficial do Brasil?|Português|Espanhol|Tupi|Inglês|A Libras é reconhecida por lei como meio de comunicação.
+f|Qual destes estados fica na região Sul?|Santa Catarina|São Paulo|Goiás|Espírito Santo|Os outros são Paraná e Rio Grande do Sul.
+f|Em que cidade fica o bondinho do Pão de Açúcar?|Rio de Janeiro|Petrópolis|Niterói|Campos do Jordão|O passeio passa pelo morro da Urca.
+m|Em que ano o Brasil virou República?|1889|1822|1888|1891|A escravidão tinha sido abolida no ano anterior.
+m|Quem assinou a Lei Áurea?|Princesa Isabel|Dom Pedro II|Deodoro da Fonseca|José Bonifácio|Foi em 13 de maio de 1888.
+m|Quem foi o primeiro presidente do Brasil?|Deodoro da Fonseca|Floriano Peixoto|Prudente de Morais|Getúlio Vargas|Prudente foi o primeiro eleito pelo voto direto.
+m|Quem era o presidente quando Brasília foi inaugurada?|Juscelino Kubitschek|Jânio Quadros|Getúlio Vargas|João Goulart|O lema dele era "50 anos em 5".
+m|Quem projetou os principais prédios de Brasília?|Oscar Niemeyer|Lina Bo Bardi|Burle Marx|Paulo Mendes da Rocha|O plano da cidade é de Lúcio Costa.
+m|Qual é a capital do Ceará?|Fortaleza|Natal|Teresina|Recife|Ela fica no litoral norte do Nordeste.
+m|Qual é a capital do Pará?|Belém|Manaus|Macapá|São Luís|É lá que acontece o Círio de Nazaré.
+m|Qual capital é uma ilha no Sul do Brasil?|Florianópolis|Vitória|São Luís|Porto Alegre|Vitória e São Luís também são ilhas, mas em outras regiões.
+m|Qual destes estados NÃO tem praia de mar?|Minas Gerais|Piauí|Sergipe|Paraná|O litoral do Piauí é o menor do país.
+m|Quais foram as três capitais do Brasil, em ordem?|Salvador, Rio e Brasília|Rio, Salvador e Brasília|Recife, Rio e Brasília|Salvador, São Paulo e Brasília|O Rio virou capital em 1763.
+m|Quem escreveu "Dom Casmurro"?|Machado de Assis|José de Alencar|Lima Barreto|Graciliano Ramos|O livro deixa a dúvida sobre Capitu.
+m|Qual bioma existe só no Brasil, no Nordeste semiárido?|Caatinga|Cerrado|Pantanal|Mata Atlântica|O nome quer dizer mata branca, em tupi.
+m|Qual é o ponto mais alto do Brasil?|Pico da Neblina|Pico da Bandeira|Monte Roraima|Pedra da Mina|Ele fica no Amazonas, com quase 3.000 metros.
+m|Que estado foi comprado da Bolívia em 1903?|Acre|Rondônia|Roraima|Amapá|O acordo foi o Tratado de Petrópolis.
+m|Em qual cidade nasceu a bossa nova?|Rio de Janeiro|Salvador|São Paulo|Belo Horizonte|Ela surgiu no fim dos anos 1950.
+m|Que rio é chamado de "Velho Chico"?|São Francisco|Paraná|Tocantins|Parnaíba|Ele nasce em Minas Gerais.
+m|Qual cidade mineira foi a capital do ciclo do ouro, com o nome de Vila Rica?|Ouro Preto|Mariana|Tiradentes|Diamantina|Ela é Patrimônio Mundial desde 1980.
+m|Quem foi o artista das esculturas dos profetas em Congonhas?|Aleijadinho|Mestre Valentim|Mestre Ataíde|Victor Brecheret|O nome dele era Antônio Francisco Lisboa.
+m|Qual destas cidades fica no estado de São Paulo?|Campinas|Juiz de Fora|Niterói|Londrina|Juiz de Fora fica em Minas e Londrina, no Paraná.
+m|Quem foi o líder do Quilombo dos Palmares?|Zumbi|João Cândido|Antônio Conselheiro|Chico Rei|O Dia da Consciência Negra lembra a morte dele.
+m|Qual destes estados fica na região Norte?|Tocantins|Maranhão|Goiás|Piauí|Ele foi separado de Goiás em 1988.
+m|Que empresário americano ergueu uma cidade na Amazônia para produzir borracha?|Henry Ford|John Rockefeller|Harvey Firestone|Andrew Carnegie|Fordlândia, no Pará, foi abandonada em 1945.
+m|Qual ritmo é a marca do carnaval de rua do Recife?|Frevo|Axé|Fandango|Carimbó|Os dançarinos usam pequenas sombrinhas coloridas.
+m|Em qual estado ficam os Lençóis Maranhenses?|Maranhão|Ceará|Piauí|Rio Grande do Norte|As lagoas se formam com a água da chuva.
+m|O que se comemora em 15 de novembro?|Proclamação da República|Independência|Dia da Bandeira|Abolição|O Dia da Bandeira é 19 de novembro.
+m|Que presidente criou a CLT, em 1943?|Getúlio Vargas|Eurico Dutra|Juscelino Kubitschek|João Goulart|A CLT reuniu as leis do trabalho.
+d|Em que cidade a família real portuguesa parou primeiro, em 1808?|Salvador|Rio de Janeiro|Recife|Santos|Depois ela seguiu para o Rio.
+d|Quem foi o líder religioso do arraial de Canudos?|Antônio Conselheiro|Padre Cícero|José Maria|Frei Caneca|A guerra é contada em "Os Sertões".
+d|Quem escreveu "Os Sertões"?|Euclides da Cunha|Guimarães Rosa|Rachel de Queiroz|José Lins do Rego|O livro é de 1902.
+d|Qual é o ponto extremo norte do Brasil?|Monte Caburaí|Oiapoque|Pico da Neblina|Cabo Orange|Ele fica em Roraima, mais ao norte que o Oiapoque.
+d|Qual é o ponto extremo leste do Brasil continental?|Ponta do Seixas|Ponta Negra|Cabo de São Roque|Porto Seguro|Ela fica em João Pessoa, na Paraíba.
+d|O que foi o "Dia do Fico", em 1822?|Dom Pedro decidiu ficar no Brasil|A família real partiu|O fim da escravidão|A criação de Brasília|Foi em 9 de janeiro, antes da Independência.
+d|Que evento cultural sacudiu São Paulo em fevereiro de 1922?|Semana de Arte Moderna|Bienal|Festival da Record|Tropicália|Ele aconteceu no Theatro Municipal.
+d|Quem pintou "Abaporu"?|Tarsila do Amaral|Anita Malfatti|Candido Portinari|Di Cavalcanti|O quadro é de 1928 e está em Buenos Aires.
+d|Qual estado tem Campo Grande como capital?|Mato Grosso do Sul|Mato Grosso|Goiás|Rondônia|Ele foi separado de Mato Grosso em 1977.
+d|Que vice assumiu a Presidência depois da morte de Getúlio Vargas, em 1954?|Café Filho|João Goulart|Juscelino Kubitschek|Jânio Quadros|Ele governou até novembro de 1955.
+d|Qual presidente renunciou em agosto de 1961, com menos de sete meses de governo?|Jânio Quadros|João Goulart|Juscelino Kubitschek|Fernando Collor|O símbolo da campanha dele era a vassoura.
+d|Quem escreveu "Grande Sertão: Veredas"?|Guimarães Rosa|Graciliano Ramos|Jorge Amado|Érico Veríssimo|Os personagens Riobaldo e Diadorim são do livro.
+d|Que revolta de 1904, no Rio, foi contra uma campanha de saúde?|Revolta da Vacina|Revolta da Chibata|Revolta da Armada|Balaiada|O sanitarista era Oswaldo Cruz.
+d|Quem liderou a Revolta da Chibata, em 1910?|João Cândido|Luís Carlos Prestes|Plácido de Castro|Lampião|Ele ficou conhecido como Almirante Negro.
+d|Que usina hidrelétrica o Brasil divide com o Paraguai?|Itaipu|Belo Monte|Tucuruí|Jirau|Ela fica no rio Paraná.
+d|A que estado pertence o arquipélago de Fernando de Noronha?|Pernambuco|Rio Grande do Norte|Paraíba|Bahia|Ele é Patrimônio Mundial da Unesco.
+d|Quem foi o único imperador do Brasil nascido no país?|Dom Pedro II|Dom Pedro I|Dom João VI|Dom Miguel|Ele nasceu no Rio de Janeiro, em 1825.
+d|Que estado brasileiro tem as lagoas Mundaú e Manguaba?|Alagoas|Sergipe|Bahia|Paraíba|As lagoas deram o nome ao estado.
+d|Qual foi o primeiro nome dado pelos portugueses ao Brasil?|Ilha de Vera Cruz|Terra Brasilis|Pindorama|Nova Lusitânia|Pindorama é como povos tupis chamavam a terra.
+d|Quem compôs a letra do Hino Nacional Brasileiro?|Joaquim Osório Duque-Estrada|Francisco Manuel da Silva|Olavo Bilac|Carlos Gomes|Francisco Manuel da Silva fez a música.
+d|Que cientista descobriu, em 1909, a doença transmitida pelo barbeiro?|Carlos Chagas|Oswaldo Cruz|Vital Brazil|Adolfo Lutz|A doença de Chagas leva o nome dele.
+e|Que cidade foi capital simbólica do Brasil por três dias, em 1969?|Curitiba|Ouro Preto|Petrópolis|Goiânia|O governo militar se instalou lá em março daquele ano.|fonte
+e|Quem foi o primeiro governador-geral do Brasil?|Tomé de Sousa|Mem de Sá|Duarte da Costa|Martim Afonso de Sousa|Ele fundou Salvador em 1549.
+e|Que vila Martim Afonso de Sousa fundou em 1532, no litoral paulista?|São Vicente|Santos|Ubatuba|Itanhaém|Ela é tratada como a primeira vila do Brasil.
+e|Quem compôs a ópera "O Guarani", tocada na abertura de "A Voz do Brasil"?|Carlos Gomes|Heitor Villa-Lobos|Ernesto Nazareth|Francisco Mignone|A estreia foi em Milão, em 1870.
+e|Que líder comandou a tomada do Acre contra os bolivianos?|Plácido de Castro|Barão do Rio Branco|Marechal Rondon|Bento Gonçalves|O Barão negociou o tratado depois.
+e|Que estado se chamava território de Guaporé até 1956?|Rondônia|Roraima|Amapá|Acre|O nome novo homenageia o marechal Rondon.
+e|Quem foi a primeira mulher eleita para a Academia Brasileira de Letras?|Rachel de Queiroz|Lygia Fagundes Telles|Cecília Meireles|Clarice Lispector|A eleição foi em 1977.
+e|Qual rebelião aconteceu no Pará entre 1835 e 1840?|Cabanagem|Balaiada|Sabinada|Praieira|A Balaiada foi no Maranhão e a Sabinada, na Bahia.
+e|Em que ano as brasileiras ganharam o direito de votar em todo o país?|1932|1922|1946|1919|Ele veio com o Código Eleitoral de Getúlio Vargas.
+e|Que holandês governou Pernambuco no século 17 e modernizou o Recife?|Maurício de Nassau|Piet Hein|Frans Post|Willem Barents|Frans Post era pintor da comitiva dele.
+e|Que nome tinha a capital da Paraíba antes de virar João Pessoa, em 1930?|Parahyba|Filipeia do Norte|Desterro|Nova Lisboa|Desterro é o antigo nome de Florianópolis.

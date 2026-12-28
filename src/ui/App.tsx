@@ -14,6 +14,7 @@ import { GameDetail } from './screens/GameDetail';
 import { Home } from './screens/Home';
 import { Install } from './screens/Install';
 import { OwnContent } from './screens/OwnContent';
+import { OwnQuestions, QuestionEditor } from './screens/OwnQuestions';
 import { Players } from './screens/Players';
 import { Prepare } from './screens/Prepare';
 import { Records } from './screens/Records';
@@ -23,9 +24,10 @@ function View({ route }: { route: Route }) {
   switch (route.name) {
     case 'inicio': return <Home />;
     case 'jogadores': return <Players next={route.next} />;
-    case 'modo': return <GameDetail mode={route.mode} />;
+    case 'modo': return <GameDetail mode={route.mode} variant={route.variant} />;
     case 'preparar': return <Prepare mode={route.mode} />;
-    case 'proprios': return <OwnContent game={route.game} />;
+    case 'proprios': return route.game === 'sabendo' ? <OwnQuestions /> : <OwnContent game={route.game} />;
+    case 'pergunta': return <QuestionEditor id={route.id} />;
     case 'categorias': return <Categories />;
     case 'categoria': return <CategoryEditor id={route.id} />;
     case 'placar': return <Records />;

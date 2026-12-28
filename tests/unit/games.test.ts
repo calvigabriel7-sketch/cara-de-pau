@@ -21,7 +21,7 @@ import { seededRng } from '../../src/engine/rng';
 
 describe('coleção', () => {
   it('cada jogo está em uma família só, e nenhum ficou de fora', () => {
-    expect(FAMILIES.map((f) => f.id)).toEqual(['impostor', 'deducao', 'desafios', 'festa', 'amigos']);
+    expect(FAMILIES.map((f) => f.id)).toEqual(['impostor', 'saber', 'deducao', 'desafios', 'festa', 'amigos']);
     expect(new Set(PLAY_IDS).size).toBe(PLAY_IDS.length);
     expect([...PLAY_IDS].sort()).toEqual([...Object.keys(MODES), ...GAME_IDS].sort());
     for (const id of PLAY_IDS) expect(familyOf(id).games).toContain(id);

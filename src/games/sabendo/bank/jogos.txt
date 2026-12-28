@@ -1,0 +1,82 @@
+> jogos
+f|Qual é a profissão mais conhecida do Mario, da Nintendo?|Encanador|Bombeiro|Cozinheiro|Padeiro|O irmão dele se chama Luigi.
+f|Que animal azul e veloz é o símbolo da Sega?|Sonic|Crash|Tails|Pac-Man|Ele é um ouriço.
+f|Que jogo é feito de blocos, com criaturas verdes que explodem?|Minecraft|Fortnite|Roblox|Among Us|A criatura se chama Creeper.
+f|No xadrez, qual peça não pode ser perdida?|Rei|Rainha|Torre|Bispo|O xeque-mate encerra o jogo.
+f|Quantas cartas tem um baralho comum, sem os curingas?|52|48|54|40|São quatro naipes de 13 cartas.
+f|Que bolinha amarela come pontinhos e foge de fantasmas?|Pac-Man|Kirby|Tetris|Bomberman|O jogo é de 1980.
+f|Em qual jogo peças de quatro quadrados caem e formam linhas?|Tetris|Snake|Candy Crush|Dominó|Ele foi criado na União Soviética.
+f|Em "Among Us", o que o impostor precisa fazer?|Eliminar a tripulação|Construir a nave|Achar um tesouro|Correr mais rápido|Ele também pode sabotar a nave.
+f|Que empresa fabrica o PlayStation?|Sony|Microsoft|Nintendo|Sega|O Xbox é da Microsoft.
+f|No jogo da velha, quantas casas tem o tabuleiro?|9|6|12|16|São três linhas por três colunas.
+f|No bingo, o que cada jogador marca?|Os números sorteados|As cartas do parceiro|As casas que comprou|Os pontos do dado|Quem completa a cartela grita o nome do jogo.
+f|Que jogo de cartas tem blefe, manilha e o grito de "seis!"?|Truco|Buraco|Pife|Paciência|As regras mudam de uma região para outra.
+f|No Banco Imobiliário, o que os jogadores compram?|Imóveis|Carros|Animais|Cartas mágicas|A versão americana se chama Monopoly.
+f|No jogo da forca, o que se tenta descobrir?|Uma palavra|Um número|Um desenho|Uma pessoa|Cada letra errada completa o boneco.
+f|Que jogo da Nintendo tem o herói Link?|Zelda|Metroid|Kirby|Pokémon|Zelda é a princesa, e Link, o herói.
+f|Quantas peças cada jogador tem no início do xadrez?|16|12|8|20|Na dama são 12.
+f|O que é um RPG?|Jogo de interpretar personagens|Jogo de corrida de carros|Jogo de futebol de botão|Jogo de memória com cartas|A sigla vem do inglês role-playing game.
+f|Que jogo de cartas coloridas pede para gritar o nome quando sobra uma?|Uno|Dorminhoco|Pôquer|Mico|Quem esquece compra cartas.
+f|Qual jogo de futebol foi feito por muitos anos pela EA com nome de federação?|FIFA|PES|Winning Eleven|Brasfoot|A partir de 2023, ele virou EA Sports FC.
+f|Que jogo popular tem uma ilha e cem jogadores que caem de um ônibus voador?|Fortnite|Free Fire|Minecraft|Overwatch|Quem fica por último vence.
+f|No pôquer, o que é blefar?|Fingir ter cartas boas|Desistir|Embaralhar|Mostrar as cartas|É também o espírito do Cara de Pau.
+f|Quantas faces tem um dado comum?|6|8|4|12|As faces opostas somam sete.
+f|Que brincadeira usa um saquinho ou pedrinha e casas numeradas no chão?|Amarelinha|Queimada|Bolinha de gude|Pião|O fim do desenho costuma se chamar céu.
+f|Na disputa com as mãos, o que vence a tesoura?|Pedra|Papel|Outra tesoura|Nada|A tesoura corta o papel, e o papel embrulha a pedra.
+m|Que peça do xadrez anda em "L"?|Cavalo|Bispo|Torre|Peão|Ela é a única que pula outras peças.
+m|Que peça do xadrez só anda na diagonal?|Bispo|Torre|Cavalo|Rei|Cada jogador tem dois, um em cada cor.
+m|Quem criou o Tetris, em 1984?|Alexey Pajitnov|Shigeru Miyamoto|Hideo Kojima|Nolan Bushnell|Ele trabalhava em Moscou.
+m|Quem criou Mario e Zelda?|Shigeru Miyamoto|Hideo Kojima|Satoshi Tajiri|Yu Suzuki|Tajiri criou Pokémon.
+m|Em que jogo o Mario apareceu pela primeira vez?|Donkey Kong|Super Mario Bros.|Mario Kart|Dr. Mario|O jogo é de 1981.
+m|Em "Pokémon", quais são os três iniciais de Kanto?|Bulbasaur, Charmander e Squirtle|Pikachu, Eevee e Meowth|Chikorita, Cyndaquil e Totodile|Treecko, Torchic e Mudkip|Eles são dos tipos planta, fogo e água.
+m|Quantos Pokémon havia na primeira geração?|151|100|150|251|O de número 151 é o Mew.
+m|Qual série de jogos tem o personagem CJ?|GTA|Mafia|Need for Speed|Saints Row|Ele é de "San Andreas", de 2004.
+m|Que jogo tem o personagem Kratos?|God of War|Devil May Cry|Dark Souls|Assassin's Creed|Ele começou na mitologia grega e foi para a nórdica.
+m|Qual jogo de luta tem Ryu, Ken e Blanka?|Street Fighter|Mortal Kombat|Tekken|The King of Fighters|Blanka é o lutador brasileiro.
+m|Qual jogo de luta tem o golpe final chamado "Fatality"?|Mortal Kombat|Street Fighter|Tekken|Soulcalibur|Sub-Zero e Scorpion são dois lutadores famosos.
+m|Quem é a arqueóloga de "Tomb Raider"?|Lara Croft|Jill Valentine|Samus Aran|Bayonetta|O primeiro jogo é de 1996.
+m|Que jogo de tabuleiro tem o objetivo de conquistar territórios no mapa?|War|Detetive|Ludo|Imagem & Ação|Cada jogador recebe um objetivo secreto.
+m|No jogo Detetive, o que é preciso descobrir?|Quem, com que arma e onde|O tesouro e o mapa|A senha do cofre|O nome do espião|A versão inglesa se chama Cluedo.
+m|No truco paulista, qual naipe forma a manilha mais forte, o "zap"?|Paus|Copas|Espadas|Ouros|A ordem é paus, copas, espadas e ouros.
+m|Que sequência vale mais no pôquer?|Royal flush|Full house|Quadra|Straight|Ela vai do dez ao ás, do mesmo naipe.
+m|Qual foi o videogame portátil lançado pela Nintendo em 1989?|Game Boy|Game Gear|PSP|Nintendo DS|Ele vinha com o Tetris em vários países.
+m|Que empresa criou o jogo "League of Legends"?|Riot Games|Blizzard|Valve|Epic Games|A Valve fez "Dota 2".
+m|Que simulador de vida foi criado por Will Wright em 2000?|The Sims|SimCity|Stardew Valley|Animal Crossing|SimCity, também dele, é de 1989.
+m|Como se chama o cogumelo que faz o Mario crescer?|Super Mushroom|1-Up|Fire Flower|Toad|O verde, 1-Up, dá uma vida.
+m|Que série da Ubisoft mostra a briga entre Assassinos e Templários?|Assassin's Creed|Far Cry|Prince of Persia|Watch Dogs|O primeiro jogo se passa nas Cruzadas.
+m|Em qual jogo se procura o personagem de camisa listrada no meio da multidão?|Onde Está Wally?|Detetive|Lince|Cara a Cara|Ele nasceu em uma série de livros ingleses.
+m|Quantos pontos vale acertar o centro do alvo no dardo, o "bull's eye"?|50|100|25|60|A maior pontuação de um dardo é 60, no triplo do 20.
+m|Na sinuca brasileira, qual bola vale mais pontos?|Preta|Rosa|Azul|Vermelha|A preta vale sete.
+m|Que jogo pós-apocalíptico tem Joel e Ellie?|The Last of Us|Resident Evil|Days Gone|Fallout|A história virou série em 2023.
+m|Qual jogo de cartas digital é da Blizzard, inspirado em Warcraft?|Hearthstone|Gwent|Magic Arena|Legends of Runeterra|Gwent nasceu dentro de "The Witcher 3".
+d|Que jogo de 1972 tornou a Atari famosa?|Pong|Space Invaders|Asteroids|Breakout|Ele imitava o tênis de mesa.
+d|Que jogo é ligado à crise dos videogames de 1983 e foi enterrado no deserto?|E.T.|Pitfall!|Adventure|Enduro|Cartuchos foram desenterrados em 2014, no Novo México.
+d|Em "Zelda", como se chama o reino?|Hyrule|Azeroth|Tamriel|Midgar|Tamriel é de "The Elder Scrolls".
+d|Que jogo tem o personagem Cloud Strife?|Final Fantasy VII|Chrono Trigger|Kingdom Hearts II|Dragon Quest VIII|A espada enorme dele é famosa.
+d|Que jogo ensinou muita gente a usar a sequência cima, cima, baixo, baixo, esquerda, direita?|Contra|Mega Man|Castlevania|Metroid|Ela é chamada de código Konami.
+d|Quem é a caçadora de recompensas de "Metroid"?|Samus Aran|Zelda|Chun-Li|Claire Redfield|Muita gente achava que era um homem de armadura.
+d|Que empresa japonesa fez "Resident Evil" e "Mega Man"?|Capcom|Konami|Namco|Square|A Konami fez "Metal Gear".
+d|Quem criou a série "Metal Gear"?|Hideo Kojima|Shinji Mikami|Hidetaka Miyazaki|Fumito Ueda|Miyazaki criou "Dark Souls".
+d|Quantas peças tem um conjunto completo de xadrez?|32|24|30|36|São 16 brancas e 16 pretas.
+d|O que é o "roque" no xadrez?|Mover rei e torre na mesma jogada|Trocar o peão por rainha|Capturar de passagem|Empatar|A troca do peão se chama promoção.
+d|Qual jogo de tabuleiro alemão tem ovelhas, trigo e tijolo para trocar?|Catan|Carcassonne|Ticket to Ride|Azul|Ele foi criado por Klaus Teuber em 1995.
+d|Que jogo asiático usa pedras pretas e brancas em um tabuleiro de 19 por 19?|Go|Shogi|Mahjong|Gomoku chinês|Ele nasceu na China há mais de 2 mil anos.
+d|Que RPG de mesa lançado em 1974 criou o gênero?|Dungeons & Dragons|Vampiro: A Máscara|GURPS|Tormenta|Tormenta é um cenário brasileiro.
+d|Que matemático criou o jogo de cartas "Magic: The Gathering"?|Richard Garfield|Gary Gygax|Steve Jackson|Reiner Knizia|O jogo é de 1993.
+d|Em que jogo aparece a frase "The cake is a lie"?|Portal|Half-Life|BioShock|Doom|A inteligência artificial se chama GLaDOS.
+d|Que jogo brasileiro de futebol gerenciava times com telas de texto e virou febre nos anos 2000?|Brasfoot|Elifoot|Bomba Patch|Football Manager|O Elifoot veio antes e é português.
+d|Qual jogo indie tem um cavaleiro-inseto no reino de Hallownest?|Hollow Knight|Cuphead|Celeste|Ori|Ele foi feito por um pequeno estúdio australiano.
+d|Que console da Nintendo tinha controle com sensor de movimento, lançado em 2006?|Wii|GameCube|Nintendo 64|Wii U|"Wii Sports" vinha com ele em muitos países.
+d|No buraco, quantas cartas formam uma canastra?|7|5|6|10|Sem curinga, ela é chamada de limpa.
+d|Qual é a soma das faces opostas de um dado tradicional?|7|6|8|9|Um fica oposto ao seis, por exemplo.
+e|Em qual jogo surgiu o termo "easter egg", com o nome do programador escondido?|Adventure|Zork|Pong|Rogue|O programador era Warren Robinett, da Atari.
+e|Que jogo de 1980 deu nome a um gênero com mapas sorteados e morte permanente?|Rogue|Ultima|Wizardry|Zork|Por isso o termo "roguelike".
+e|Qual é considerado o primeiro videogame doméstico vendido, em 1972?|Magnavox Odyssey|Atari 2600|ColecoVision|Fairchild Channel F|Ralph Baer foi o inventor.
+e|Em xadrez, como se chama a abertura 1.e4 c5?|Defesa Siciliana|Defesa Francesa|Ruy López|Gambito da Rainha|A Francesa responde com e6.
+e|Quem foi o campeão mundial de xadrez que venceu Boris Spassky em 1972?|Bobby Fischer|Anatoly Karpov|Mikhail Tal|Tigran Petrosian|O duelo foi em Reykjavik, na Islândia.
+e|Como Mario era chamado em "Donkey Kong", de 1981?|Jumpman|Plumber Joe|Mr. Mustache|Captain M|Ele era carpinteiro e só virou Mario depois.|fonte
+e|Que criatura de "Final Fantasy" é uma ave amarela de montaria?|Chocobo|Moogle|Cactuar|Tonberry|O moogle é o bichinho branco com pompom.
+e|Que mulher patenteou, em 1904, o jogo que inspirou o Monopoly?|Elizabeth Magie|Mary Pilon|Eleanor Abbott|Marjorie Bean|O jogo dela criticava os donos de terras.
+e|Que estúdio polonês fez "The Witcher 3"?|CD Projekt Red|Larian|Techland|11 bit studios|A série é baseada nos livros de Andrzej Sapkowski.
+e|Quantas cartas diferentes há em um baralho de tarô tradicional?|78|52|72|64|São 22 arcanos maiores e 56 menores.
+e|Que jogo de tabuleiro real, com 4.600 anos, foi achado em um cemitério sumério?|Jogo Real de Ur|Senet|Mancala|Gamão|O senet é do Egito Antigo.

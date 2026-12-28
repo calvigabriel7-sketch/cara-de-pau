@@ -8,7 +8,7 @@ import type { PlayId } from '../../games/types';
 import { askInstall, isIos, usePwa } from '../../pwa/pwa';
 import { useNav } from '../../store/nav';
 import { useRoster } from '../../store/roster';
-import { useSettings } from '../../store/settings';
+import { nowPlaying, useSettings } from '../../store/settings';
 import { clearTable, startPlay, useOpenTable } from '../../store/table';
 import { Liar } from '../art/Liar';
 import { PlayArt, Seal } from '../art/PlayArt';
@@ -22,12 +22,13 @@ export function Home() {
   const { go } = useNav();
   const open = useOpenTable();
   const players = useRoster((s) => s.players.length);
-  const { lastMode, theme, set, favorites, recentModes } = useSettings();
+  const { lastMode, theme, set, favorites, recentModes, perMode } = useSettings();
   const { installed, installPrompt } = usePwa();
   const [nose, setNose] = useState(0.55);
   const [ask, setAsk] = useState(false);
   const canInstall = !installed && (installPrompt !== null || isIos() || import.meta.env.DEV);
-  const last = lastMode && players >= listing(lastMode).min && players <= listing(lastMode).max ? lastMode : null;
+  const ready = lastMode && nowPlaying(lastMode, perMode);
+  const last = ready && players >= ready.min && players <= ready.max ? ready : null;
   const mine = useMemo(() => {
     const recent = recentModes.filter((m) => !favorites.includes(m));
     return [...(favorites.length ? [{ id: 'fav', name: 'Favoritos', games: favorites }] : []), ...(recent.length > 1 ? [{ id: 'rec', name: 'Jogados há pouco', games: recent }] : [])];
@@ -36,7 +37,7 @@ export function Home() {
   const view = (id: PlayId) => (sfx.page(), go({ name: 'modo', mode: id }));
   const quick = async () => {
     try {
-      const route = await startPlay(last!);
+      const route = await startPlay(last!.id);
       sfx.start();
       go(route);
     } catch (e) {
@@ -82,9 +83,9 @@ export function Home() {
             </div>
           )}
           {last && (
-            <button type="button" className={`again p-${listing(last).paper}`} aria-label={`Partida rápida: ${listing(last).name}, ${players} pessoas`} onClick={() => (open ? setAsk(true) : void quick())}>
-              <PlayArt id={last} />
-              <span><small>Partida rápida</small><b>{listing(last).name}</b><small>{players} pessoas, mesmas regras</small></span>
+            <button type="button" className={`again p-${last.paper}`} aria-label={`Partida rápida: ${last.name}, ${players} pessoas`} onClick={() => (open ? setAsk(true) : void quick())}>
+              <PlayArt id={last.id} />
+              <span><small>Partida rápida</small><b>{last.name}</b><small>{players} pessoas, mesmas regras</small></span>
               <Icon name="tocar" />
             </button>
           )}

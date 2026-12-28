@@ -100,6 +100,11 @@ export const sfx = {
   /** Acertou e próximo, para quem joga com o celular na testa: um sobe, o outro desce. */
   hit: () => { bell(784, 0, 0.26); bell(1175, 0.09, 0.26); },
   next: () => { wood(520, 0, 0.32); wood(340, 0.09, 0.32); },
+  /** Perguntas: escolheu, acertou, errou, e o prêmio das jogadas grandes. */
+  lock: () => { wood(720, 0, 0.26); wood(1080, 0.05, 0.2); },
+  right: () => { bell(659, 0, 0.2); bell(988, 0.08, 0.24); },
+  wrong: () => { tone({ freq: 196, to: 139, dur: 0.26, gain: 0.26, type: 'sawtooth' }); wood(260, 0.02, 0.34); },
+  jackpot: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => bell(f, i * 0.07, 0.22)); [0, 0.14, 0.28, 0.35].forEach((t) => drum(t, 0.5)); },
   spin: () => wood(700 + Math.random() * 500, 0, 0.2),
   /** Alguém duvidou: pancada seca e metal. */
   doubt: () => {

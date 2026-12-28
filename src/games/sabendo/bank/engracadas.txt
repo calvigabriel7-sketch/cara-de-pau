@@ -1,0 +1,80 @@
+> engracadas
+f|O que é, o que é: quanto mais se tira, maior fica?|Buraco|Bolo|Dívida|Sono|Quem cava sabe.
+f|O que é, o que é: tem dentes, mas não morde?|Pente|Tubarão|Vovô|Cachorro|Garfo e serrote também entrariam na lista, mas não estavam aqui.
+f|O que é, o que é: cai em pé e corre deitado?|Chuva|Gato|Sorvete|Goleiro|Ela cai do céu e corre pelo chão.
+f|O que é, o que é: tem coroa, mas não é rei?|Abacaxi|Príncipe|Banana|Relógio|E ainda tem casca de armadura.
+f|O que é, o que é: tem asa, mas não voa?|Bule|Pombo|Avião|Morcego|A xícara é da mesma família.
+f|O que é, o que é: anda com os pés na cabeça?|Piolho|Palhaço|Chapéu|Meia|Coçou só de ler, né?
+f|O que é, o que é: quanto mais seca, mais molhada fica?|Toalha|Roupa no varal|Areia|Esponja de aço|Ela seca você e se molha.
+f|O que é, o que é: passa a vida na janela e, mesmo dentro de casa, está fora dela?|Botão|Gato|Vizinha|Cortina|A janela, no caso, é a casa do botão.
+f|Quem não tem cão caça com quê, no ditado mais conhecido?|Gato|Galinha|Vizinho|Papagaio|Há quem diga que o original era "caça como gato".
+f|Complete o ditado: "Água mole em pedra dura..."|Tanto bate até que fura|Faz lama com fartura|Vira sopa com verdura|Não faz mal a criatura|É sobre insistir até conseguir.
+f|Complete o ditado: "Em casa de ferreiro..."|O espeto é de pau|O martelo é de mau|Não falta prego|O almoço é cedo|Vale para o técnico com o computador quebrado.
+f|Complete o ditado: "Mais vale um pássaro na mão..."|Do que dois voando|Do que um na panela|Do que o ninho vazio|Do que gato miando|É um elogio ao garantido.
+f|Complete o ditado: "Cavalo dado..."|Não se olha os dentes|Não se monta|Vira burro|Dá trabalho|Pelos dentes dá para saber a idade do cavalo.
+f|Quantos meses do ano têm 28 dias?|Todos|1|2|Nenhum|A pegadinha: todos têm pelo menos 28.
+f|Se um avião cai na fronteira de dois países, onde se enterram os sobreviventes?|Em lugar nenhum|No país da empresa|No meio|No país mais perto|Sobrevivente não se enterra.
+f|O que pesa mais: um quilo de pena ou um quilo de chumbo?|Nenhum, pesam igual|O chumbo|A pena|Depende da pena|Já carregar a pena dá mais trabalho.
+f|Qual é a cor do cavalo branco de Napoleão?|Branca|Preta|Marrom|Cinza|A resposta estava na pergunta.
+f|O pai de Maria tem cinco filhas: Lalá, Lelé, Lili, Loló e...?|Maria|Lulu|Lala|Lili de novo|A quinta filha estava no começo da frase.
+f|Em uma corrida, você passa quem está em segundo. Em que lugar você fica?|Segundo|Primeiro|Terceiro|Último|Você só tomou o lugar dele.
+f|O que o tomate foi fazer no banco?|Tirar extrato|Pedir um molho|Abrir conta|Comprar salada|Extrato de tomate. Desculpa.
+f|Na piada, quando é o fim da picada?|Quando o mosquito vai embora|Quando a pomada acaba|Quando a mão acerta o tapa|Quando a coceira passa|A piada é velha, mas o mosquito é novo.
+f|O que o pato falou para a pata?|Vem quá|Vem cá|Bom dia|Quem é você?|Quá, quá, quá.
+f|Por que o livro de matemática estava triste?|Tinha muitos problemas|Perdeu a capa|Foi reprovado|Ficou sem páginas|Alguém devia abraçar esse livro.
+f|O que é um pontinho amarelo no céu?|Yellowcóptero|Um pintinho perdido|O Sol de férias|Um milho voador|Piada de pontinho não tem defesa.
+m|Quantos animais de cada espécie Moisés levou na arca?|Nenhum|2|1|7|Quem fez a arca foi Noé.
+m|Um fazendeiro tem 17 ovelhas. Todas morrem, menos 9. Quantas sobram?|9|8|0|17|Menos nove quer dizer que nove ficaram vivas.
+m|Um galo põe um ovo no telhado. Para que lado o ovo rola?|Para nenhum|Para a direita|Para a esquerda|Para baixo|Galo não bota ovo.
+m|Quantas vezes dá para tirar 10 de 100?|Uma|10|9|100|Depois da primeira vez, já é 90.
+m|O que sempre vem, mas nunca chega?|Amanhã|O ônibus|O Natal|A fatura|Quando chega, já virou hoje.
+m|O que é seu, mas os outros usam mais do que você?|Seu nome|Seu carregador|Sua senha|Seu travesseiro|O carregador é uma boa resposta, mas não é a certa.
+m|O que quebra quando a gente fala o nome dele?|Silêncio|Vidro|Recorde|Sigilo bancário|Psiu.
+m|O que tem pescoço, mas não tem cabeça?|Garrafa|Girafa|Cobra|Camisa sem gola|O gargalo é o pescoço dela.
+m|O que sobe, mas nunca desce?|Idade|Elevador|Balão|Preço da gasolina|O preço da gasolina quase ganhou.
+m|O que tem cidades sem casas, rios sem água e florestas sem árvores?|Mapa|Deserto|Sonho|Videogame quebrado|No papel cabe tudo.
+m|Um médico dá três comprimidos: um a cada meia hora. Quanto tempo duram?|Uma hora|Uma hora e meia|Meia hora|Três horas|O primeiro já é tomado na hora zero.
+m|Você entra em um quarto escuro com uma vela, um lampião e um fósforo. O que acende primeiro?|O fósforo|A vela|O lampião|A luz do celular|Sem ele, o resto fica no escuro.
+m|A mãe de João tem três filhos: Zezinho, Huguinho e...?|João|Luisinho|Juninho|Pedrinho|Se é a mãe do João, um deles é o João.
+m|Na piada, quais são os dois lados de um círculo?|O de dentro e o de fora|O direito e o esquerdo|O de cima e o de baixo|O A e o B|Na aula de geometria a conversa é outra.
+m|Qual destas palavras está sempre escrita errada nos dicionários?|Errada|Exceção|Paralelepípedo|Xícara|Porque ela é escrita assim: "errada".
+m|Que letra aparece uma vez em "minuto", duas em "momento" e nenhuma em "ano"?|M|N|O|T|Essa era para ler devagar.
+m|Segundo o ditado, quem ri por último...|Ri melhor|Não entendeu|Paga a conta|Ri sozinho|A versão da internet é "não entendeu a piada".
+m|Segundo o ditado, de médico e louco...|Todo mundo tem um pouco|Só o vizinho escapa|Basta um na família|Ninguém tira troco|Principalmente em grupo de família.
+m|Complete o ditado: "Quem com ferro fere..."|Com ferro será ferido|Vai para a delegacia|Paga o ferreiro|Fica enferrujado|É a versão antiga de "o mundo gira".
+m|Complete o ditado: "Filho de peixe..."|Peixinho é|Nada mal|Afoga não|Vira sushi|Vale para talento e para teimosia.
+m|O que significa "engolir sapo"?|Aguentar desaforo calado|Comer comida exótica|Ter dor de garganta|Mentir|Nenhum sapo foi ferido na criação dessa expressão.
+m|O que significa "pagar mico"?|Passar vergonha|Comprar um animal|Dever dinheiro|Dar gorjeta|A expressão vem de um jogo de cartas infantil.
+m|O que significa "fazer uma vaquinha"?|Juntar dinheiro em grupo|Criar gado|Imitar bicho|Faltar ao trabalho|Sempre tem um que esquece de pagar.
+m|O que significa "viajar na maionese"?|Falar coisa sem sentido|Fazer um lanche na estrada|Errar a receita|Ir à praia|Também se diz "viajar na batatinha".
+m|O que significa "chutar o balde"?|Desistir e largar tudo|Jogar bola|Limpar a casa|Morrer de rir|Em inglês, "kick the bucket" quer dizer morrer.
+m|O que significa "dar uma de joão sem braço"?|Fingir que não é com você|Pedir carona|Trabalhar demais|Dançar mal|O João, coitado, não tem culpa.
+m|O que significa "estar com a pulga atrás da orelha"?|Desconfiar|Ter alergia|Ouvir mal|Precisar de banho|É o clima oficial do Cara de Pau.
+m|Qual destas é a "cara" de quem mente sem vergonha, na expressão?|Cara de pau|Cara de paisagem|Cara de sono|Cara de poucos amigos|Você está segurando o aplicativo dele.
+m|Que prato brasileiro tem nome de roupa suja?|Roupa velha|Meia-calça|Pano de prato|Camisa polo|É a carne-seca desfiada com o que sobrou.
+m|Que doce brasileiro tem nome de "beijo pequeno"?|Beijinho|Suspiro|Bem-casado|Olho de sogra|Suspiro também parece romântico.
+m|Que doce tem nome de parte do corpo da mãe do marido?|Olho de sogra|Pé de moleque|Baba de moça|Orelha de gato|Ele leva ameixa e coco.
+d|Que cidade paulista ficou famosa pelo exagero no tamanho das coisas?|Itu|Bauru|Limeira|Franca|Ela tem até um orelhão gigante.
+d|Que comediante popularizou o exagero de Itu na TV?|Simplício|Mussum|Costinha|Ronald Golias|O personagem aparecia em "A Praça da Alegria".|fonte
+d|Que país tem uma cidade chamada "Å", com uma letra só?|Noruega|Portugal|Japão|Peru|O nome quer dizer riacho.
+d|Que prêmio homenageia pesquisas que "fazem rir e depois pensar"?|Ig Nobel|Framboesa de Ouro|Prêmio Darwin|Prêmio Pinóquio|A cerimônia acontece todos os anos desde 1991.
+d|Que prêmio "celebra" os piores filmes do ano?|Framboesa de Ouro|Ig Nobel|Troféu Abacaxi|Limão de Prata|Sandra Bullock foi buscar o dela em pessoa.
+d|O que cientistas usaram para fazer um sapo flutuar, em 1997?|Um campo magnético forte|Um secador|Um jato de hélio|Ultrassom de dentista|Eles ganharam o Ig Nobel, e um deles, depois, o Nobel.
+d|Que animal foi "candidato" a vereador em São Paulo e recebeu cerca de 100 mil votos em 1959?|O rinoceronte Cacareco|O macaco Tião|O bode Ioiô|O elefante Bimbo|O voto de protesto virou notícia no mundo.|fonte
+d|Que macaco do zoológico do Rio recebeu centenas de milhares de votos para prefeito, em 1988?|Tião|Simão|Cacareco|Chico|Ele tinha fama de mal-humorado.|fonte
+d|Que competição existe de verdade na Finlândia?|Corrida carregando a esposa|Corrida de sofás|Luta de travesseiro no gelo|Maratona de costas|O prêmio tradicional é o peso dela em cerveja.
+d|Em Cooper's Hill, na Inglaterra, as pessoas correm morro abaixo atrás de quê?|Um queijo|Um porco|Um barril|Um chapéu|Quase sempre alguém sai mancando.
+d|Contra que ave o exército da Austrália fez uma "guerra" em 1932, e perdeu?|Emu|Pombo|Avestruz|Cacatua|Soldados com metralhadoras não deram conta.
+d|Em que cidade espanhola acontece a guerra de tomates?|Buñol|Pamplona|Sevilha|Toledo|A Tomatina é na última quarta-feira de agosto.
+d|Como se chama o hábito de falar dormindo?|Sonilóquio|Bruxismo|Narcolepsia|Apneia|Bruxismo é ranger os dentes.
+d|Como se chama o medo de palhaços?|Coulrofobia|Clinofobia|Cinofobia|Coimetrofobia|Cinofobia é medo de cachorros.
+d|O que é uma "flatulência", em português bem claro?|Pum|Arroto|Espirro|Soluço|Todo mundo solta, só um admite.
+d|Que nome científico tem o arroto?|Eructação|Deglutição|Singulto|Esternutação|Singulto é soluço e esternutação, espirro.
+e|Que artista francês do século 19 fazia shows soltando pum?|Le Pétomane|Aristide Bruant|Marcel Marceau|Jacques Tati|Joseph Pujol lotava o Moulin Rouge.
+e|Dull, na Escócia, fez parceria com que cidade americana, por causa do nome?|Boring|Funny|Lazy|Happy|Dull e Boring querem dizer "chato".
+e|Que imperador romano, segundo a história, quis dar um cargo ao próprio cavalo?|Calígula|Nero|Trajano|Cláudio|O cavalo se chamava Incitatus.
+e|Que personagem de Monteiro Lobato é um sabugo de milho?|Visconde de Sabugosa|Marquês de Rabicó|Tio Barnabé|Quindim|Rabicó é o porco, e Quindim, o rinoceronte.
+e|Que país mede a "Felicidade Interna Bruta"?|Butão|Nepal|Islândia|Costa Rica|A ideia é dos anos 1970.
+e|Quanto tempo dura, em média, a gravidez de uma elefanta?|Cerca de 22 meses|9 meses|12 meses|3 anos|É a mais longa entre os mamíferos. Haja paciência.
+e|Que nome tem o ato de adiar o alarme várias vezes, em inglês?|Snooze|Hangover|Jet lag|Brunch|Só mais cinco minutinhos.
+e|Que físico famoso aparece mostrando a língua em uma foto de 1951?|Albert Einstein|Niels Bohr|Richard Feynman|Max Planck|Era aniversário dele, e os fotógrafos não paravam.

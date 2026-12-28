@@ -1,0 +1,84 @@
+> biologia
+f|Qual órgão bombeia o sangue pelo corpo?|Coração|Pulmão|Fígado|Rim|Ele bate cerca de 100 mil vezes por dia.
+f|Com qual órgão respiramos?|Pulmões|Rins|Estômago|Intestino|Neles o oxigênio passa para o sangue.
+f|Que parte da planta fica embaixo da terra e absorve água?|Raiz|Folha|Flor|Fruto|A cenoura é uma raiz que a gente come.
+f|Quantos dentes tem um adulto com a boca completa?|32|28|24|36|Essa conta inclui os quatro sisos.
+f|Que líquido vermelho corre nas veias e artérias?|Sangue|Linfa|Suor|Saliva|A cor vem da hemoglobina.
+f|Qual é o maior órgão do corpo humano?|Pele|Fígado|Cérebro|Pulmão|Ela protege e ajuda a controlar a temperatura.
+f|Qual destes seres vivos faz fotossíntese?|Árvore|Cachorro|Cogumelo|Minhoca|O cogumelo é um fungo e não faz.
+f|Que órgão usamos para pensar?|Cérebro|Coração|Fígado|Baço|Ele gasta cerca de 20% da energia do corpo.
+f|Como se chama o conjunto de ossos do corpo?|Esqueleto|Músculo|Tendão|Cartilagem|Um adulto tem 206 ossos.
+f|De que as plantas precisam para fazer fotossíntese?|Luz, água e gás carbônico|Sal, açúcar e vento|Terra, fogo e oxigênio|Calor, sombra e sal|O resultado é glicose e oxigênio.
+f|Qual dos cinco sentidos está ligado à língua?|Paladar|Visão|Audição|Tato|O olfato ajuda muito a sentir o sabor.
+f|Onde fica guardado o bebê durante a gravidez?|Útero|Estômago|Bexiga|Rim|A gestação dura cerca de 40 semanas.
+f|Que vitamina o corpo produz com a ajuda do sol?|D|C|A|K|Ela ajuda a fixar o cálcio nos ossos.
+f|Como se chama a parte colorida do olho?|Íris|Pupila|Retina|Córnea|A pupila é o círculo preto do meio.
+f|Os humanos são de qual grupo de animais?|Mamíferos|Répteis|Aves|Anfíbios|Mamíferos alimentam os filhotes com leite.
+f|Qual fruta é famosa por ter vitamina C?|Laranja|Banana|Abacate|Coco|A acerola tem ainda mais.
+f|O que a abelha leva de uma flor para outra?|Pólen|Terra|Folhas|Raízes|Assim ela ajuda na reprodução das plantas.
+f|O que nasce de dentro de um casulo de lagarta?|Borboleta ou mariposa|Aranha|Abelha|Besouro|Essa mudança se chama metamorfose.
+f|Como se chama a dobra do meio do braço?|Cotovelo|Joelho|Tornozelo|Punho|É a articulação entre o braço e o antebraço.
+f|Qual destes é um osso da perna?|Fêmur|Úmero|Costela|Clavícula|Ele é o osso mais longo do corpo.
+f|Animais que comem só plantas são chamados de quê?|Herbívoros|Carnívoros|Onívoros|Insetívoros|Onívoros comem de tudo.
+f|Qual tipo de ser vivo é o cogumelo?|Fungo|Planta|Animal|Bactéria|Os fungos têm um reino só deles.
+f|Quantos rins tem a maioria das pessoas?|2|1|3|4|Dá para viver com um só.
+m|O que o DNA guarda?|As informações genéticas|A energia do corpo|O oxigênio|A água das células|Ele tem formato de dupla hélice.
+m|Qual órgão produz a insulina?|Pâncreas|Fígado|Rim|Baço|Ela controla o açúcar no sangue.
+m|Qual é a menor unidade viva de um ser?|Célula|Átomo|Órgão|Tecido|Há seres com uma célula só.
+m|Que células do sangue transportam oxigênio?|Glóbulos vermelhos|Glóbulos brancos|Plaquetas|Neurônios|Também são chamadas de hemácias.
+m|Que células defendem o corpo contra infecções?|Glóbulos brancos|Glóbulos vermelhos|Plaquetas|Células da pele|As plaquetas ajudam na coagulação.
+m|Quantos cromossomos tem uma célula humana comum?|46|23|48|44|São 23 pares.
+m|Qual órgão filtra o sangue e produz a urina?|Rim|Fígado|Bexiga|Pâncreas|A bexiga só armazena.
+m|Quem é conhecido como pai da genética, por estudar ervilhas?|Gregor Mendel|Charles Darwin|Louis Pasteur|Carl Lineu|Ele era um monge do século 19.
+m|Que pigmento dá a cor verde às plantas?|Clorofila|Caroteno|Melanina|Hemoglobina|Melanina dá cor à pele e ao cabelo.
+m|Onde fica o menor osso do corpo humano?|No ouvido|No pé|Na mão|No nariz|Ele se chama estribo.
+m|Que grupo sanguíneo é chamado de doador universal?|O negativo|AB positivo|A positivo|B negativo|AB positivo é o receptor universal.
+m|Qual doença é causada pela falta de vitamina C?|Escorbuto|Raquitismo|Anemia falciforme|Beribéri|Ela era comum entre marinheiros.
+m|Que mosquito transmite a dengue?|Aedes aegypti|Anopheles|Culex|Barbeiro|O Anopheles transmite a malária.
+m|Que parte da célula produz a maior parte da energia?|Mitocôndria|Núcleo|Membrana|Ribossomo|Os ribossomos produzem proteínas.
+m|Como se chama a união do espermatozoide com o óvulo?|Fecundação|Gestação|Ovulação|Mutação|Ela forma a primeira célula do embrião.
+m|Qual destes animais é um anfíbio?|Sapo|Jacaré|Tartaruga|Lagarto|Os outros três são répteis.
+m|O que é a simbiose?|Convivência próxima entre espécies|Mudança de pele dos répteis|Divisão de uma célula em duas|Troca de penas das aves|O líquen é uma união de fungo com alga.
+m|Que parte do olho recebe a imagem, no fundo?|Retina|Córnea|Cristalino|Íris|Dela sai o nervo óptico.
+m|Que substância endurece as unhas e os cabelos?|Queratina|Colágeno|Cálcio|Insulina|O chifre do rinoceronte também é feito dela.
+m|Como se chama o hormônio ligado ao susto e à fuga?|Adrenalina|Melatonina|Insulina|Estrogênio|A melatonina ajuda a regular o sono.
+m|Qual destes alimentos é rico em proteína?|Ovo|Alface|Melancia|Óleo|Ele tem todos os aminoácidos essenciais.
+m|O que os antibióticos combatem?|Bactérias|Vírus|Fraturas|Alergias|Contra vírus da gripe, eles não funcionam.
+m|Que reino reúne os cogumelos, os mofos e as leveduras?|Fungi|Plantae|Animalia|Monera|A levedura faz o pão e a cerveja fermentarem.
+m|Como se chama o processo em que a célula se divide em duas iguais?|Mitose|Meiose|Osmose|Digestão|A meiose forma os gametas.
+m|Qual músculo ajuda a encher os pulmões de ar?|Diafragma|Bíceps|Trapézio|Panturrilha|O soluço é um espasmo dele.
+m|O que a vacina faz?|Treina o corpo para se defender|Cura fraturas|Alimenta as células|Mata bactérias na hora|A primeira foi contra a varíola.
+m|Que líquido do estômago ajuda a digerir a comida?|Suco gástrico|Bile|Saliva|Linfa|Ele contém ácido clorídrico.
+m|Qual órgão produz a bile?|Fígado|Vesícula|Estômago|Intestino|A vesícula só guarda a bile.
+d|Quais são as quatro bases do DNA?|Adenina, timina, citosina e guanina|Adenina, uracila, citosina e guanina|Glicose, lipídio, sal e água|Alfa, beta, gama e delta|A uracila aparece no RNA no lugar da timina.
+d|Quem publicou o modelo da dupla hélice do DNA em 1953?|Watson e Crick|Mendel e Darwin|Pasteur e Koch|Banting e Best|O trabalho de Rosalind Franklin foi essencial.
+d|Qual artéria leva o sangue do coração para o corpo?|Aorta|Pulmonar|Carótida|Femoral|É a maior artéria do corpo.
+d|Quantas cavidades tem o coração humano?|4|2|3|6|São dois átrios e dois ventrículos.
+d|Que glândula é chamada de "mestra" por controlar outras?|Hipófise|Tireoide|Suprarrenal|Timo|Ela fica na base do cérebro.
+d|Que cientista criou o sistema de dar dois nomes às espécies?|Carl Lineu|Aristóteles|Ernst Haeckel|Georges Cuvier|É dele o nome Homo sapiens.
+d|Qual vitamina é essencial para a coagulação do sangue?|K|B12|C|E|Ela aparece em folhas verde-escuras.
+d|O que é um animal ovíparo?|O que nasce de ovos postos fora do corpo|O que come ovos|O que dorme no inverno|O que tem pelos|Aves e a maioria das serpentes são assim.
+d|Qual destes é um mamífero que bota ovos?|Ornitorrinco|Canguru|Coala|Gambá|A equidna também bota.
+d|Como se chama a parte do cérebro ligada ao equilíbrio?|Cerebelo|Hipotálamo|Bulbo|Hipocampo|Ele fica atrás e embaixo.
+d|Qual é o nome da ligação entre dois neurônios?|Sinapse|Axônio|Dendrito|Mielina|O sinal passa com a ajuda dos neurotransmissores.
+d|Que doença o protozoário Plasmodium causa?|Malária|Dengue|Tuberculose|Lepra|Ela é transmitida pelo mosquito Anopheles.
+d|O que é a hemofilia?|Dificuldade de coagulação do sangue|Falta de ferro|Excesso de açúcar|Inflamação do fígado|Ela é mais comum em homens.
+d|Como se chama a perda das folhas em certa época do ano?|Caducidade|Germinação|Polinização|Transpiração|Árvores assim são chamadas de caducifólias.
+d|Quantas vértebras tem o pescoço da girafa?|7|14|21|10|É o mesmo número dos humanos.
+d|Qual proteína carrega o oxigênio no sangue?|Hemoglobina|Queratina|Colágeno|Miosina|Ela tem ferro na composição.
+d|Que nome se dá ao ser vivo que produz o próprio alimento?|Autótrofo|Heterótrofo|Decompositor|Parasita|As plantas são o melhor exemplo.
+d|Que tipo de célula não tem núcleo organizado?|Procarionte|Eucarionte|Neurônio|Animal|As bactérias são procariontes.
+d|O que estuda a micologia?|Fungos|Peixes|Aves|Músculos|Ictiologia estuda os peixes.
+d|Em que parte do corpo fica o músculo gastrocnêmio?|Panturrilha|Braço|Costas|Barriga|É a popular batata da perna.
+d|Que cor de olho é a mais comum no mundo?|Castanha|Azul|Verde|Cinza|A cor depende da quantidade de melanina.
+e|Como se chama a morte programada das células?|Apoptose|Necrose|Mitose|Fagocitose|A necrose é a morte por dano.
+e|Que organela tem DNA próprio nas células animais?|Mitocôndria|Lisossomo|Complexo de Golgi|Centríolo|Ela é herdada principalmente da mãe.
+e|Qual é o nome científico da mosca-das-frutas usada em laboratórios?|Drosophila melanogaster|Musca domestica|Apis mellifera|Bombyx mori|Bombyx mori é o bicho-da-seda.
+e|Que molécula é chamada de "moeda energética" da célula?|ATP|RNA|NaCl|DNA|A sigla vem de trifosfato de adenosina.
+e|Qual par de cromossomos aparece triplicado na síndrome de Down?|21|18|13|23|Por isso ela também é chamada de trissomia do 21.
+e|Que enzima da saliva começa a digerir o amido?|Amilase|Pepsina|Lipase|Tripsina|A pepsina age no estômago.
+e|Que ossos formam o ouvido médio?|Martelo, bigorna e estribo|Rádio, ulna e úmero|Tíbia, fíbula e patela|Atlas, áxis e sacro|São os menores do corpo.
+e|Que tecido das plantas leva água e sais da raiz para as folhas?|Xilema|Floema|Câmbio|Epiderme|O floema distribui a seiva com açúcares.
+e|O que é a partenogênese?|Reprodução sem fecundação|Divisão do trabalho|Troca de casca|Nascimento de gêmeos|Os zangões nascem de ovos não fecundados.
+e|Como se chama a primeira vértebra do pescoço?|Atlas|Áxis|Sacro|Cóccix|O nome vem do titã que sustentava o céu.
+e|Que cientista fez a experiência do frasco de pescoço de cisne?|Louis Pasteur|Francesco Redi|John Needham|Robert Hooke|Ela derrubou a ideia de geração espontânea.

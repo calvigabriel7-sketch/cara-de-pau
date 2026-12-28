@@ -1,0 +1,83 @@
+> artistas
+f|Quem pintou a "Mona Lisa"?|Leonardo da Vinci|Michelangelo|Pablo Picasso|Van Gogh|O quadro fica no Museu do Louvre.
+f|Que pintor cortou a própria orelha e pintou "A Noite Estrelada"?|Vincent van Gogh|Claude Monet|Salvador Dalí|Paul Cézanne|Ele vendeu pouquíssimos quadros em vida.
+f|Qual pintora mexicana fez muitos autorretratos, com flores no cabelo?|Frida Kahlo|Tarsila do Amaral|Georgia O'Keeffe|Remedios Varo|Ela era casada com Diego Rivera.
+f|Que pintor espanhol fez os relógios derretidos?|Salvador Dalí|Pablo Picasso|Joan Miró|Diego Velázquez|O quadro se chama "A Persistência da Memória".
+f|Quem fez a escultura "Davi", de mármore?|Michelangelo|Leonardo da Vinci|Auguste Rodin|Donatello|Ela tem mais de cinco metros de altura.
+f|Que artista faz grafites secretos e ninguém sabe ao certo quem é?|Banksy|Kobra|Os Gêmeos|Basquiat|Ele é ligado à cidade de Bristol.
+f|Quem escreveu "Romeu e Julieta"?|William Shakespeare|Charles Dickens|Oscar Wilde|Victor Hugo|A história se passa em Verona.
+f|Quem escreveu "O Pequeno Príncipe"?|Antoine de Saint-Exupéry|Júlio Verne|Lewis Carroll|Hans Christian Andersen|O autor também era aviador.
+f|Que palhaço do cinema mudo usava chapéu-coco, bigode e bengala?|Charlie Chaplin|Buster Keaton|Oscarito|Stan Laurel|O personagem é conhecido como Carlitos.
+f|Quem escreveu o "Sítio do Picapau Amarelo"?|Monteiro Lobato|Ziraldo|Ruth Rocha|Cecília Meireles|O primeiro livro da turma é de 1920.
+f|Quem criou "O Menino Maluquinho"?|Ziraldo|Mauricio de Sousa|Monteiro Lobato|Laerte|Ele tinha uma panela na cabeça.
+f|Que pintor espanhol é um dos criadores do cubismo?|Pablo Picasso|Salvador Dalí|Francisco Goya|El Greco|"Guernica" é uma das obras dele.
+f|Que artista pop pintou latas de sopa Campbell's?|Andy Warhol|Roy Lichtenstein|Jackson Pollock|Keith Haring|Ele também fez retratos de Marilyn Monroe.
+f|Qual destes é um material usado por escultores?|Argila|Aquarela|Nanquim|Giz de cera|Mármore, madeira e bronze também são.
+f|Quem escreveu "Alice no País das Maravilhas"?|Lewis Carroll|J. M. Barrie|C. S. Lewis|Roald Dahl|Barrie escreveu "Peter Pan".
+f|Quem é a autora de "Harry Potter"?|J. K. Rowling|Agatha Christie|Suzanne Collins|Stephenie Meyer|O primeiro livro saiu em 1997.
+f|Que escritora inglesa criou o detetive Hercule Poirot?|Agatha Christie|Jane Austen|Virginia Woolf|Mary Shelley|Ela também criou Miss Marple.
+f|Quem criou o detetive Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|Ian Fleming|Fleming criou James Bond.
+f|Que cores são as primárias na pintura escolar?|Vermelho, amarelo e azul|Verde, roxo e laranja|Preto, branco e cinza|Rosa, bege e marrom|As outras cores nascem das misturas.
+f|Como se chama a arte de dobrar papel?|Origami|Ikebana|Mosaico|Colagem|A palavra é japonesa.
+f|Qual escritor brasileiro criou a personagem Gabriela, "cravo e canela"?|Jorge Amado|José de Alencar|Machado de Assis|Carlos Drummond|A história se passa em Ilhéus.
+f|Que artista brasileira de chapéu de frutas brilhou em Hollywood?|Carmen Miranda|Dercy Gonçalves|Tônia Carrero|Emilinha Borba|Ela nasceu em Portugal e veio bebê para o Brasil.
+f|Como se chama quem dança balé?|Bailarino|Maestro|Cenógrafo|Escultor|O maestro rege a orquestra.
+m|Quem pintou "O Grito"?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee|Munch era norueguês.
+m|Quem pintou "O Beijo", cheio de dourado?|Gustav Klimt|Edvard Munch|Henri Matisse|Marc Chagall|O quadro está em Viena.
+m|Quem pintou "Guernica"?|Pablo Picasso|Salvador Dalí|Francisco Goya|Joan Miró|O quadro denuncia o bombardeio de uma cidade basca.
+m|Quem pintou "Moça com Brinco de Pérola"?|Johannes Vermeer|Rembrandt|Rubens|Jan van Eyck|O quadro fica em Haia, na Holanda.
+m|Quem pintou "Os Retirantes" e os painéis "Guerra e Paz"?|Candido Portinari|Di Cavalcanti|Lasar Segall|Alfredo Volpi|"Guerra e Paz" fica na sede da ONU.
+m|Quem pintou várias telas de lagoas com ninfeias?|Claude Monet|Édouard Manet|Edgar Degas|Paul Gauguin|Ele cultivava o jardim em Giverny.
+m|Quem fez a escultura "O Pensador"?|Auguste Rodin|Camille Claudel|Constantin Brancusi|Alberto Giacometti|Ela fazia parte da "Porta do Inferno".
+m|Que dupla de irmãos brasileiros grafita personagens amarelos?|Os Gêmeos|Irmãos Campana|Kobra e Nunca|Irmãos Vilela|Eles são Gustavo e Otávio Pandolfo.
+m|Quem escreveu "A Hora da Estrela"?|Clarice Lispector|Lygia Fagundes Telles|Hilda Hilst|Adélia Prado|A personagem principal é Macabéa.
+m|Quem escreveu "Vidas Secas"?|Graciliano Ramos|João Cabral de Melo Neto|José Lins do Rego|Euclides da Cunha|A cachorra Baleia é inesquecível.
+m|Quem escreveu o poema "No Meio do Caminho", da pedra?|Carlos Drummond de Andrade|Manuel Bandeira|Vinicius de Moraes|Mario Quintana|Ele nasceu em Itabira, em Minas.
+m|Que português escreveu com vários heterônimos, como Alberto Caeiro?|Fernando Pessoa|Eça de Queirós|José Saramago|Camilo Castelo Branco|Ricardo Reis e Álvaro de Campos são outros.
+m|Quem escreveu "Os Miseráveis"?|Victor Hugo|Émile Zola|Honoré de Balzac|Gustave Flaubert|O protagonista é Jean Valjean.
+m|Quem escreveu "Cem Anos de Solidão"?|Gabriel García Márquez|Mario Vargas Llosa|Jorge Luis Borges|Isabel Allende|A história se passa em Macondo.
+m|Quem escreveu "Frankenstein"?|Mary Shelley|Bram Stoker|Edgar Allan Poe|Robert Louis Stevenson|Bram Stoker escreveu "Drácula".
+m|Quem escreveu "Iracema" e "O Guarani"?|José de Alencar|Machado de Assis|Gonçalves Dias|Aluísio Azevedo|Os livros têm personagens indígenas.
+m|Quem escreveu "Canção do Exílio" ("Minha terra tem palmeiras")?|Gonçalves Dias|Castro Alves|Olavo Bilac|Casimiro de Abreu|Ele escreveu o poema em Coimbra.
+m|Quem ficou conhecido como "poeta dos escravos"?|Castro Alves|Cruz e Sousa|Gonçalves Dias|Álvares de Azevedo|Ele escreveu "O Navio Negreiro".
+m|Que poeta grego é ligado à "Ilíada" e à "Odisseia"?|Homero|Sófocles|Hesíodo|Eurípides|A "Odisseia" conta a volta de Ulisses para casa.
+m|Que escritor criou "O Alquimista"?|Paulo Coelho|Augusto Cury|Zíbia Gasparetto|Jô Soares|O livro foi traduzido para dezenas de línguas.
+m|Que paisagista brasileiro refez o calçadão de Copacabana nos anos 1970?|Burle Marx|Oscar Niemeyer|Lúcio Costa|Athos Bulcão|Ele também fez os jardins do Parque do Flamengo.
+m|Que artista brasileiro é conhecido por murais coloridos com quadrados e triângulos?|Eduardo Kobra|Vik Muniz|Romero Britto|Cildo Meireles|O mural "Etnias" foi feito para a Olimpíada do Rio.
+m|Que artista usa lixo, açúcar e chocolate em suas imagens?|Vik Muniz|Hélio Oiticica|Beatriz Milhazes|Adriana Varejão|O filme "Lixo Extraordinário" mostra o trabalho dele.
+m|Que comediante brasileiro fez o Jeca Tatu no cinema?|Mazzaropi|Grande Otelo|Oscarito|Zé Trindade|Ele produzia os próprios filmes em Taubaté.
+m|Que dramaturgo escreveu "Vestido de Noiva"?|Nelson Rodrigues|Ariano Suassuna|Dias Gomes|Plínio Marcos|A peça estreou em 1943.
+m|Qual é o estilo de Monet e Renoir?|Impressionismo|Cubismo|Barroco|Surrealismo|O nome veio de uma tela de Monet.
+m|Qual destes quadros é de Tarsila do Amaral?|Operários|Café|A Boba|Mestiço|"A Boba" é de Anita Malfatti.
+d|Quem pintou "As Meninas", em 1656?|Diego Velázquez|Francisco Goya|El Greco|Bartolomé Murillo|O próprio pintor aparece no quadro.
+d|Quem pintou "O Nascimento de Vênus"?|Sandro Botticelli|Ticiano|Rafael|Caravaggio|A deusa aparece sobre uma concha.
+d|Quem pintou "A Ronda Noturna"?|Rembrandt|Vermeer|Frans Hals|Jan Steen|Ela fica no Rijksmuseum, em Amsterdã.
+d|Quem pintou "O Jardim das Delícias Terrenas"?|Hieronymus Bosch|Pieter Bruegel|Albrecht Dürer|Jan van Eyck|O tríptico está no Museu do Prado.
+d|Que escultora foi aluna e companheira de Rodin?|Camille Claudel|Louise Bourgeois|Niki de Saint Phalle|Barbara Hepworth|Bourgeois fez as aranhas gigantes.
+d|Quem escreveu "Memórias Póstumas de Brás Cubas"?|Machado de Assis|Aluísio Azevedo|Lima Barreto|Raul Pompeia|O narrador está morto.
+d|Quem escreveu "Macunaíma"?|Mário de Andrade|Oswald de Andrade|Menotti del Picchia|Raul Bopp|O herói é chamado de "sem nenhum caráter".
+d|Quem escreveu o "Manifesto Antropófago"?|Oswald de Andrade|Mário de Andrade|Graça Aranha|Plínio Salgado|O texto é de 1928 e tem a frase "Tupi or not tupi".
+d|Quem escreveu "Morte e Vida Severina"?|João Cabral de Melo Neto|Ariano Suassuna|Ferreira Gullar|Manuel Bandeira|O personagem é um retirante chamado Severino.
+d|Quem escreveu "Quarto de Despejo", diário de uma favela paulistana?|Carolina Maria de Jesus|Conceição Evaristo|Maria Firmina dos Reis|Cora Coralina|O livro saiu em 1960.
+d|Que escritor português ganhou o Nobel de Literatura em 1998?|José Saramago|António Lobo Antunes|Miguel Torga|Sophia Breyner|Ele escreveu "Ensaio sobre a Cegueira".
+d|Quem escreveu "Crime e Castigo"?|Fiódor Dostoiévski|Liev Tolstói|Anton Tchékhov|Nikolai Gógol|Tolstói escreveu "Guerra e Paz".
+d|Quem escreveu "Orgulho e Preconceito"?|Jane Austen|Emily Brontë|Charlotte Brontë|George Eliot|Emily escreveu "O Morro dos Ventos Uivantes".
+d|Quem escreveu "A Divina Comédia"?|Dante Alighieri|Petrarca|Giovanni Boccaccio|Virgílio|A obra tem Inferno, Purgatório e Paraíso.
+d|Que artista criou a obra interativa "Bichos", de metal com dobradiças?|Lygia Clark|Lygia Pape|Tomie Ohtake|Mira Schendel|O público podia mexer nas peças.
+d|Quem criou os "Parangolés", capas para vestir e dançar?|Hélio Oiticica|Cildo Meireles|Tunga|Nelson Leirner|Ele também fez a instalação "Tropicália".
+d|Que arquiteta projetou o Masp, em São Paulo?|Lina Bo Bardi|Zaha Hadid|Lota de Macedo Soares|Carmen Portinho|O vão livre tem mais de 70 metros.
+d|Que pintor brasileiro ficou famoso pelas bandeirinhas de festa junina?|Alfredo Volpi|Cícero Dias|Heitor dos Prazeres|Djanira|Ele nasceu na Itália.
+d|Que bailarina criou uma técnica de dança moderna e era chamada de "mãe" dela nos EUA?|Martha Graham|Anna Pavlova|Margot Fonteyn|Pina Bausch|A respiração é a base dos movimentos.
+d|Que fotógrafo brasileiro fez as séries "Trabalhadores" e "Êxodos"?|Sebastião Salgado|Pierre Verger|German Lorca|Walter Firmo|As fotos dele são em preto e branco.
+d|Que arquiteto suíço-francês escreveu sobre a casa como "máquina de morar"?|Le Corbusier|Mies van der Rohe|Walter Gropius|Frank Lloyd Wright|Gropius fundou a Bauhaus.
+e|Que pintor deixou a França para viver e pintar no Taiti?|Paul Gauguin|Henri Rousseau|Paul Cézanne|Georges Seurat|Ele morreu nas Ilhas Marquesas, na Polinésia.
+e|Qual artista expôs um mictório com o nome "A Fonte", em 1917?|Marcel Duchamp|Man Ray|Francis Picabia|René Magritte|A obra foi assinada como R. Mutt.
+e|Que pintor fez "A Traição das Imagens", com a frase "Isto não é um cachimbo"?|René Magritte|Max Ernst|Giorgio de Chirico|Paul Delvaux|A ideia é que a imagem não é a coisa.
+e|Qual técnica Georges Seurat usou em "Uma Tarde de Domingo na Ilha de Grande Jatte"?|Pontilhismo|Afresco|Colagem|Gotejamento|O gotejamento é de Jackson Pollock.
+e|Quem escreveu "Úrsula", de 1859, romance pioneiro de uma autora negra no Brasil?|Maria Firmina dos Reis|Carolina Maria de Jesus|Nísia Floresta|Júlia Lopes de Almeida|Ela era professora no Maranhão.
+e|Quem escreveu "Em Busca do Tempo Perdido"?|Marcel Proust|Albert Camus|Stendhal|André Gide|Um bolinho, a madeleine, desperta as lembranças.
+e|Quem escreveu "Ulisses", que se passa em um só dia em Dublin?|James Joyce|Samuel Beckett|Oscar Wilde|W. B. Yeats|O dia é 16 de junho de 1904.
+e|Quem escreveu "Esperando Godot"?|Samuel Beckett|Eugène Ionesco|Bertolt Brecht|Harold Pinter|Godot nunca aparece.
+e|Que pintora barroca italiana fez "Judite Decapitando Holofernes"?|Artemisia Gentileschi|Sofonisba Anguissola|Lavinia Fontana|Rosalba Carriera|Caravaggio também pintou essa cena.
+e|Que artista embrulhou prédios inteiros, como o parlamento alemão?|Christo e Jeanne-Claude|Anish Kapoor|Olafur Eliasson|Jeff Koons|A obra em Berlim é de 1995.
+e|Qual movimento artístico nasceu no Cabaret Voltaire, em Zurique, em 1916?|Dadaísmo|Fauvismo|Futurismo|Construtivismo|O nome teria sido achado ao acaso em um dicionário.

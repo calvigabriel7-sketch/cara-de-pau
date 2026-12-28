@@ -62,7 +62,8 @@ interface RecordsState extends RecordsData {
 
 type Crew = { id: string; name: string } | null;
 
-const SEEN_LIMIT = 700;
+/** Quantas cartas de cada jogo ficam lembradas para não repetir. O de perguntas tem um baralho bem maior. */
+const seenLimit = (game: GameId) => (game === 'sabendo' ? 1500 : 700);
 const empty = (now: number): Session => ({ startedAt: now, matches: 0, points: {} });
 
 /** Soma uma partida em um placar qualquer (sessão, campeonato ou turma). */
@@ -115,7 +116,7 @@ export const useRecords = create<RecordsState>()(
         set((s) => {
           if (!ids.length) return s;
           const fresh = new Set(ids);
-          return { seen: { ...s.seen, [game]: [...(s.seen[game] ?? []).filter((x) => !fresh.has(x)), ...fresh].slice(-SEEN_LIMIT) } };
+          return { seen: { ...s.seen, [game]: [...(s.seen[game] ?? []).filter((x) => !fresh.has(x)), ...fresh].slice(-seenLimit(game)) } };
         }),
       finished: (m, now, crew) =>
         set((s) => close(s, m.modeId, m.seats.map((x) => x.player), m.outcome!.points, m.outcome!.winners, historyEntry(m, now), recordMatch(s.stats, m), now, crew)),

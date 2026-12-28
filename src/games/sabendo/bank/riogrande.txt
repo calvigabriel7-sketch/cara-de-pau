@@ -1,0 +1,81 @@
+> riogrande
+f|Qual é a capital do Rio Grande do Sul?|Porto Alegre|Caxias do Sul|Pelotas|Santa Maria|Ela fica às margens do Guaíba.
+f|Qual é a bebida quente tradicional do gaúcho, tomada na cuia?|Chimarrão|Café|Quentão|Chá preto|Ele é feito com erva-mate e água quente.
+f|Quais são os dois maiores rivais do futebol gaúcho?|Grêmio e Internacional|Juventude e Caxias|Pelotas e Brasil|Ypiranga e Aimoré|O clássico se chama Gre-Nal.
+f|Que cidade da serra é famosa pelo Natal Luz?|Gramado|Bagé|Uruguaiana|Rio Grande|O evento existe desde os anos 1980.
+f|Quais são as cores da bandeira do Rio Grande do Sul?|Verde, vermelho e amarelo|Azul, branco e vermelho|Verde, branco e preto|Azul e amarelo|O brasão fica no centro.
+f|Como se chama a calça larga usada pelo gaúcho tradicional?|Bombacha|Pala|Guaiaca|Tirador|Guaiaca é o cinto largo com bolsos.
+f|Como se chama a carne assada na brasa, orgulho dos gaúchos?|Churrasco|Moqueca|Feijoada|Barreado|A costela é um dos cortes clássicos.
+f|Em que mês se comemora a Semana Farroupilha?|Setembro|Março|Junho|Dezembro|O dia 20 é feriado no estado.
+f|Com qual destes países o Rio Grande do Sul faz fronteira?|Uruguai|Paraguai|Bolívia|Chile|A Argentina também é vizinha.
+f|O que quer dizer "bah", na fala gaúcha?|É uma expressão de espanto ou ênfase|Um tipo de pão|Um cavalo novo|Um cumprimento de despedida|O tom muda o sentido.
+f|O que um gaúcho chama de "guri"?|Menino|Cachorro|Avô|Patrão|O feminino é guria.
+f|Qual fruta é símbolo da festa de Caxias do Sul?|Uva|Maçã|Pêssego|Morango|A Festa da Uva existe desde 1931.
+f|Que nome tem o canudo de metal usado no chimarrão?|Bomba|Cuia|Chaleira|Térmica|Ela tem um filtro na ponta.
+f|Que animal é o grande companheiro do gaúcho no campo?|Cavalo|Camelo|Búfalo|Lhama|O cavalo crioulo é a raça mais ligada ao estado.
+f|Em qual clube jogou Ronaldinho Gaúcho no começo da carreira?|Grêmio|Internacional|Juventude|Caxias|Ele foi para a França em 2001.
+f|Qual é a cor principal do Internacional de Porto Alegre?|Vermelha|Azul|Verde|Preta|Por isso o apelido de Colorado.
+f|Qual doce de festa, também chamado negrinho no sul, leva chocolate?|Brigadeiro|Quindim|Beijinho|Cajuzinho|Negrinho é o nome tradicional por lá.
+f|Como o gaúcho costuma chamar a mexerica ou tangerina?|Bergamota|Laranja-lima|Pitanga|Butiá|Bergamota também é usado em Santa Catarina.
+f|Como se chama o vento frio e forte que sopra no inverno gaúcho?|Minuano|Siroco|Alísio|Mistral|Ele costuma vir depois da chuva, com céu limpo.
+f|O que é "cacetinho" em Porto Alegre?|Pão francês|Um tipo de queijo|Um bastão|Um biscoito doce|Cada região do Brasil tem um nome para ele.
+f|Qual cidade gaúcha é vizinha de Gramado e tem a Cascata do Caracol?|Canela|Torres|Erechim|Viamão|A cascata tem cerca de 130 metros de queda.
+f|Qual ponto turístico é um grande parque de Porto Alegre, também chamado de Redenção?|Parque Farroupilha|Parque Ibirapuera|Parque Barigui|Parque da Cidade|Aos domingos há o Brique da Redenção.
+f|Que nome se dá ao baile tradicional gaúcho?|Fandango|Frevo|Carimbó|Maracatu|Ele costuma acontecer nos CTGs.
+m|O que quer dizer a sigla CTG?|Centro de Tradições Gaúchas|Clube Tradicional de Gado|Casa Típica Gaúcha|Centro de Teatro Gaúcho|O primeiro foi o 35 CTG, de 1948.
+m|Que guerra civil gaúcha durou de 1835 a 1845?|Revolução Farroupilha|Guerra do Contestado|Revolução Constitucionalista|Guerra de Canudos|Ela também é chamada de Guerra dos Farrapos.
+m|Quem foi o principal líder da Revolução Farroupilha?|Bento Gonçalves|Júlio de Castilhos|Borges de Medeiros|Leonel Brizola|Ele foi o primeiro presidente da República Rio-Grandense.
+m|Que italiano lutou ao lado dos farroupilhas e se casou com Anita?|Giuseppe Garibaldi|Giuseppe Mazzini|Líbero Badaró|Camillo Cavour|Depois ele ajudou a unificar a Itália.
+m|Qual presidente do Brasil nasceu em São Borja e governou por quase 19 anos?|Getúlio Vargas|João Goulart|Emílio Médici|Ernesto Geisel|João Goulart também nasceu em São Borja.
+m|Quem escreveu "O Tempo e o Vento"?|Erico Verissimo|Luis Fernando Verissimo|Mario Quintana|Simões Lopes Neto|Luis Fernando era filho dele.
+m|Que poeta de Alegrete morou no Hotel Majestic, em Porto Alegre?|Mario Quintana|Lupicínio Rodrigues|Moacyr Scliar|Caio Fernando Abreu|O prédio virou a Casa de Cultura Mario Quintana.
+m|Em que cidade fica a maior parte dos vinhedos do Vale dos Vinhedos?|Bento Gonçalves|Pelotas|Passo Fundo|Santa Cruz do Sul|O vale também pega parte de Garibaldi e Monte Belo do Sul.
+m|Que cidade é conhecida como capital nacional do doce?|Pelotas|Novo Hamburgo|Ijuí|Lajeado|A Fenadoce acontece lá.
+m|Quais são as ruínas jesuíticas gaúchas que são Patrimônio Mundial?|São Miguel das Missões|São Borja|São Leopoldo|São José do Norte|Elas foram reconhecidas pela Unesco em 1983.
+m|Que lagoa gaúcha é a maior do Brasil?|Lagoa dos Patos|Lagoa Mirim|Lagoa Mangueira|Lagoa do Peixe|Ela se liga ao mar na cidade de Rio Grande.
+m|Qual cidade gaúcha tem falésias à beira-mar no Parque da Guarita?|Torres|Tramandaí|Cidreira|Capão da Canoa|É também a capital brasileira do balonismo.
+m|Qual cidade é conhecida pela Oktoberfest gaúcha?|Santa Cruz do Sul|Bagé|Rio Pardo|Livramento|Ela tem forte colonização alemã.
+m|Que cantora gaúcha gravou "Como Nossos Pais"?|Elis Regina|Adriana Calcanhotto|Maysa|Nara Leão|Ela nasceu em Porto Alegre e era chamada de Pimentinha.
+m|Quem compôs "Felicidade" e "Nervos de Aço"?|Lupicínio Rodrigues|Teixeirinha|Noel Rosa|Kleiton Ramil|Ele também fez o hino do Grêmio.
+m|Que modelo gaúcha nasceu em Horizontina e ficou famosa no mundo?|Gisele Bündchen|Alessandra Ambrosio|Shirley Mallmann|Ana Hickmann|Alessandra Ambrosio é de Erechim.
+m|Qual povo europeu colonizou principalmente a região de Caxias do Sul?|Italianos|Alemães|Poloneses|Açorianos|Eles chegaram a partir de 1875.
+m|Em que cidade desembarcou a primeira leva de imigrantes alemães, em 1824?|São Leopoldo|Caxias do Sul|Erechim|Gramado|A data de 25 de julho é lembrada até hoje.
+m|Qual destes instrumentos é símbolo da música gaúcha?|Gaita|Berimbau|Cuíca|Zabumba|É o nome que o gaúcho dá ao acordeão.
+m|Como se chama o estádio inaugurado pelo Grêmio em 2012?|Arena do Grêmio|Beira-Rio|Olímpico|Alfredo Jaconi|O Olímpico era a casa anterior.
+m|Contra qual time o Internacional venceu o Mundial de 2006?|Barcelona|Milan|Liverpool|Boca Juniors|O gol foi de Adriano Gabiru.
+m|Qual técnico gaúcho comandou o Grêmio campeão da Libertadores de 1995?|Luiz Felipe Scolari|Renato Portaluppi|Tite|Mano Menezes|Renato venceu como técnico em 2017.
+m|Que prato tropeiro leva arroz e charque?|Arroz de carreteiro|Baião de dois|Galinhada|Arroz de cuxá|O charque aguentava longas viagens.
+m|Que expressão o gaúcho usa para chamar alguém, vinda também do Prata?|Tchê|Uai|Oxente|Égua|Ela aparece na Argentina e no Uruguai como "che".
+m|Que cidade gaúcha faz fronteira seca com Rivera, no Uruguai?|Santana do Livramento|Uruguaiana|Jaguarão|Chuí|Uma praça marca a divisa entre as duas.
+d|Que curso d'água marca o extremo sul do Brasil?|Arroio Chuí|Rio Jaguarão|Rio Quaraí|Rio Camaquã|Ele deságua no Atlântico, na divisa com o Uruguai.|fonte
+d|Qual foi a primeira capital da República Rio-Grandense?|Piratini|Porto Alegre|Bagé|Caçapava do Sul|Caçapava e Alegrete também foram capitais.|fonte
+d|Quem escreveu "Contos Gauchescos" e recontou "O Negrinho do Pastoreio"?|Simões Lopes Neto|Erico Verissimo|Barbosa Lessa|Cyro Martins|Ele nasceu em Pelotas.
+d|Quais personagens são centrais em "O Tempo e o Vento"?|Ana Terra e Capitão Rodrigo|Bentinho e Capitu|Riobaldo e Diadorim|Gabriela e Nacib|Eles fazem parte da família Terra Cambará.
+d|Quem são os dois folcloristas pioneiros do tradicionalismo gaúcho?|Paixão Côrtes e Barbosa Lessa|Teixeirinha e Gildo de Freitas|Vitor Ramil e Bebeto Alves|Borges e Castilhos|Os dois pesquisaram danças pelo interior.
+d|Quem serviu de modelo para a Estátua do Laçador?|Paixão Côrtes|Bento Gonçalves|Teixeirinha|Barbosa Lessa|A escultura é de Antônio Caringi.
+d|Que acordo encerrou a Revolução Farroupilha, em 1845?|Paz de Ponche Verde|Tratado de Madri|Paz de Pedras Altas|Tratado de Tordesilhas|Pedras Altas encerrou a revolução de 1923.
+d|Qual líder indígena guarani é ligado à frase "Esta terra tem dono"?|Sepé Tiaraju|Araribóia|Cunhambebe|Tibiriçá|Ele morreu em 1756, na Guerra Guaranítica.
+d|Que governador gaúcho liderou a Campanha da Legalidade, em 1961?|Leonel Brizola|Ildo Meneghetti|Alceu Collares|Pedro Simon|Ele defendia a posse de João Goulart.
+d|Qual cantor vendeu milhões de discos com "Coração de Luto"?|Teixeirinha|Gildo de Freitas|José Mendes|Gaúcho da Fronteira|O nome dele era Vitor Mateus Teixeira.
+d|Que tipo de clima predomina no Rio Grande do Sul?|Subtropical|Equatorial|Semiárido|Tropical seco|As quatro estações são bem marcadas.
+d|Que carne seca e salgada enriqueceu Pelotas no século 19?|Charque|Copa|Pastrami|Bacalhau|Ela era produzida nas charqueadas, com trabalho de pessoas escravizadas.
+d|Em que cidade acontece a Expointer?|Esteio|Canoas|Gravataí|Viamão|É uma das maiores feiras agropecuárias da América Latina.
+d|Qual banda gaúcha gravou "Infinita Highway"?|Engenheiros do Hawaii|Nenhum de Nós|Cachorro Grande|TNT|Nenhum de Nós gravou "Camila, Camila".
+d|Que escritor gaúcho criou o Analista de Bagé?|Luis Fernando Verissimo|Moacyr Scliar|Mario Quintana|Josué Guimarães|O personagem é um psicanalista grosso e bem-humorado.
+d|Que presidente do Brasil do período militar nasceu em Bento Gonçalves?|Ernesto Geisel|Emílio Médici|Artur da Costa e Silva|João Figueiredo|Médici nasceu em Bagé.
+d|Que cidade gaúcha se liga por ponte a Paso de los Libres, na Argentina?|Uruguaiana|Itaqui|São Borja|Porto Xavier|São Borja se liga a Santo Tomé.
+d|Que clube gaúcho ganhou a Copa do Brasil de 1999?|Juventude|Internacional|Grêmio|Caxias|A final foi contra o Botafogo, no Maracanã.
+d|Que dupla de irmãos de Pelotas gravou "Deu pra Ti"?|Kleiton e Kledir|César Menotti e Fabiano|Sá e Guarabyra|Vitor e Léo|Vitor Ramil é irmão deles.
+d|Que cânion fica em Cambará do Sul, no Parque dos Aparados da Serra?|Itaimbezinho|Guartelá|Xingó|Cafundó|O Fortaleza fica no parque vizinho, da Serra Geral.
+d|Qual jogador fez os dois gols do Grêmio na final do Mundial de 1983?|Renato Portaluppi|Tarciso|Mário Sérgio|De León|O jogo foi contra o Hamburgo, em Tóquio.
+e|Que frase aparece no brasão do Rio Grande do Sul?|Liberdade, Igualdade, Humanidade|Ordem e Progresso|Esta terra tem dono|Independência ou Morte|O brasão também traz o nome República Rio-Grandense.
+e|Que batalha marcou a proclamação da República Rio-Grandense, em 1836?|Batalha do Seival|Batalha dos Porongos|Batalha de Tuiuti|Batalha do Fanfa|Antônio de Souza Neto proclamou a República no dia seguinte.|fonte
+e|Que grupo de soldados foi massacrado em Porongos, em 1844?|Lanceiros Negros|Dragões da Independência|Voluntários da Pátria|Maragatos|Eles eram negros que lutavam pela liberdade.
+e|Na Revolução Federalista, que cor de lenço usavam os maragatos?|Vermelha|Branca|Verde|Azul|Os adversários, os pica-paus, eram ligados ao lenço branco.
+e|Quem escreveu "O Centauro no Jardim"?|Moacyr Scliar|Lya Luft|Caio Fernando Abreu|João Gilberto Noll|O autor porto-alegrense também era médico.
+e|Quem compôs a música do Hino Rio-Grandense?|Joaquim José Mendanha|Francisco Pinto da Fontoura|Lupicínio Rodrigues|Araújo Porto-Alegre|A letra é de Francisco Pinto da Fontoura, o Chiquinho da Vovó.
+e|Em que ano Silva Paes fundou Rio Grande, tida como a cidade mais antiga do estado?|1737|1680|1772|1809|Ela começou com um forte, o Jesus, Maria, José.|fonte
+e|O que o gaúcho chama de "guampa"?|Um copo feito de chifre|Um prato de barro|Uma chaleira|Um saco de erva|Ela é usada para beber água, canha ou tererê.
+e|Em que cidade gaúcha há uma igreja com as paredes cobertas de pedras roxas?|Ametista do Sul|Soledade|Lajeado|Vacaria|São mais de 40 toneladas de ametista.|fonte
+e|Qual dança gaúcha é feita sobre uma lança no chão?|Chula|Pezinho|Milonga|Vaneira|Os homens se desafiam com passos cada vez mais difíceis.
+e|Que trem turístico liga Bento Gonçalves a Carlos Barbosa?|Maria Fumaça|Trem do Pampa|Litorina da Serra|Expresso Minuano|O passeio passa por Garibaldi.
