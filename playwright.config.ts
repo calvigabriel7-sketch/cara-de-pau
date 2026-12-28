@@ -13,7 +13,8 @@ export default defineConfig({
   // Os computadores do GitHub são mais lentos que o de casa.
   timeout: process.env.CI ? 180_000 : 60_000,
   expect: { timeout: 6_000 },
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['line']],
+  // `github` escreve cada falha na página da execução, que qualquer um lê sem entrar na conta.
+  reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never' }]] : [['line']],
   projects: [
     { name: 'chrome', testIgnore: 'safari.spec.ts', use: process.env.CI ? {} : { channel: 'msedge' } },
     // WebKit é o motor do Safari: o mais perto de um iPhone que dá para chegar sem um.
