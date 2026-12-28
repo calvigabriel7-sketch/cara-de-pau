@@ -2,6 +2,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { buzz, sfx } from '../../audio/sounds';
+import { remaining } from '../../engine/clock';
 import { deviceRng } from '../../engine/rng';
 import type { Clock, Id, Player } from '../../engine/types';
 import { familyOf } from '../../games/families';
@@ -119,9 +120,16 @@ export function Countdown({ from = 3, text, needed = false, onDone }: { from?: n
   );
 }
 
-/** Relógio que ocupa a largura toda: número enorme e a faixa secando. */
-export function BigClock({ clock, onEnd }: { clock: Clock; onEnd?: () => void }) {
+/**
+ * Relógio que ocupa a largura toda: número enorme e a faixa secando. Com `late`, também avisa quando o
+ * tempo acabou com o app fechado; sem isso a vez ficaria parada no zero.
+ */
+export function BigClock({ clock, onEnd, late = false }: { clock: Clock; onEnd?: () => void; late?: boolean }) {
   const left = useRemaining(clock, onEnd);
+  useEffect(() => {
+    if (late && remaining(clock, now()) <= 0) onEnd?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const s = Math.ceil(left / 1000);
   return (
     <div className={`big-clock ${left <= 5000 ? 'low' : ''}`}>

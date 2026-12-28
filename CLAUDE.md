@@ -90,7 +90,7 @@ Etapas dos modos de impostor (`Stage`): `regras`, `revelacao`, `registro`, `mura
 
 **Cidade Dorme.** Proteção vale antes do ataque. A cidade vence sem infiltrados; os infiltrados, ao igualar o resto. Papel que já saiu continua sendo chamado pelo narrador, para ninguém deduzir. As combinações de papéis possíveis saem de `roles.ts`.
 
-**Quem Sou Eu?** O que a roda responde em voz alta não passa pela tela: nada de contar perguntas. Contra o relógio, inclinar a tela para cima vale acerto e para baixo, próximo (`ui/game/tilt.ts`); os botões continuam sempre ali, porque o sensor pode faltar ou ser negado. No iPhone o acesso é pedido no toque em "Valendo", e só funciona se `allowTilt()` for a primeira coisa que o toque chama. Entre uma vez e outra é uma tela só. O nome cresce até o limite do cartão, em pé ou deitado.
+**Quem Sou Eu?** A tela inteira são dois botões (`ui/game/Halves.tsx`): a metade de cima é acertou; a de baixo, próximo nome contra o relógio ou passar a vez em uma por pessoa. Dá para acertar sem olhar e com outro dedo apoiado. Nada de voz nem de movimento, e nenhum texto pode dar a entender que o app escuta. Em uma por pessoa, quem passa a vez continua com o mesmo nome na volta seguinte, e a tela de passar o celular nunca mostra nome nenhum. O que a roda responde não passa pela tela: nada de contar perguntas. O nome cresce até o limite do cartão, em pé ou deitado.
 
 **Festa sem pressão.** Beber nunca é regra, e toda pergunta ou desafio pode ser pulado sem castigo. Nada perigoso, humilhante ou que envolva alguém sem que a pessoa tope. Há teste procurando esses termos.
 
@@ -180,6 +180,5 @@ O build já é relativo e sem servidor. Com Capacitor: `npx cap init`, `webDir: 
 ## Limites conhecidos
 
 - iPhone não vibra em páginas web.
-- O gesto de inclinar foi testado com o sensor simulado, não em aparelho.
 - O Safari pode apagar os dados de um site não instalado depois de cerca de 7 dias de uso sem visitá-lo. Instalado na tela de início, não.
 - Testes de iPhone aqui usam o WebKit do Playwright, não um aparelho.

@@ -15,7 +15,8 @@ import { card as quemsouCard } from '../../src/games/quemsou/card';
 import { GAME_MIGRATIONS, MATCH_MIGRATIONS, SETTINGS_MIGRATIONS } from '../../src/store/upgrade';
 import device from './fixtures/aparelho-1.1.0.json';
 import old from './fixtures/partidas-1.0.1.json';
-import who from './fixtures/quemsou-2.0.0.json';
+import who200 from './fixtures/quemsou-2.0.0.json';
+import who210 from './fixtures/quemsou-2.1.0.json';
 import { checkEnd } from './games-kit';
 import { SOURCE } from './helpers';
 
@@ -107,12 +108,13 @@ it('configurações: "Verbal" vira votos no app, e o resto fica como estava', ()
   expect(runMigrations({ match: null }, 1, 2, MATCH_MIGRATIONS)).toEqual({ match: null });
 });
 
-for (const [name, saved] of Object.entries(who))
-  it(`Quem Sou Eu? da 2.0.0 (${name}) abre sem perder pontos e termina`, () => {
-    let g = runMigrations({ game: saved }, 1, 2, GAME_MIGRATIONS).game as quemsou.QuemSouState;
+const WHO = [...Object.entries(who200).map(([k, v]) => ['2.0.0', 1, k, v] as const), ...Object.entries(who210).map(([k, v]) => ['2.1.0', 2, k, v] as const)];
+for (const [version, from, name, saved] of WHO)
+  it(`Quem Sou Eu? da ${version} (${name}) abre sem perder pontos e termina`, () => {
+    let g = runMigrations({ game: saved }, from, 3, GAME_MIGRATIONS).game as quemsou.QuemSouState;
     expect(Object.keys(g.options).sort()).toEqual(Object.keys(quemsouCard.defaults).sort());
     expect(g).toMatchObject({ id: saved.id, order: saved.order, turn: saved.turn, points: saved.points, used: saved.used });
-    if (name === 'relogioJogo') expect(g).toMatchObject({ stage: 'jogo', clock: saved.clock, seen: 3 });
+    if (name === 'relogioJogo') expect(g).toMatchObject({ stage: 'jogo', clock: saved.clock, seen: version === '2.0.0' ? 3 : 2 });
     if (name === 'perguntasJogo') {
       // Quem já tinha descoberto não joga de novo.
       const done = g.order.filter((id) => g.quests[id]!.done);
@@ -124,13 +126,13 @@ for (const [name, saved] of Object.entries(who))
       if (i > 60) throw new Error(`parou em ${g.stage}`);
       if (g.stage === 'vez') g = quemsou.go(g, 0);
       else if (g.stage === 'fimVez') g = quemsou.nextUp(g) ? quemsou.go(g, 0) : quemsou.close(g);
-      else g = quemsou.isRace(g) ? quemsou.timeUp(quemsou.hit(g), 0) : quemsou.settle(g, true, 40_000);
+      else g = quemsou.isRace(g) ? quemsou.timeUp(quemsou.hit(g), 0) : i < 8 && quemsou.canPass(g) ? quemsou.pass(g, 40_000) : quemsou.settle(g, true, 40_000);
     }
     checkEnd(g);
   });
 
-it('os outros jogos abertos na 2.0.0 passam sem mudança', () => {
+it('os outros jogos abertos passam sem mudança', () => {
   const game = { game: 'duvido', stage: 'apostas', lives: { a: 1 } };
-  expect(runMigrations({ game }, 1, 2, GAME_MIGRATIONS)).toEqual({ game });
-  expect(runMigrations({ game: null }, 1, 2, GAME_MIGRATIONS)).toEqual({ game: null });
+  expect(runMigrations({ game }, 1, 3, GAME_MIGRATIONS)).toEqual({ game });
+  expect(runMigrations({ game: null }, 1, 3, GAME_MIGRATIONS)).toEqual({ game: null });
 });

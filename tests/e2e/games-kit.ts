@@ -8,7 +8,7 @@ import { voter as chooser, type EscolhaState } from '../../src/games/escolha/eng
 import type { EuNuncaState } from '../../src/games/eununca/engine';
 import { alive, preyOf, secretOf as wordCard, type ProibidaState } from '../../src/games/proibida/engine';
 import { voter as famer, type ProvavelState } from '../../src/games/provavel/engine';
-import { isRace, type QuemSouState } from '../../src/games/quemsou/engine';
+import { canPass, current, isRace, type QuemSouState } from '../../src/games/quemsou/engine';
 import { drawing, holder, phrase, received, type TelefoneState } from '../../src/games/telefone/engine';
 import type { GameState } from '../../src/games/types';
 import type { VerdadeState } from '../../src/games/verdade/engine';
@@ -19,7 +19,7 @@ export const game = async (page: Page) => (await stored<{ game: GameState | null
 export const resumeGame = (page: Page) => page.getByRole('button', { name: 'Continuar', exact: true }).click();
 
 /** Coloca no aparelho um jogo pronto, criado pelo motor. */
-export async function injectGame(page: Page, g: object, version = 2) {
+export async function injectGame(page: Page, g: object, version = 3) {
   await page.addInitScript((data) => {
     if (!localStorage.getItem('cdp:jogo')) localStorage.setItem('cdp:jogo', data);
   }, JSON.stringify({ state: { game: g }, version }));
@@ -115,19 +115,20 @@ const amigos: Driver<AmigosState> = async (page, g, look) => {
   return main(page).click();
 };
 
-/** Leitura do sensor de movimento: 90 é em pé, 0 é a tela para o teto, 180 é para o chão. */
-export const lean = (page: Page, beta: number, gamma = 0) =>
-  page.evaluate(([b, g]) => void window.dispatchEvent(Object.assign(new Event('deviceorientation'), { beta: b, gamma: g })), [beta, gamma]);
+/** Toca na metade de cima ou na de baixo, em cima do próprio nome, como quem não está olhando. */
+export async function press(page: Page, half: 'cima' | 'baixo') {
+  const r = (await page.locator('.halves').boundingBox())!;
+  await page.mouse.click(r.x + r.width * 0.6, r.y + r.height * (half === 'cima' ? 0.36 : 0.64));
+}
 
 const quemsou: Driver<QuemSouState> = async (page, g) => {
   if (g.stage !== 'jogo') return main(page).click();
-  if (!isRace(g)) return say(page, g.turn % 2 ? 'Desistiu' : 'Acertou').click();
-  if (g.seen >= 3) return page.clock.fastForward(g.options.time * 1000);
-  const ok = g.seen !== 1 || g.options.skips < 0;
-  // A primeira pessoa usa os botões; as outras, só o movimento. Com o celular parado, todas tocam.
-  if (g.turn === 0 || g.options.hold === 'parado') return say(page, ok ? 'Acertou' : 'Próximo').click();
-  await lean(page, 90);
-  await lean(page, ok ? 20 : 160);
+  // Dois toques colados valem um só.
+  await page.waitForTimeout(270);
+  // Na primeira volta todos ouvem um não e passam; na segunda, uns descobrem e outros desistem.
+  if (!isRace(g)) return g.quests[current(g)]!.ms === 0 && canPass(g) ? press(page, 'baixo') : g.turn % 2 ? say(page, 'Desistir').click() : press(page, 'cima');
+  if (g.seen === 1 && g.options.skips >= 0) return press(page, 'baixo');
+  return g.seen >= 3 ? page.clock.fastForward(g.options.time * 1000) : press(page, 'cima');
 };
 
 const proibida: Driver<ProibidaState> = async (page, g, look) => {

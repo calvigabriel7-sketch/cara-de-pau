@@ -90,4 +90,11 @@ export const GAME_MIGRATIONS: Migrations = {
     const g = old.game as Data | null;
     return g?.game === 'quemsou' && 'hits' in g ? { ...old, game: upgradeQuemSou(g) } : old;
   },
+  // O gesto de inclinar da 2.1.0 deu lugar ao toque na tela inteira.
+  3: (old) => {
+    const g = old.game as Data | null;
+    if (g?.game !== 'quemsou') return old;
+    const { tilt: _, ...options } = g.options as Data;
+    return { ...old, game: { ...g, options } };
+  },
 };

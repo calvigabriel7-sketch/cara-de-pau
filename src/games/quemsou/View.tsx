@@ -1,27 +1,23 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { buzz, sfx } from '../../audio/sounds';
 import { Face } from '../../ui/art/Face';
 import { Btn } from '../../ui/components/basics';
 import { Icon } from '../../ui/components/Icon';
 import { BigClock, Countdown, now, Stage, Strip, Turn } from '../../ui/game/kit';
-import { allowTilt, mustAllow, useTilt, type Side } from '../../ui/game/tilt';
+import { Halves } from '../../ui/game/Halves';
 import { nameOf, playerOf, plural } from '../engine-kit';
 import type { Play } from '../types';
-import { canSkip, close, current, fix, go, hit, hits, howLong, isRace, nextUp, settle, shown, skip, thisTurn, timeUp, type QuemSouState } from './engine';
+import { canPass, canSkip, close, current, fix, go, hit, hits, howLong, isRace, nextUp, pass, passed, settle, shown, skip, thisTurn, timeUp, type QuemSouState } from './engine';
 
 type P = { game: QuemSouState; play: Play<QuemSouState> };
 
 const parked = (g: QuemSouState) => g.options.hold === 'parado';
-const tilts = (g: QuemSouState) => isRace(g) && !parked(g) && g.options.tilt;
 
 export function View({ game, play }: P) {
   const [counting, setCounting] = useState(false);
   const next = game.stage === 'vez' ? current(game) : game.stage === 'fimVez' ? nextUp(game) : null;
-  const start = async () => {
-    if (tilts(game)) await allowTilt();
-    setCounting(true);
-  };
+  const start = () => setCounting(true);
   if (counting && next) {
     const name = nameOf(game, next);
     return (
@@ -31,8 +27,9 @@ export function View({ game, play }: P) {
     );
   }
   if (game.stage === 'vez') return <First game={game} onStart={start} />;
+  if (passed(game) && next) return <Pass game={game} next={next} onStart={start} />;
   if (game.stage === 'fimVez') return <Round game={game} play={play} next={next} onStart={start} />;
-  return isRace(game) ? <Race game={game} play={play} /> : <Solo game={game} play={play} />;
+  return <Playing game={game} play={play} />;
 }
 
 /** O nome virado para a roda, no maior tamanho que cabe no cartão sem partir palavra. Refaz a conta se o celular girar. */
@@ -64,85 +61,72 @@ function Badge({ text }: { text: string }) {
 
 const act = (g: QuemSouState) => (parked(g) ? 'vira de costas para o celular' : 'encosta o celular na testa');
 
-function help(g: QuemSouState): string {
-  if (!isRace(g)) return 'Pergunte em voz alta. A roda só responde sim ou não.';
-  if (!tilts(g)) return `A roda dá dicas e toca na tela. São ${g.options.time} segundos.`;
-  return `Acertou, tela para cima. Próximo, tela para baixo. São ${g.options.time} segundos.`;
-}
+const help = (g: QuemSouState) => (isRace(g) ? `A roda dá dicas por ${g.options.time} segundos.` : 'Faça perguntas. A roda só responde sim ou não.');
+
+/** Mostra a tela antes de ela aparecer: em cima acerta, embaixo troca o nome ou passa a vez. */
+const HowTo = ({ game }: { game: QuemSouState }) => (
+  <ul className="how-to">
+    <li className="up"><b>Toque em cima</b><span>Acertou</span></li>
+    <li className="down"><b>Toque embaixo</b><span>{isRace(game) ? 'Próximo nome' : 'Passar a vez'}</span></li>
+  </ul>
+);
 
 const Board = ({ game, now: turn }: { game: QuemSouState; now: string }) => (
   <Strip
     label="Placar" players={game.order.map((id) => playerOf(game, id))} now={turn}
-    value={(id) => { const q = game.quests[id]; return !q ? game.points[id] : q.done === null ? '' : q.done === 'acertou' ? howLong(q.ms) : 'não achou'; }}
+    value={(id) => { const q = game.quests[id]; return !q ? game.points[id] : q.done === null ? 'jogando' : q.done === 'acertou' ? howLong(q.ms) : 'não achou'; }}
   />
 );
-
-const nothing = () => {};
-
-/** Aviso do pedido de acesso ao sensor. Só aparece em aparelho que ainda não respondeu, como o iPhone. */
-function Permission({ game }: { game: QuemSouState }) {
-  const live = useTilt(tilts(game), nothing);
-  const [late, setLate] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setLate(true), 500);
-    return () => clearTimeout(t);
-  }, []);
-  return late && !live && tilts(game) && mustAllow() ? <p className="center muted">Se o celular pedir acesso ao movimento, toque em Permitir.</p> : null;
-}
 
 function First({ game, onStart }: { game: QuemSouState; onStart: () => void }) {
   const p = playerOf(game, current(game));
   return (
     <Stage g={game} title="Quem sou eu?" fit foot={<Btn size="big" onClick={onStart}>Valendo</Btn>}>
       <Turn player={p} act={act(game)} help={help(game)} />
-      <Permission game={game} />
+      <HowTo game={game} />
     </Stage>
   );
 }
 
-function Race({ game, play }: P) {
-  const [flash, setFlash] = useState<{ side: Side; n: number } | null>(null);
-  const answer = (side: Side) => {
-    if (side === 'baixo' && !canSkip(game)) return;
-    // Quem joga está com o celular na testa: o som e a vibração são a resposta dele.
-    if (side === 'cima') { sfx.hit(); buzz(90); } else { sfx.next(); buzz([30, 50, 30]); }
-    setFlash((f) => ({ side, n: (f?.n ?? 0) + 1 }));
-    play((g) => (g.stage !== 'jogo' ? g : side === 'cima' ? hit(g) : skip(g)));
+/** Só o nome. O que se fala na roda não passa pela tela: ela só quer saber se acertou ou se troca. */
+function Playing({ game, play }: P) {
+  const [flash, setFlash] = useState<{ ok: boolean; n: number } | null>(null);
+  const race = isRace(game);
+  const noDown = race ? !canSkip(game) : !canPass(game);
+  const show = (ok: boolean) => setFlash((f) => ({ ok, n: (f?.n ?? 0) + 1 }));
+  // Quem joga não vê a tela: o som e a vibração são a resposta dele.
+  const right = () => {
+    sfx.hit();
+    buzz(90);
+    if (race) show(true);
+    play((g) => (g.stage !== 'jogo' ? g : isRace(g) ? hit(g) : settle(g, true, now())));
   };
-  const tilting = useTilt(tilts(game), answer);
+  const other = () => {
+    sfx.next();
+    buzz([30, 50, 30]);
+    if (race) show(false);
+    play((g) => (g.stage !== 'jogo' ? g : isRace(g) ? skip(g) : pass(g, now())));
+  };
   return (
-    <Stage
-      g={game} title={plural(hits(game), 'acerto', 'acertos')} fit
-      foot={
-        <div className="row race">
-          <Btn size="big" kind="line" quiet disabled={!canSkip(game)} onClick={() => answer('baixo')}>Próximo</Btn>
-          <Btn size="big" paper="verde" quiet onClick={() => answer('cima')}>Acertou</Btn>
-        </div>
-      }
-    >
-      <Badge text={shown(game).text} />
-      {flash && <motion.div key={flash.n} className={`answered ${flash.side}`} aria-hidden="true" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.45, delay: 0.12 }}><b>{flash.side === 'cima' ? 'Acertou!' : 'Próximo'}</b></motion.div>}
-      {game.clock && <BigClock clock={game.clock} onEnd={() => play((g) => (g.stage === 'jogo' ? timeUp(g, now()) : g))} />}
-      {!tilting && <p className="center muted">Quem está na roda toca nos botões.</p>}
+    <Stage g={game} title={race ? plural(hits(game), 'acerto', 'acertos') : nameOf(game, current(game))} fit>
+      <Halves up="Acertou" down={race ? 'Próximo' : 'Passar a vez'} onUp={right} onDown={other} noDown={noDown}>
+        <Badge text={shown(game).text} />
+        {flash && <motion.div key={flash.n} className={`answered ${flash.ok ? '' : 'down'}`} aria-hidden="true" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.3, delay: 0.1 }}><b>{flash.ok ? 'Acertou!' : 'Próximo'}</b></motion.div>}
+      </Halves>
+      <div className="under">
+        {game.clock && <BigClock clock={game.clock} late onEnd={() => play((g) => (g.stage === 'jogo' ? timeUp(g, now()) : g))} />}
+        {!race && <button type="button" className="link" onClick={() => (sfx.next(), play((g) => (g.stage === 'jogo' ? settle(g, false, now()) : g)))}>Desistir</button>}
+      </div>
     </Stage>
   );
 }
 
-/** Uma por pessoa: só o nome. As perguntas são em voz alta, e nada delas passa pela tela. */
-function Solo({ game, play }: P) {
+/** O celular segue para a próxima pessoa. Quem passou ainda não descobriu: o nome não aparece aqui. */
+function Pass({ game, next, onStart }: { game: QuemSouState; next: string; onStart: () => void }) {
+  const p = playerOf(game, next);
   return (
-    <Stage
-      g={game} title={nameOf(game, current(game))} fit
-      foot={
-        <div className="row race">
-          <Btn size="big" kind="line" quiet onClick={() => (sfx.next(), play((g) => settle(g, false, now())))}>Desistiu</Btn>
-          <Btn size="big" paper="verde" quiet onClick={() => (sfx.hit(), play((g) => settle(g, true, now())))}>Acertou</Btn>
-        </div>
-      }
-    >
-      <Badge text={shown(game).text} />
-      {game.clock && <BigClock clock={game.clock} onEnd={() => play((g) => (g.stage === 'jogo' ? timeUp(g, now()) : g))} />}
-      <p className="center muted">Respondam em voz alta, só sim ou não.</p>
+    <Stage g={game} title={parked(game) ? 'Próxima pessoa' : 'Passe o celular'} fit foot={<Btn size="big" onClick={onStart}>Valendo</Btn>}>
+      <Turn player={p} act={act(game)} />
     </Stage>
   );
 }

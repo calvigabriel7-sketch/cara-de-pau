@@ -2,6 +2,14 @@
 
 Cada versão tem uma lista curta, escrita para quem joga. O próprio app mostra estas linhas depois de atualizar.
 
+## [2.2.0] - 2026-12-28
+
+- Quem Sou Eu?, uma por pessoa: ouviu um não? Toque na metade de baixo da tela e passe o celular. Seu nome é o mesmo quando ele voltar.
+- A tela inteira virou dois botões: em cima, acertou; embaixo, passar a vez. Dá para tocar sem olhar.
+- Contra o relógio é igual, e embaixo vem o próximo nome.
+- Saiu o gesto de inclinar o celular, que confundia mais do que ajudava.
+- Uma por pessoa agora começa sem limite de tempo. Quem quiser liga nas regras.
+
 ## [2.1.0] - 2026-12-28
 
 - Quem Sou Eu? ficou muito mais rápido: com o celular na testa, incline a tela para cima quando acertar e para baixo para ir ao próximo. Ninguém precisa tocar.

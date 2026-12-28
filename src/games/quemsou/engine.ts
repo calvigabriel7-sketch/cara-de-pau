@@ -7,10 +7,10 @@ import { IDENTITIES } from './content';
 
 type Slim = Pick<Card, 'id' | 'text'>;
 
-/** Com uma identidade por pessoa: quem é e quanto demorou para descobrir. */
+/** Com um nome por pessoa: quem é e quanto tempo já usou, somando as voltas. */
 export interface Quest { who: Slim; ms: number; done: null | 'acertou' | 'desistiu' }
 
-/** Identidade que passou pela tela contra o relógio. `open`: ainda estava lá quando o tempo acabou. */
+/** Nome que passou pela tela contra o relógio. `open`: ainda estava lá quando o tempo acabou. */
 export interface Shown { who: Id; text: string; ok: boolean; open?: true }
 
 export interface QuemSouState extends GameState<QuemSouOptions> {
@@ -92,12 +92,15 @@ const mark = (g: QuemSouState): QuemSouState => {
 /** O que a roda vê agora. */
 export const shown = (g: QuemSouState): Slim => (isRace(g) ? g.deck[g.card % g.deck.length]! : g.quests[current(g)]!.who);
 
+/** O que sobra do tempo de quem já jogou em outra volta. */
+const rest = (g: QuemSouState, id: Id): Clock => ({ total: g.options.cap * 1000, endsAt: null, left: Math.max(1000, g.options.cap * 1000 - g.quests[id]!.ms) });
+
 /** Começa a vez: a da primeira pessoa ou, no fim de uma vez, a da próxima. */
 export function go(g: QuemSouState, now: number): QuemSouState {
   at(g, 'vez', 'fimVez');
   const f = g.stage === 'vez' ? { turn: g.turn, lap: g.lap } : following(g);
   if (!f) throw new Error('Não falta ninguém');
-  const clock = newClock(isRace(g) ? g.options.time : g.options.cap);
+  const clock = isRace(g) ? newClock(g.options.time) : g.options.cap ? rest(g, g.order[f.turn]!) : null;
   const next: QuemSouState = { ...g, ...f, stage: 'jogo', seen: 0, startedAt: now, clock: clock && startClock(clock, now) };
   return isRace(g) ? mark(skipSelf(next)) : next;
 }
@@ -123,6 +126,7 @@ export function hit(g: QuemSouState): QuemSouState {
   return mark(skipSelf({ ...note(g, true), points: add(g, current(g), 1) }));
 }
 
+/** Outro nome, na mesma vez. O relógio não para. */
 export function skip(g: QuemSouState): QuemSouState {
   at(g, 'jogo');
   return canSkip(g) ? mark(skipSelf(note(g, false))) : g;
@@ -130,14 +134,23 @@ export function skip(g: QuemSouState): QuemSouState {
 
 // ── Uma por pessoa ──────────────────────────────────────────────────────────
 
-/** Descobriu ou desistiu: a vez acaba aqui. */
-export function settle(g: QuemSouState, ok: boolean, now: number): QuemSouState {
+/** Encerra a vez somando o tempo dela ao que a pessoa já tinha usado. */
+function stop(g: QuemSouState, done: Quest['done'], now: number): QuemSouState {
   at(g, 'jogo');
   const id = current(g);
-  const spent = Math.max(1000, now - (g.startedAt ?? now));
-  const ms = g.clock ? Math.min(g.clock.total, spent) : spent;
-  return { ...g, stage: 'fimVez', clock: null, startedAt: null, quests: { ...g.quests, [id]: { ...g.quests[id]!, ms, done: ok ? 'acertou' : 'desistiu' } } };
+  const q = g.quests[id]!;
+  const ms = q.ms + Math.max(1000, now - (g.startedAt ?? now));
+  return { ...g, stage: 'fimVez', clock: null, startedAt: null, quests: { ...g.quests, [id]: { ...q, ms: g.clock ? Math.min(g.clock.total, ms) : ms, done } } };
 }
+/** Descobriu ou desistiu: não joga mais. */
+export const settle = (g: QuemSouState, ok: boolean, now: number) => stop(g, ok ? 'acertou' : 'desistiu', now);
+
+/** Tem mais alguém procurando o próprio nome. */
+export const canPass = (g: QuemSouState) => g.order.some((id) => id !== current(g) && g.quests[id]?.done === null);
+/** Ouviu um não: o celular segue, e o nome espera a próxima volta. */
+export const pass = (g: QuemSouState, now: number): QuemSouState => (canPass(g) ? stop(g, null, now) : g);
+/** A última vez acabou sem descobrir nem desistir. O nome continua em segredo. */
+export const passed = (g: QuemSouState) => g.stage === 'fimVez' && g.quests[current(g)]?.done === null;
 
 // ── Fim da vez ──────────────────────────────────────────────────────────────
 
@@ -154,6 +167,7 @@ export function fix(g: QuemSouState, i = 0): QuemSouState {
   const id = current(g);
   if (!isRace(g)) {
     const q = g.quests[id]!;
+    if (q.done === null) throw new Error('Essa pessoa ainda está jogando');
     return { ...g, quests: { ...g.quests, [id]: { ...q, done: q.done === 'acertou' ? 'desistiu' : 'acertou' } } };
   }
   const k = g.log.length - g.seen + i;

@@ -63,6 +63,6 @@ export const useGame = create<GameStore>()(
       },
       quit: () => set({ game: null }),
     }),
-    persisted<GameStore, GameData>('jogo', 2, GAME_MIGRATIONS, (s) => ({ game: s.game })),
+    persisted<GameStore, GameData>('jogo', 3, GAME_MIGRATIONS, (s) => ({ game: s.game })),
   ),
 );

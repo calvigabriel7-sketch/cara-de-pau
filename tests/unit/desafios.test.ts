@@ -157,6 +157,48 @@ describe('Quem Sou Eu?', () => {
     expect(quemsou.howLong(1000)).toBe('1 segundo');
   });
 
+  it('uma por pessoa: passar a vez guarda o nome para a próxima volta', () => {
+    let g = make(3, { style: 'perguntas' });
+    const names = Object.fromEntries(g.order.map((id) => [id, g.quests[id]!.who.text]));
+    const turns: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      g = quemsou.go(g, NOW + i * 60_000);
+      const id = quemsou.current(g);
+      turns.push(id);
+      expect(quemsou.shown(g).text).toBe(names[id]);
+      g = quemsou.pass(g, NOW + i * 60_000 + 10_000);
+      expect(quemsou.passed(g)).toBe(true);
+      expect(g.quests[id]).toMatchObject({ done: null, ms: i < 3 ? 10_000 : 20_000 });
+      expect(() => quemsou.fix(g)).toThrow(/jogando/);
+      expect(() => quemsou.close(g)).toThrow(/falta/);
+    }
+    expect(turns).toEqual([...g.order, ...g.order]);
+    // O tempo soma as voltas: 20 s de antes mais 5 s de agora.
+    g = quemsou.settle(quemsou.go(g, NOW), true, NOW + 5000);
+    expect(g.quests[g.order[0]!]).toMatchObject({ done: 'acertou', ms: 25_000 });
+    expect(quemsou.passed(g)).toBe(false);
+    // Quem já descobriu sai da volta, e quem sobra sozinho não tem para quem passar.
+    g = quemsou.go(g, NOW);
+    expect(quemsou.current(g)).toBe(g.order[1]);
+    g = quemsou.go(quemsou.settle(g, false, NOW), NOW);
+    expect(quemsou.current(g)).toBe(g.order[2]);
+    expect(quemsou.canPass(g)).toBe(false);
+    expect(quemsou.pass(g, NOW)).toBe(g);
+    g = quemsou.close(quemsou.settle(g, true, NOW + 1000));
+    expect(g.outcome!.winners).toEqual([g.order[2]]);
+  });
+
+  it('uma por pessoa: com limite, o tempo continua de onde parou', () => {
+    let g = quemsou.go(make(2, { style: 'perguntas', cap: 60 }), NOW);
+    g = quemsou.pass(g, NOW + 45_000);
+    g = quemsou.pass(quemsou.go(g, NOW + 50_000), NOW + 60_000);
+    g = quemsou.go(g, NOW + 100_000);
+    expect(g.clock).toMatchObject({ total: 60_000, endsAt: NOW + 115_000 });
+    g = quemsou.timeUp(g, NOW + 115_000);
+    expect(g.quests[g.order[0]!]).toMatchObject({ done: 'desistiu', ms: 60_000 });
+    expect(quemsou.go(g, NOW + 200_000).clock).toMatchObject({ endsAt: NOW + 250_000 });
+  });
+
   it('uma por pessoa: tempo esgotado conta como não descobriu, e a roda pode corrigir', () => {
     let g = quemsou.timeUp(quemsou.go(make(2, { style: 'perguntas', cap: 60 }), NOW), NOW + 60_000);
     const who = quemsou.current(g);
@@ -319,9 +361,10 @@ describe('partidas inteiras com regras sorteadas', () => {
         const stage = g.stage;
         if (g.stage === 'vez') g = quemsou.go(g, NOW);
         else if (g.stage === 'fimVez') {
-          if (r() < 0.2) g = quemsou.fix(g, 0);
+          if (!quemsou.passed(g) && r() < 0.2) g = quemsou.fix(g, 0);
           g = quemsou.nextUp(g) ? quemsou.go(g, NOW) : quemsou.close(g);
         } else if (quemsou.isRace(g)) g = r() < 0.1 ? quemsou.timeUp(g, NOW) : r() < 0.3 ? quemsou.skip(g) : quemsou.hit(g);
+        else if (r() < 0.4 && quemsou.canPass(g)) g = quemsou.pass(g, NOW + Math.floor(r() * 60_000));
         else g = r() < 0.1 ? quemsou.timeUp(g, NOW + 600_000) : quemsou.settle(g, r() < 0.7, NOW + Math.floor(r() * 300_000));
         if (g.stage !== stage) g = resaved(g);
       }
