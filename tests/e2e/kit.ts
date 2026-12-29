@@ -61,8 +61,21 @@ export const foot = (page: Page) => page.locator('.screen:not(:has(.screen)) > .
 /** Botão principal do rodapé. */
 export const main = (page: Page) => foot(page).first();
 
+/** Espera a entrada da tela acabar: medir no meio do deslize acusa corte que ninguém vê. */
+async function settled(page: Page) {
+  const places = () => page.evaluate(() => [...document.querySelectorAll('button, h1, h2, p')].map((e) => { const r = e.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)}`; }).join(' '));
+  let last = await places();
+  for (let i = 0, still = 0; i < 40 && still < 2; i++) {
+    await page.waitForTimeout(50);
+    const next = await places();
+    still = next === last ? still + 1 : 0;
+    last = next;
+  }
+}
+
 /** Nada para fora da tela, nada cortado, botões com tamanho de dedo. */
 export async function checkLayout(page: Page, where: string) {
+  await settled(page);
   const problems = await page.evaluate(() => {
     const out: string[] = [];
     const W = innerWidth, H = innerHeight;

@@ -100,7 +100,7 @@ test('ajudas: cada uma faz o que diz, gasta e some', async ({ page, url }) => {
   await shot(page, 'cinco-ajudas');
 
   await helps.getByRole('button', { name: 'Mais 15 segundos' }).click();
-  expect(Number(await page.getByRole('timer').innerText())).toBeGreaterThan(30);
+  await expect.poll(async () => Number(await page.getByRole('timer').innerText())).toBeGreaterThan(30);
 
   await helps.getByRole('button', { name: 'Trocar a pergunta' }).click();
   await expect(page.locator('.ask')).not.toHaveText(g.q!.text);
